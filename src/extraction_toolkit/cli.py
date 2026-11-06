@@ -231,7 +231,8 @@ def _models(args: argparse.Namespace) -> int:
     store = _store(args)
     command = args.models_command
     if command in (None, "list"):
-        cached = {entry.identifier: entry.variant for entry in store.entries()}
+        entries = store.entries()
+        cached = {entry.identifier: entry.variant for entry in entries}
         rows = []
         for model in catalog.CATALOG:
             default = model.default_variant
@@ -245,13 +246,38 @@ def _models(args: argparse.Namespace) -> int:
                     "capabilities": model.capabilities.to_dict(),
                 }
             )
+        catalog_ids = {model.id for model in catalog.CATALOG}
+        cached_rows = [
+            {
+                "id": entry.identifier,
+                "variant": entry.variant,
+                "adapter": entry.adapter,
+                "size_mb": round(entry.size_bytes / 1e6, 1),
+                "path": str(entry.path),
+            }
+            for entry in entries
+            if entry.identifier not in catalog_ids
+        ]
         if args.json:
-            _print({"models": rows, "cached": cached, "current": store.current()}, True)
-        elif not rows:
+            _print(
+                {
+                    "models": rows,
+                    "cached": cached,
+                    "cached_models": cached_rows,
+                    "current": store.current(),
+                },
+                True,
+            )
+        elif not rows and not cached_rows:
             print("No verified models in the catalog yet. See docs/ROADMAP.md.")
         else:
             for row in rows:
                 print(f"{row['id']:<28} {row['contract']:<22} {row['default_variant'] or '-':<8}")
+            for row in cached_rows:
+                print(
+                    f"{row['id']:<28} {row['adapter'] or 'custom':<22} "
+                    f"{row['variant']:<8} {row['size_mb']:>7.1f} MB  cached"
+                )
         return EXIT_OK
 
     if command == "variants":

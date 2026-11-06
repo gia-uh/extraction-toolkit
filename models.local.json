@@ -1,0 +1,189 @@
+{
+  "models": [
+    {
+      "identifier": "gliner2.5-multi",
+      "variant": "fp32",
+      "repo": "",
+      "revision": "local",
+      "files": {
+        "encoder": "encoder.onnx",
+        "boundary": "boundary.onnx",
+        "relation_scorer": "relation_scorer.onnx",
+        "tokenizer": "tokenizer.json",
+        "config": "gliner2_config.json"
+      },
+      "extra_files": [],
+      "sha256": {
+        "encoder": "ab5f77ea6df6de0c8e5be3038d3bd55bb2dfe28b37dfbd2b1248cf17c6073579",
+        "boundary": "131f64aa024ea46a991de880562ffc94c02f8fa7886b8afe03c55d927c9e33e2",
+        "relation_scorer": "ef3ff271398f2b8698341446183c736cfdaae7f987b178fb431a5b70ceda2902",
+        "tokenizer": "c62446df87ae18ec98b133f8f84fc449a07cc89bbf8ef192a4cb5f9c53777a7a",
+        "config": "96089e65559fbd5d4484063cd165c50522ba65954d9710e3f44459233cb083db"
+      },
+      "extra_sha256": {},
+      "adapter": "gliner25_boundary",
+      "license": "apache-2.0",
+      "source": "local",
+      "origin": "local:mininvox/models/gliner25",
+      "created_at": "2026-11-06T20:25:26+00:00"
+    },
+    {
+      "identifier": "gliner2.5-multi",
+      "variant": "int8",
+      "repo": "",
+      "revision": "local",
+      "files": {
+        "encoder": "encoder_int8.onnx",
+        "boundary": "boundary.onnx",
+        "relation_scorer": "relation_scorer_int8.onnx",
+        "tokenizer": "tokenizer.json",
+        "config": "gliner2_config.json"
+      },
+      "extra_files": [],
+      "sha256": {
+        "encoder": "ffa7cf5e850092fa06430bf8ea8ddf0f1ed21217ac124b4fab5461f20eb27c40",
+        "boundary": "131f64aa024ea46a991de880562ffc94c02f8fa7886b8afe03c55d927c9e33e2",
+        "relation_scorer": "51df3675bdbf1b87baa21a5e7976bf7a3d4a9ae680f491f6e9648735112500ad",
+        "tokenizer": "c62446df87ae18ec98b133f8f84fc449a07cc89bbf8ef192a4cb5f9c53777a7a",
+        "config": "96089e65559fbd5d4484063cd165c50522ba65954d9710e3f44459233cb083db"
+      },
+      "extra_sha256": {},
+      "adapter": "gliner25_boundary",
+      "license": "apache-2.0",
+      "source": "local",
+      "origin": "local:mininvox/models/gliner25",
+      "created_at": "2026-11-06T20:25:26+00:00"
+    },
+    {
+      "identifier": "gliner2.1-multi",
+      "variant": "fp16",
+      "repo": "onnx-community/gliner_multi-v2.1",
+      "revision": "6ddaeb9413b0e71ad8457da1aab378a165b24058",
+      "files": {
+        "model": "onnx/model_fp16.onnx",
+        "tokenizer": "tokenizer.json",
+        "config": "config.json",
+        "gliner_config": "gliner_config.json"
+      },
+      "extra_files": [],
+      "sha256": {
+        "model": "9cec3c771bfa7e886e029cd013326b13ad7d18f58fac33824f43c106fbdfe920",
+        "tokenizer": "914bd3c8fb7b525af9e23b60d0ec7b1248ddb2b99014efd9c02ebeb022f8cab7",
+        "config": "8aece71b73ca0fbd6dd121ad755deb736e7757d053ced523c2e4959ff446d3f5",
+        "gliner_config": "1ef59c57fe6816a155697a5670ca8d0faf0babe13f199a2c2b5b65113399ed72"
+      },
+      "extra_sha256": {},
+      "adapter": "gliner_span",
+      "license": "apache-2.0",
+      "source": "download",
+      "origin": "huggingface:onnx-community/gliner_multi-v2.1",
+      "created_at": "2026-11-06T20:25:38+00:00"
+    },
+    {
+      "identifier": "nuner-zero",
+      "variant": "fp16",
+      "repo": "onnx-community/NuNER_Zero",
+      "revision": "fe2a966130fe3ca7d4c2d1a6366745776f53c021",
+      "files": {
+        "model": "onnx/model_fp16.onnx",
+        "tokenizer": "tokenizer.json",
+        "config": "config.json",
+        "gliner_config": "gliner_config.json"
+      },
+      "extra_files": [],
+      "sha256": {
+        "model": "b7d8fe77ddc8d1ce5a4093b8b6e1a05f6d0cb47712a96d0cbcc627954d863033",
+        "tokenizer": "677203884d026e721115cf0daccf70ec4239545a13d6619e3e66d7151e0c9ce3",
+        "config": "8aece71b73ca0fbd6dd121ad755deb736e7757d053ced523c2e4959ff446d3f5",
+        "gliner_config": "aebbf937fd8dcc2502141db616cc5862e61020c2b41520faeb7da5e1b81d32b4"
+      },
+      "extra_sha256": {},
+      "adapter": "nuner_zero",
+      "license": "mit",
+      "source": "download",
+      "origin": "huggingface:onnx-community/NuNER_Zero",
+      "created_at": "2026-11-06T20:25:39+00:00"
+    },
+    {
+      "identifier": "nuner-zero-span",
+      "variant": "fp16",
+      "repo": "onnx-community/NuNER_Zero-span",
+      "revision": "d1d6eec6228f60f75b3ffdea099b6841c0b16b56",
+      "files": {
+        "model": "onnx/model_fp16.onnx",
+        "tokenizer": "tokenizer.json",
+        "config": "config.json",
+        "gliner_config": "gliner_config.json"
+      },
+      "extra_files": [],
+      "sha256": {
+        "model": "3b979942c40b82d7eca261fc54895ef6f20d07b1aea9d2a964058056a48e8bca",
+        "tokenizer": "677203884d026e721115cf0daccf70ec4239545a13d6619e3e66d7151e0c9ce3",
+        "config": "8aece71b73ca0fbd6dd121ad755deb736e7757d053ced523c2e4959ff446d3f5",
+        "gliner_config": "8ae97b2564f99480473950d7a03e7d5426fea03dff812da9f521004359e71bcc"
+      },
+      "extra_sha256": {},
+      "adapter": "nuner_zero",
+      "license": "mit",
+      "source": "download",
+      "origin": "huggingface:onnx-community/NuNER_Zero-span",
+      "created_at": "2026-11-06T20:26:20+00:00"
+    },
+    {
+      "identifier": "gliformer-base",
+      "variant": "fp32",
+      "repo": "talmago/gliformer-base-v1-onnx",
+      "revision": "36331de7148ede8b07ec685bade7b518f53e2418",
+      "files": {
+        "encoder": "onnx/encoder.onnx",
+        "ner": "onnx/ner.onnx",
+        "relations": "onnx/relations.onnx",
+        "structuring": "onnx/structuring.onnx",
+        "tokenizer": "tokenizer.json",
+        "config": "gliner_config.json"
+      },
+      "extra_files": [],
+      "sha256": {
+        "encoder": "be548a6dd14461b69de4f74a77f7f1abe254c43a08cf23aa356119034d24b680",
+        "ner": "1fe5a4d364f45f725d192677b2513b55a628c89caadfd6ec5c7752bb4a7bb12f",
+        "relations": "8ea8f3038e3ca62fdd4b278d607a5d548e21bc3c0d25de63bf79bedce2cd01ee",
+        "structuring": "c472bf9405585a07d81b1256ed4f8c650431ea3e619e5285baab33fb76bf4258",
+        "tokenizer": "353c85dab0518ebedbfb84eea1fc8a5d8d11b15634788d6372bb92077387af64",
+        "config": "9bd2694134ebc7695302bc680468049ea6c195bcc361fb1a081237dc32800859"
+      },
+      "extra_sha256": {},
+      "adapter": "gliformer",
+      "license": "unknown (upstream)",
+      "source": "download",
+      "origin": "huggingface:talmago/gliformer-base-v1-onnx",
+      "created_at": "2026-11-06T20:26:22+00:00"
+    },
+    {
+      "identifier": "gliner-relex-base",
+      "variant": "fp16",
+      "repo": "g-gonzalez-brena/gliner-relex-base-onnx",
+      "revision": "a04d4e79824340dc6ea98d8a637bf7d82497238b",
+      "files": {
+        "entity_model": "entity_model.fp16.onnx",
+        "relation_model": "relation_model.fp16.onnx",
+        "tokenizer": "tokenizer.json",
+        "config": "gliner_config.json",
+        "special_tokens": "special_tokens.json"
+      },
+      "extra_files": [],
+      "sha256": {
+        "entity_model": "caf12b05826c3d450d5908a7682138ffefc1d05e49329eb68885971495d90043",
+        "relation_model": "b33c00eabaa7775ee65c67bfbd51dbecf4481a179d6fd9496d066b61ab93e64f",
+        "tokenizer": "ee21f7a8d304cfe23f55f69d810b77590e23d8ccb0e698ceb0598d55fa1d3c3c",
+        "config": "213c70e4edcc05efb4ae86134b33b3172959e9adcfc2f760bc007a921bd2f920",
+        "special_tokens": "113395c00ee2861758c47859fabe4240513eff1baeffe66d9770c3a5e9102707"
+      },
+      "extra_sha256": {},
+      "adapter": "gliner_relex",
+      "license": "apache-2.0",
+      "source": "download",
+      "origin": "huggingface:g-gonzalez-brena/gliner-relex-base-onnx",
+      "created_at": "2026-11-06T20:26:23+00:00"
+    }
+  ]
+}

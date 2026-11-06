@@ -51,6 +51,23 @@ ext = Extractor(adapter=FakeAdapter())
 result = ext.extract("Ada works at Acme.", schema(entities={"person": "people"}))
 ```
 
+## Local model preparation
+
+The five v1 families can be populated into the toolkit cache with:
+
+```bash
+uv run python tools/download_local_models.py
+uv run xtk models list --json
+```
+
+The script downloads only the declared graphs/tokenizers, writes a `model.json`
+per variant with role maps and SHA256, and records the result in
+`models.local.json`. GLiNER 2.5 comes from the local `mininvox` export; the other
+families come from pinned HuggingFace ONNX repos.
+
+Models are downloaded but **not** added to `CATALOG` until their adapter and I/O
+are verified. `xtk models list` shows them as `cached`.
+
 ## Structure
 
 ```

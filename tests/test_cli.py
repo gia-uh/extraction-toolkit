@@ -5,6 +5,7 @@ import json
 import pytest
 
 from extraction_toolkit.cli import main
+from extraction_toolkit.models import ModelStore
 
 
 def test_version():
@@ -18,6 +19,17 @@ def test_models_list_json(home, capsys):
     payload = json.loads(capsys.readouterr().out)
     assert payload["models"] == []
     assert payload["current"] is None
+
+
+def test_models_list_includes_cached_models(home, tmp_path, capsys):
+    source = tmp_path / "model"
+    source.mkdir()
+    (source / "encoder.onnx").write_bytes(b"x")
+    ModelStore(home=home).import_model(source, name="demo", adapter="fake")
+    assert main(["--home", str(home), "models", "list", "--json"]) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["cached_models"][0]["id"] == "demo"
+    assert payload["cached_models"][0]["adapter"] == "fake"
 
 
 def test_doctor_json(home, capsys):

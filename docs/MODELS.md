@@ -28,6 +28,15 @@ the runtime catalog. `Extractor("...")` never sees a `pending` model.
 `model.json` records the repo, revision, role -> file map, hashes and adapter.
 Downloads are atomic: a failed download never appears as a usable cache entry.
 
+## Local preparation script
+
+```bash
+uv run python tools/download_local_models.py
+```
+
+It downloads the v1 families into the cache, writes a `model.json` per variant
+and records hashes in `models.local.json`. It never adds a model to `CATALOG`.
+
 ## Commands
 
 ```bash
@@ -41,6 +50,9 @@ xtk models delete gliner2.5-multi --variant fp16
 ```
 
 `xtk models download` is the only command that uses the network.
+`xtk models list` also shows cached models that are not yet in the catalog
+(`--json` exposes them under `cached_models`), so local preparation work is
+visible without pretending the model is runnable.
 
 ## Custom models
 
