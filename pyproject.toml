@@ -1,0 +1,121 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "extraction-toolkit"
+version = "0.1.0"
+description = "Local-first toolkit for encoder-only ONNX extractors: entities, relations and schema-first records."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "GIA-UH" },
+]
+keywords = [
+    "extraction",
+    "gliner",
+    "gliformer",
+    "onnx",
+    "local-first",
+    "cpu",
+    "named-entity-recognition",
+    "relation-extraction",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+dependencies = [
+    "huggingface_hub>=0.23",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+onnx = [
+    "onnxruntime>=1.18",
+    "tokenizers>=0.19",
+    "numpy>=1.26",
+]
+server = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "python-multipart>=0.0.9",
+]
+tracing = [
+    "opentelemetry-api>=1.25",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+    "httpx>=0.27",
+    "pip-audit>=2",
+    "twine>=5",
+]
+docs = [
+    "mkdocs-material>=9.5",
+]
+
+[project.urls]
+Homepage = "https://github.matcom.uh.cu/gia-uh/extraction-toolkit"
+Repository = "https://github.matcom.uh.cu/gia-uh/extraction-toolkit"
+Issues = "https://github.matcom.uh.cu/gia-uh/extraction-toolkit/issues"
+Documentation = "https://github.matcom.uh.cu/gia-uh/extraction-toolkit"
+Changelog = "https://github.matcom.uh.cu/gia-uh/extraction-toolkit/blob/main/CHANGELOG.md"
+
+[project.scripts]
+xtk = "extraction_toolkit.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/extraction_toolkit"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src/extraction_toolkit",
+    "/docs",
+    "/bench",
+    "/tests",
+    "/.github",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/CONTRIBUTING.md",
+    "/SECURITY.md",
+    "/THIRD_PARTY_NOTICES.md",
+    "/LICENSE",
+    "/pyproject.toml",
+    "/uv.lock",
+]
+
+[tool.uv]
+required-version = ">=0.11"
+default-groups = ["dev"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: tests that load a real ONNX model (slow; opt-in with `-m integration`)",
+    "fuzz: deterministic malformed-input corpus for the REST boundary",
+]
+addopts = "-m 'not integration'"
+filterwarnings = [
+    "ignore:Field name \"schema\" in \"ExtractRequest\" shadows an attribute in parent \"BaseModel\":UserWarning",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]

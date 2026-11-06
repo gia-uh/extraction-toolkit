@@ -1,0 +1,83 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.11.8"
+          enable-cache: true
+      - name: Check lockfile
+        run: uv lock --check
+      - name: Sync locked environment
+        run: uv sync --frozen --all-extras
+      - name: Lint
+        run: uv run --no-sync ruff check src tests bench
+      - name: Tests
+        run: uv run --no-sync pytest -q
+      - name: CLI smoke from source
+        run: |
+          uv run --no-sync xtk --version
+          uv run --no-sync xtk --home "$RUNNER_TEMP/xtk-home" doctor --json
+
+  package:
+    name: wheel build and clean install
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.11.8"
+          enable-cache: true
+      - name: Build and validate distributions
+        run: |
+          uv sync --frozen
+          uv build
+          uv run --no-sync twine check dist/*
+      - name: Install the wheel in a clean venv
+        run: |
+          uv venv --python 3.12 /tmp/xtk-wheel
+          uv pip install --python /tmp/xtk-wheel/bin/python dist/*.whl
+          uv pip check --python /tmp/xtk-wheel/bin/python
+          /tmp/xtk-wheel/bin/xtk --version
+          /tmp/xtk-wheel/bin/xtk models list --json
+
+  audit:
+    name: dependency audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.11.8"
+          enable-cache: true
+      - name: Sync locked environment
+        run: uv sync --frozen --all-extras
+      - name: pip-audit
+        run: uv run --no-sync pip-audit

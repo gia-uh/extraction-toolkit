@@ -1,0 +1,164 @@
+"""Deterministic adapter used by the fast test suite and the scaffold examples.
+
+It is intentionally not a model: it exercises the core contract (capabilities,
+schema passing, result normalization, records assembly and wire projections)
+without downloading anything.
+"""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Mapping
+from typing import Any
+
+from ..catalog import Capabilities
+from ..engine import OnnxEngine
+from ..results import Entity, Record, Relation
+from ..schema import FieldSpec, RecordSchema, RelationSpec
+from .base import first_span
+
+
+class FakeAdapter:
+    """Build plausible results from the schema itself."""
+
+    name = "fake"
+
+    def __init__(
+        self,
+        *,
+        capabilities: Capabilities | None = None,
+        error: Exception | None = None,
+    ) -> None:
+        self.capabilities = capabilities or Capabilities(
+            tasks=("entities", "relations", "records"),
+            zero_shot=True,
+            relations=True,
+            records=True,
+            record_mode="fields",
+            languages=("en",),
+            batch=True,
+        )
+        self._error = error
+        self.calls: list[dict[str, Any]] = []
+
+    def _check(self) -> None:
+        if self._error is not None:
+            raise self._error
+
+    def extract_entities(
+        self,
+        engine: OnnxEngine | None,
+        text: str,
+        labels: Mapping[str, str],
+        *,
+        threshold: float,
+    ) -> tuple[Entity, ...]:
+        self._check()
+        self.calls.append({"task": "entities", "text": text, "labels": dict(labels)})
+        entities: list[Entity] = []
+        words = _words(text)
+        capitalized = [word for word in words if word[:1].isupper()]
+        for index, label in enumerate(labels):
+            lowered = label.lower()
+            if lowered in {"person", "name"} and words:
+                candidate = capitalized[0] if capitalized else words[0]
+            elif lowered in {"org", "company", "organization"} and words:
+                candidate = capitalized[-1] if capitalized else words[-1]
+            else:
+                candidate = words[index] if index < len(words) else label
+            value, start, end = first_span(text, candidate, fallback=label)
+            entities.append(
+                Entity(
+                    text=value,
+                    label=label,
+                    start=start,
+                    end=end,
+                    score=max(0.0, min(1.0, 0.9 - index * 0.1)),
+                )
+            )
+        return tuple(entities)
+
+    def extract_relations(
+        self,
+        engine: OnnxEngine | None,
+        text: str,
+        relations: Mapping[str, RelationSpec],
+        entities: tuple[Entity, ...],
+        *,
+        threshold: float,
+    ) -> tuple[Relation, ...]:
+        self._check()
+        self.calls.append({"task": "relations", "text": text, "relations": dict(relations)})
+        by_label: dict[str, Entity] = {}
+        for entity in entities:
+            by_label.setdefault(entity.label, entity)
+        result: list[Relation] = []
+        for label, spec in relations.items():
+            head = by_label.get(spec.head)
+            tail = by_label.get(spec.tail)
+            if head is None:
+                value, start, end = first_span(text, spec.head)
+                head = Entity(text=value, label=spec.head, start=start, end=end, score=0.8)
+            if tail is None:
+                value, start, end = first_span(text, spec.tail)
+                tail = Entity(text=value, label=spec.tail, start=start, end=end, score=0.8)
+            result.append(Relation(head=head, tail=tail, label=label, score=0.8))
+        return tuple(result)
+
+    def extract_records(
+        self,
+        engine: OnnxEngine | None,
+        text: str,
+        schema: RecordSchema,
+        *,
+        mode: str,
+        threshold: float,
+    ) -> tuple[Record, ...]:
+        self._check()
+        self.calls.append({"task": "records", "text": text, "schema": schema, "mode": mode})
+        records: list[Record] = []
+        for record_type, spec in schema.records.items():
+            fields: dict[str, Any] = {}
+            evidence: dict[str, tuple[Entity, ...]] = {}
+            for name, field_spec in spec.fields.items():
+                value = _fake_value(name, field_spec, text)
+                fields[name] = value
+                if isinstance(value, str) and value in text:
+                    start = text.find(value)
+                    evidence[name] = (
+                        Entity(text=value, label=name, start=start, end=start + len(value), score=0.7),
+                    )
+            records.append(
+                Record(type=record_type, fields=fields, evidence=evidence, score=0.8)
+            )
+        return tuple(records)
+
+
+def _fake_value(name: str, spec: FieldSpec, text: str) -> Any:
+    if spec.type == "bool":
+        return True
+    if spec.type == "number":
+        return 1
+    if spec.type == "date":
+        return "2026-01-01"
+    if spec.type == "enum":
+        return spec.choices[0] if spec.choices else name
+    lowered = name.lower()
+    if lowered in {"email", "e-mail"}:
+        match = re.search(r"[\w.+-]+@[\w.-]+\.\w+", text)
+        return match.group(0) if match else f"{name}@example.com"
+    words = _words(text)
+    capitalized = [word for word in words if word[:1].isupper()]
+    if lowered in {"name", "person"} and words:
+        return capitalized[0] if capitalized else words[0]
+    if lowered in {"company", "org", "organization"} and words:
+        return capitalized[-1] if capitalized else words[-1]
+    return name
+
+
+def _words(text: str) -> list[str]:
+    words = [word.strip(".,;:!?()[]{}") for word in text.split()]
+    return [word for word in words if word and "@" not in word]
+
+
+__all__ = ["FakeAdapter"]

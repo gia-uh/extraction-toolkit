@@ -1,0 +1,75 @@
+site_name: extraction-toolkit
+site_description: "Local-first encoder extractors on ONNX: entities, relations and schema-first records."
+site_url: https://github.matcom.uh.cu/gia-uh/extraction-toolkit
+repo_url: https://github.matcom.uh.cu/gia-uh/extraction-toolkit
+repo_name: gia-uh/extraction-toolkit
+edit_uri: edit/main/docs/
+copyright: MIT — GIA-UH
+
+docs_dir: docs
+site_dir: site
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+    - toc.follow
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+nav:
+  - Home: index.md
+  - Quickstart: QUICKSTART.md
+  - Installation: INSTALLATION.md
+  - Examples: EXAMPLES.md
+  - Recipes: RECIPES.md
+  - Models:
+      - Models and the cache: MODELS.md
+      - Variants and quantization: VARIANTS.md
+      - Model cards: models/README.md
+      - GLiNER 2.5: models/gliner2.5.md
+      - GLiFormer: models/gliformer.md
+      - GLiNER-relex: models/gliner-relex.md
+      - NuNER Zero: models/nuner-zero.md
+      - Supervised token models: models/supervised.md
+  - Library guide: LIBRARY.md
+  - Core API: CORE.md
+  - CLI: CLI.md
+  - REST: REST.md
+  - Records: RECORDS.md
+  - Operations: OPERATIONS.md
+  - Benchmarks: BENCH.md
+  - Roadmap: ROADMAP.md
+  - Troubleshooting: TROUBLESHOOTING.md
+  - FAQ: FAQ.md
+  - Glossary: GLOSSARY.md
+  - Release: RELEASE.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.inlinehilite
+
+validation:
+  links:
+    absolute_links: relative_to_docs

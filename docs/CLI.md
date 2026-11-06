@@ -1,0 +1,77 @@
+# CLI
+
+The CLI is `xtk`:
+
+```bash
+uv run xtk --help
+uv run xtk --version
+```
+
+Every command accepts `--json`. Expected failures return a clean message, not a
+traceback.
+
+## Models
+
+```bash
+xtk models list
+xtk models list --json
+xtk models variants gliner2.5-multi
+xtk models download gliner2.5-multi --variant fp16
+xtk models use gliner2.5-multi --variant fp16
+xtk models current
+xtk models verify gliner2.5-multi --variant fp16
+xtk models delete gliner2.5-multi --variant fp16
+xtk models import ./my-model --name my-model --adapter gliner_span \
+  --files encoder=encoder.onnx --files tokenizer=tokenizer.json
+```
+
+`models download` is the only network command. The catalog is empty until the
+first verified export lands.
+
+## Extract
+
+```bash
+xtk extract --model gliner2.5-multi --text "Ada works at Acme." \
+  --labels person,org --json
+
+xtk extract --model gliformer-large --text-file doc.txt \
+  --schema schema.yaml --json
+
+xtk extract --model gliner2.5-multi --text "..." \
+  --schema schema.yaml --record-mode fields --threshold 0.6
+```
+
+`--schema` accepts YAML or JSON in the same shape as the REST body. `--labels`
+is a convenience for entity-only extraction.
+
+## Batch
+
+```bash
+xtk extract-batch --model gliner2.5-multi --input rows.jsonl \
+  --schema schema.yaml --json
+```
+
+Each JSONL row must contain a `text` field.
+
+## Server
+
+```bash
+xtk serve --model gliner2.5-multi --host 127.0.0.1 --port 8000 --warmup
+```
+
+## Doctor and config
+
+```bash
+xtk doctor --json
+xtk config get current
+xtk config set current gliner2.5-multi
+```
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| `0` | success |
+| `1` | runtime/model failure |
+| `2` | usage or invalid input |
+| `3` | verification failure |

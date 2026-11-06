@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+site/
+.coverage
+htmlcov/
+.DS_Store
+*.onnx
+*.onnx.data
+*.onnx.data_*

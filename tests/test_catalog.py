@@ -1,0 +1,74 @@
+from __future__ import annotations
+
+import pytest
+
+from extraction_toolkit import catalog
+from extraction_toolkit.catalog import (
+    Capabilities,
+    CatalogModel,
+    GraphSpec,
+    Variant,
+    parse_alias,
+    select_variant,
+)
+from extraction_toolkit.errors import VariantNotFoundError
+
+
+def _variant(name: str = "fp16", role: str = "default") -> Variant:
+    return Variant(
+        name=name,
+        repo="org/model",
+        graphs=(
+            GraphSpec("encoder", "encoder.onnx", sha256="a" * 64),
+            GraphSpec("tokenizer", "tokenizer.json", sha256="b" * 64),
+        ),
+        quant="fp16",
+        size_mb=10.0,
+        role=role,  # type: ignore[arg-type]
+    )
+
+
+def test_variant_files_and_hashes():
+    variant = _variant()
+    assert variant.files == {"encoder": "encoder.onnx", "tokenizer": "tokenizer.json"}
+    assert variant.sha256 == {"encoder": "a" * 64, "tokenizer": "b" * 64}
+
+
+def test_catalog_model_info_and_default_variant():
+    model = CatalogModel(
+        id="demo",
+        name="Demo",
+        contract="fake",
+        license="MIT",
+        params="1M",
+        architecture="tiny",
+        variants=(_variant("fp32", "quality"), _variant("fp16")),
+        capabilities=Capabilities(tasks=("entities",)),
+    )
+    assert model.default_variant is not None
+    assert model.default_variant.name == "fp16"
+    assert model.info.to_dict()["default_variant"] == "fp16"
+    assert select_variant(model, "fp32").name == "fp32"
+    with pytest.raises(VariantNotFoundError):
+        select_variant(model, "int8")
+
+
+def test_capabilities_require_record_mode():
+    with pytest.raises(ValueError):
+        Capabilities(tasks=("entities", "records"), records=True)
+
+
+def test_parse_alias(monkeypatch):
+    model = CatalogModel(
+        id="demo",
+        name="Demo",
+        contract="fake",
+        license="MIT",
+        params="",
+        architecture="",
+        variants=(_variant("fp16"),),
+    )
+    monkeypatch.setitem(catalog.CATALOG_BY_ID, "demo", model)
+    assert parse_alias("demo@fp16") == ("demo", "fp16")
+    assert parse_alias("demo@int8") == ("demo@int8", None)
+    assert parse_alias("other") == ("other", None)

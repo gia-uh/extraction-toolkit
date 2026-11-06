@@ -1,0 +1,55 @@
+# FAQ
+
+## Does the toolkit classify?
+
+No. It receives an already-resolved schema. Classification belongs to
+`decision-toolkit` or the app that calls the extractor.
+
+## Does every record extraction need a schema?
+
+Yes. `fields` and `head` both use the caller schema. “Head” means the graph
+contains a record head, not that the schema disappears.
+
+## Can I use a local ONNX model?
+
+Yes:
+
+```python
+Extractor.from_onnx("./model", adapter="gliner_span", files={...})
+```
+
+Custom models bypass catalog verification; you own the contract and license.
+
+## Does it use PyTorch?
+
+No. The runtime is ONNX Runtime. PyTorch belongs to an optional export toolchain
+outside this package.
+
+## Does it read the HuggingFace cache?
+
+No. Downloads go to the toolkit cache (`~/.local/share/extraction-toolkit/models`)
+and are hash-checked. `xtk models download` is the only network command.
+
+## Can I run it on GPU?
+
+The current engine opens `CPUExecutionProvider` only. GPU providers are a future
+extension, not a v0.1 promise.
+
+## Why is the catalog empty?
+
+Only verified exports enter the catalog. The scaffold does not pretend a model is
+runnable. See [Roadmap](ROADMAP.md).
+
+## What is `record_mode`?
+
+The decoder declared by the export: `fields` (adapter assembles records from
+field spans) or `head` (the graph has a record head). It is a capability, not a
+wire preference.
+
+## How do I add a model?
+
+1. Verify the ONNX I/O and run a smoke test.
+2. Add a `Variant` with repo, graphs, hashes and revision.
+3. Implement or reuse the contract adapter.
+4. Add a model card and tests.
+5. Only then add it to `CATALOG`.

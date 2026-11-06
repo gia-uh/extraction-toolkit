@@ -1,0 +1,47 @@
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+from extraction_toolkit.errors import ModelNotFoundError
+from extraction_toolkit.models import ModelStore
+
+
+def _source(tmp_path: Path) -> Path:
+    source = tmp_path / "source"
+    source.mkdir()
+    (source / "encoder.onnx").write_bytes(b"not-a-real-onnx")
+    (source / "tokenizer.json").write_text("{}", encoding="utf-8")
+    return source
+
+
+def test_store_import_and_resolve(home, tmp_path):
+    store = ModelStore(home=home)
+    entry = store.import_model(
+        _source(tmp_path),
+        name="demo",
+        adapter="fake",
+        files={"encoder": "encoder.onnx", "tokenizer": "tokenizer.json"},
+    )
+    assert entry.identifier == "demo"
+    assert entry.variant == "local"
+    assert store.get("demo") is not None
+    resolved = store.resolve("demo")
+    assert resolved.path is not None
+    assert resolved.files["encoder"] == "encoder.onnx"
+
+
+def test_store_use_and_delete(home, tmp_path):
+    store = ModelStore(home=home)
+    store.import_model(_source(tmp_path), name="demo", adapter="fake")
+    store.use("demo")
+    assert store.current() == "demo"
+    with pytest.raises(ModelNotFoundError):
+        store.delete("demo")
+
+
+def test_unknown_model_raises(home):
+    store = ModelStore(home=home)
+    with pytest.raises(ModelNotFoundError):
+        store.resolve("missing-model")

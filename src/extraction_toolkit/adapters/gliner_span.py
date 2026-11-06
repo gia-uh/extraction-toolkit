@@ -1,0 +1,37 @@
+"""Planned adapter for the GLiNER v2.1 span-grid contract.
+
+This module is a scaffold. It will be implemented when the corresponding ONNX
+export passes the verification gate.
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+from ..errors import AdapterNotImplementedError
+
+
+class GlinerSpanAdapter:
+    """Planned GLiNER v2.1 span-grid adapter."""
+
+    name = "gliner_span"
+
+    def __init__(self, **options: Any) -> None:
+        self.options = dict(options)
+
+    def _not_ready(self) -> None:
+        raise AdapterNotImplementedError(
+            "adapter 'gliner_span' is planned but not implemented; verify its ONNX export first"
+        )
+
+    def extract_entities(self, *args: Any, **kwargs: Any) -> Any:
+        self._not_ready()
+
+    def extract_relations(self, *args: Any, **kwargs: Any) -> Any:
+        self._not_ready()
+
+    def extract_records(self, *args: Any, **kwargs: Any) -> Any:
+        self._not_ready()
+
+
+__all__ = ["GlinerSpanAdapter"]
