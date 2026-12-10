@@ -8,9 +8,12 @@ from __future__ import annotations
 
 from .common import ErrorDetail, ErrorResponse, WireUsage, error_payload
 from .extract_v1 import (
+    AttributeModel,
+    AttributeSpecModel,
     EntityModel,
     ExtractBatchRequest,
     ExtractBatchResponse,
+    ExtractionOptionsModel,
     ExtractRequest,
     ExtractResponse,
     ExtractSchemaModel,
@@ -22,9 +25,17 @@ from .extract_v1 import (
     response_from_extraction,
     schema_to_model,
 )
-from .mapping import extraction_response, request_kwargs, request_schema, schema_payload
+from .mapping import (
+    extraction_response,
+    request_kwargs,
+    request_options,
+    request_schema,
+    schema_payload,
+)
 
 __all__ = [
+    "AttributeModel",
+    "AttributeSpecModel",
     "EntityModel",
     "ErrorDetail",
     "ErrorResponse",
@@ -33,6 +44,7 @@ __all__ = [
     "ExtractRequest",
     "ExtractResponse",
     "ExtractSchemaModel",
+    "ExtractionOptionsModel",
     "FieldSpecModel",
     "RecordModel",
     "RecordSpecModel",
@@ -42,6 +54,7 @@ __all__ = [
     "error_payload",
     "extraction_response",
     "request_kwargs",
+    "request_options",
     "request_schema",
     "response_from_extraction",
     "schema_payload",

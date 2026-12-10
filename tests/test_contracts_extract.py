@@ -54,3 +54,57 @@ def test_record_schema_wire_roundtrip():
         }
     )
     assert model.to_domain().records is not None
+
+
+def test_nested_record_wire_roundtrip():
+    model = ExtractSchemaModel.model_validate(
+        {
+            "records": {
+                "company": {
+                    "fields": {
+                        "name": {"type": "string", "description": "company name"},
+                        "employees": {
+                            "type": "list",
+                            "description": "employees",
+                            "items": {
+                                "type": "record",
+                                "description": "employee",
+                                "record": {
+                                    "fields": {
+                                        "name": {
+                                            "type": "string",
+                                            "description": "employee name",
+                                        }
+                                    }
+                                },
+                            },
+                        },
+                    }
+                }
+            }
+        }
+    )
+    domain = model.to_domain()
+    assert domain.records is not None
+    field = domain.records.records["company"].fields["employees"]
+    assert field.items is not None
+    assert field.items.record is not None
+
+
+def test_attributes_wire_roundtrip():
+    model = ExtractSchemaModel.model_validate(
+        {
+            "entities": {"person": "names"},
+            "attributes": {
+                "sentiment": {
+                    "label": "sentiment",
+                    "choices": ["positive", "negative"],
+                    "applies_to": ["person"],
+                }
+            },
+        }
+    )
+    domain = model.to_domain()
+    assert domain.attributes is not None
+    assert domain.attributes.attributes["sentiment"].choices == ("positive", "negative")
+    assert "attributes" in domain.to_dict()

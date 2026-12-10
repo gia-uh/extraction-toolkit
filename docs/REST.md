@@ -39,7 +39,12 @@ POST /v1/extract
       }
     }
   },
-  "threshold": 0.5
+  "threshold": 0.5,
+  "options": {
+    "entity_threshold": 0.5,
+    "relation_threshold": 0.6,
+    "record_threshold": 0.5
+  }
 }
 ```
 
@@ -53,6 +58,7 @@ POST /v1/extract
   "record_mode": "fields",
   "entities": [],
   "relations": [],
+  "attributes": [],
   "records": [
     {
       "type": "contact",

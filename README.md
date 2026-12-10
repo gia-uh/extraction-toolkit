@@ -8,10 +8,11 @@ One ONNX engine, one adapter per model contract, a curated catalog, a local mode
 store, and three surfaces: library, CLI (`xtk`) and REST. CPU-first. No Torch in
 the runtime.
 
-> **Status:** scaffold. The core types, facade, store, CLI and wire contracts are
-> in place; the first real adapters (`gliner_span`, `gliner25_boundary`,
-> `gliformer`, ...) are the next implementation phase. The catalog is empty until
-> an ONNX export passes the verification gate.
+> **Status:** F0/F1 with working `gliner25_boundary`, `gliner_span` and
+> `nuner_zero` adapters. The core types, schema IR, capability planner, store,
+> CLI and wire contracts are in place; `gliformer` and `gliner_relex` are the
+> next adapters. The catalog is empty until an ONNX export passes the
+> verification gate.
 
 ## Install
 
@@ -31,7 +32,7 @@ pip install "extraction-toolkit[onnx]"
 ```python
 from extraction_toolkit import Extractor, entities, schema
 
-ext = Extractor("gliner2.5-multi")  # after the model is in the catalog and cache
+ext = Extractor("gliner2.5-multi", variant="int8")  # cached local export
 result = ext.extract(
     "Apple CEO Tim Cook announced iPhone 15 in Cupertino.",
     schema(entities={"person": "names of people", "company": "companies"}),
@@ -72,17 +73,18 @@ are verified. `xtk models list` shows them as `cached`.
 
 ```
 src/extraction_toolkit/
-  extractor.py      facade: resolve, lifecycle, capability gate, orchestration
-  schema.py         field(), record(), entities(), relations(), records(), schema()
-  results.py        Entity, Relation, Record, Extraction, Usage
+  extractor.py      public facade
+  runtime.py        resolve / load / warmup / close
+  service.py        capability validation, plan, dispatch, result assembly
+  options.py        per-task thresholds and execution options
+  schema.py         schema IR: entities, relations, records, attributes
+  results.py        Entity, Relation, Record, Attribute, TaskResult, Extraction
   catalog.py        CatalogModel, Variant, GraphSpec, Capabilities, ModelInfo
   models.py         ModelStore: download / cache / verify / import / use
   config.py         toolkit home and config.json
   registry.py       lazy multi-model registry for REST
   engine/           the one ONNX runtime
-  tasks/            entity / relation / record frontends
-  adapters/         contract adapters (one class per contract)
-  record_decoders/  record decoders: fields and head
+  adapters/         protocols, registry and decoder helpers
   contracts/        Pydantic wire models and pure mappings
   cli.py            xtk
   server.py         POST /v1/extract and metadata endpoints

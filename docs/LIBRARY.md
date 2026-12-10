@@ -11,7 +11,7 @@ entity_schema = entities({
 })
 
 relation_schema = relations({
-    "works_for": relation("person", "company", from_entities=True),
+    "works_for": relation("person", "company"),
 })
 
 record_schema = records({
@@ -43,11 +43,21 @@ sections are rejected with `InvalidSchemaError`.
 ## Extract
 
 ```python
-from extraction_toolkit import Extractor
+from extraction_toolkit import Extractor, ExtractionOptions
 
-with Extractor("gliner2.5-multi", variant="fp16") as extractor:
-    result = extractor.extract(text, full, threshold=0.5)
+with Extractor.from_pretrained("gliner2.5-multi", variant="fp16") as extractor:
+    result = extractor.extract(
+        text,
+        full,
+        options=ExtractionOptions(entity_threshold=0.5, relation_threshold=0.6),
+    )
     print(result.entities, result.relations, result.records)
+```
+
+`structure()` accepts a Pydantic model or a JSON Schema object:
+
+```python
+result = extractor.structure(text, CompanyModel)
 ```
 
 Convenience methods:

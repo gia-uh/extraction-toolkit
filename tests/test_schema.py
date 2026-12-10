@@ -83,9 +83,7 @@ def test_records_require_schema(fake_extractor):
 
 
 def test_unsupported_task_is_rejected_before_inference():
-    adapter = FakeAdapter(
-        capabilities=Capabilities(tasks=("entities",), relations=False, records=False)
-    )
+    adapter = FakeAdapter(capabilities=Capabilities(tasks=frozenset({"entities"})))
     extractor = Extractor(adapter=adapter)
     with pytest.raises(UnsupportedCapabilityError):
         extractor.extract(
@@ -98,9 +96,8 @@ def test_unsupported_task_is_rejected_before_inference():
 def test_record_mode_mismatch_is_rejected():
     adapter = FakeAdapter(
         capabilities=Capabilities(
-            tasks=("entities", "records"),
-            records=True,
-            record_mode="fields",
+            tasks=frozenset({"entities", "records"}),
+            record_modes=frozenset({"fields"}),
         )
     )
     extractor = Extractor(adapter=adapter)

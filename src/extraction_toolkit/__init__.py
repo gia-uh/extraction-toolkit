@@ -1,17 +1,32 @@
 """extraction-toolkit — local-first encoder extractors on ONNX.
 
-One engine, one adapter per model contract, schema-first extraction of entities,
-relations and records, with library, CLI and REST surfaces.
+One engine, one adapter contract, schema-first extraction of entities,
+relations, records and span attributes, with library, CLI and REST surfaces.
 """
 
 from __future__ import annotations
 
 __version__ = "0.1.0"
 
+from .adapters import (
+    AttributeExtractor,
+    EntityExtractor,
+    RecordExtractor,
+    RelationExtractor,
+    SchemaExtractor,
+)
 from .calibration import brier_score, expected_calibration_error, threshold_sweep
-from .catalog import Capabilities, CatalogModel, GraphSpec, ModelInfo, Variant
+from .catalog import (
+    Capabilities,
+    CatalogModel,
+    ExportCapabilities,
+    GraphSpec,
+    ModelInfo,
+    Variant,
+)
 from .config import Config, load_config, save_config
 from .errors import (
+    AdapterContractError,
     AdapterError,
     AdapterNotAvailableError,
     AdapterNotImplementedError,
@@ -31,15 +46,18 @@ from .errors import (
     VerificationError,
 )
 from .extractor import Extractor
-from .models import ModelEntry, ModelStore, ResolvedModel
+from .models import ModelEntry, ModelStore, ResolvedExport, ResolvedModel
 from .observability import (
     configure_logging,
     ensure_request_id,
     get_request_id,
     request_context,
 )
-from .results import Entity, Extraction, Record, Relation, Usage
+from .options import ExtractionOptions
+from .results import Attribute, Entity, Extraction, Record, Relation, TaskResult, Usage
 from .schema import (
+    AttributeSchema,
+    AttributeSpec,
     Cardinality,
     EntitySchema,
     ExtractionSchema,
@@ -50,6 +68,7 @@ from .schema import (
     RecordSpec,
     RelationSchema,
     RelationSpec,
+    attributes,
     entities,
     field,
     normalize_schema,
@@ -59,22 +78,32 @@ from .schema import (
     relations,
     schema,
 )
-from .tasks import run_entities, run_records, run_relations
+from .service import ExtractionPlan, ExtractionService, PlanStep
 
 __all__ = [
+    "AdapterContractError",
     "AdapterError",
     "AdapterNotAvailableError",
     "AdapterNotImplementedError",
+    "Attribute",
+    "AttributeExtractor",
+    "AttributeSchema",
+    "AttributeSpec",
     "BackendFailureError",
     "Capabilities",
     "Cardinality",
     "CatalogModel",
     "Config",
     "Entity",
+    "EntityExtractor",
     "EntitySchema",
+    "ExportCapabilities",
     "ExportNotVerifiedError",
     "Extraction",
+    "ExtractionOptions",
+    "ExtractionPlan",
     "ExtractionSchema",
+    "ExtractionService",
     "ExtractionToolkitError",
     "Extractor",
     "FieldMode",
@@ -88,15 +117,21 @@ __all__ = [
     "ModelNotFoundError",
     "ModelNotDownloadedError",
     "ModelStore",
+    "PlanStep",
     "Record",
+    "RecordExtractor",
     "RecordSchema",
     "RecordSpec",
     "Relation",
+    "RelationExtractor",
     "RelationSchema",
     "RelationSpec",
+    "ResolvedExport",
     "ResolvedModel",
+    "SchemaExtractor",
     "SchemaRequiredError",
     "ServerBusyError",
+    "TaskResult",
     "TextTooLongError",
     "TruncationError",
     "UnsupportedCapabilityError",
@@ -105,6 +140,7 @@ __all__ = [
     "VariantNotFoundError",
     "VerificationError",
     "__version__",
+    "attributes",
     "brier_score",
     "configure_logging",
     "entities",
@@ -119,9 +155,6 @@ __all__ = [
     "relation",
     "relations",
     "request_context",
-    "run_entities",
-    "run_records",
-    "run_relations",
     "save_config",
     "schema",
     "threshold_sweep",

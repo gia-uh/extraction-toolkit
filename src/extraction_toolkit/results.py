@@ -1,7 +1,8 @@
 """Typed extraction results.
 
-Adapters return these dataclasses (never ONNX arrays). Offsets are half-open
-code-point offsets over the original text.
+Adapters return :class:`TaskResult`; the facade adds model identity, latency and
+request metadata to produce :class:`Extraction`. Offsets are half-open code-point
+offsets over the original text.
 """
 
 from __future__ import annotations
@@ -131,7 +132,71 @@ class Record:
         }
 
 
+@dataclass(frozen=True)
+class Attribute:
+    """A span-level attribute such as sentiment attached to an entity."""
+
+    label: str
+    value: Any
+    entity: Entity | None = None
+    score: float | None = None
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.label, str) or not self.label.strip():
+            raise ValueError("Attribute.label must be a non-empty string")
+
+    def to_dict(self) -> dict[str, Any]:
+        payload: dict[str, Any] = {"label": self.label, "value": self.value}
+        if self.entity is not None:
+            payload["entity"] = self.entity.to_dict()
+        if self.score is not None:
+            payload["score"] = float(self.score)
+        return payload
+
+
 RecordMode = Literal["fields", "head"]
+
+
+@dataclass(frozen=True)
+class TaskResult:
+    """What one adapter handler returns before the facade adds identity metadata."""
+
+    entities: tuple[Entity, ...] = ()
+    relations: tuple[Relation, ...] = ()
+    records: tuple[Record, ...] = ()
+    attributes: tuple[Attribute, ...] = ()
+    warnings: tuple[str, ...] = ()
+    truncated: bool = False
+    usage: Usage | None = None
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "entities", tuple(self.entities))
+        object.__setattr__(self, "relations", tuple(self.relations))
+        object.__setattr__(self, "records", tuple(self.records))
+        object.__setattr__(self, "attributes", tuple(self.attributes))
+        object.__setattr__(self, "warnings", tuple(str(warning) for warning in self.warnings))
+
+    def merge(self, other: TaskResult) -> TaskResult:
+        """Combine two handler results without losing warnings/usage."""
+        usage = self.usage
+        if other.usage is not None:
+            if usage is None:
+                usage = other.usage
+            else:
+                usage = Usage(
+                    input_tokens=usage.input_tokens + other.usage.input_tokens,
+                    output_tokens=usage.output_tokens + other.usage.output_tokens,
+                    estimated=usage.estimated or other.usage.estimated,
+                )
+        return TaskResult(
+            entities=self.entities + other.entities,
+            relations=self.relations + other.relations,
+            records=self.records + other.records,
+            attributes=self.attributes + other.attributes,
+            warnings=tuple(dict.fromkeys(self.warnings + other.warnings)),
+            truncated=self.truncated or other.truncated,
+            usage=usage,
+        )
 
 
 @dataclass(frozen=True)
@@ -141,6 +206,7 @@ class Extraction:
     entities: tuple[Entity, ...] = ()
     relations: tuple[Relation, ...] = ()
     records: tuple[Record, ...] = ()
+    attributes: tuple[Attribute, ...] = ()
     model: str | None = None
     variant: str | None = None
     adapter: str | None = None
@@ -155,6 +221,7 @@ class Extraction:
         object.__setattr__(self, "entities", tuple(self.entities))
         object.__setattr__(self, "relations", tuple(self.relations))
         object.__setattr__(self, "records", tuple(self.records))
+        object.__setattr__(self, "attributes", tuple(self.attributes))
         object.__setattr__(self, "warnings", tuple(str(warning) for warning in self.warnings))
 
     def to_payload(self) -> dict[str, Any]:
@@ -167,6 +234,7 @@ class Extraction:
             "entities": [entity.to_dict() for entity in self.entities],
             "relations": [relation.to_dict() for relation in self.relations],
             "records": [record.to_dict() for record in self.records],
+            "attributes": [attribute.to_dict() for attribute in self.attributes],
             "usage": self.usage.to_dict(),
             "latency_ms": self.latency_ms,
             "warnings": list(self.warnings),
@@ -178,4 +246,13 @@ class Extraction:
         return self.to_payload()
 
 
-__all__ = ["Entity", "Extraction", "Record", "RecordMode", "Relation", "Usage"]
+__all__ = [
+    "Attribute",
+    "Entity",
+    "Extraction",
+    "Record",
+    "RecordMode",
+    "Relation",
+    "TaskResult",
+    "Usage",
+]

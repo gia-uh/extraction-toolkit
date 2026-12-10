@@ -32,8 +32,8 @@ Without a schema, `Extractor.extract_records()` / `extract()` raises
 | `fields` | each field becomes a query | independent spans | adapter groups by anchor/cardinality and normalizes |
 | `head` | schema is passed to a record head | record-level output | model; adapter translates |
 
-The decoder is declared by the model's `Capabilities.record_mode`. The caller may
-request a mode, but if the model does not support it the result is
+The decoder is declared by the export's `Capabilities.record_modes`. The caller
+may request a mode, but if the export does not support it the result is
 `UnsupportedCapabilityError`, never a silent empty list.
 
 ## Field types and modes

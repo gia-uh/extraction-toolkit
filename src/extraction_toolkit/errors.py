@@ -65,6 +65,12 @@ class AdapterNotImplementedError(AdapterNotAvailableError):
     code = "adapter_not_implemented"
 
 
+class AdapterContractError(AdapterError):
+    """An adapter declares a task but does not implement the matching protocol."""
+
+    code = "adapter_contract_error"
+
+
 class BackendFailureError(AdapterError):
     """ONNX Runtime, the tokenizer or another backend failed."""
 
@@ -124,6 +130,7 @@ class ServerBusyError(ExtractionToolkitError):
 
 
 __all__ = [
+    "AdapterContractError",
     "AdapterError",
     "AdapterNotAvailableError",
     "AdapterNotImplementedError",

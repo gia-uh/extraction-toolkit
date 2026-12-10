@@ -7,17 +7,17 @@ only place for models that are still being researched, exported or verified.
 
 | Family | Tasks | Contract / decoder | Status |
 |---|---|---|---|
-| GLiNER 2.5 | entities, relations, records | `gliner25_boundary` + `relation_scorer`; `record_mode="fields"` | export exists; pending F1/F2 verification |
-| GLiNER v2.1 | entities | `gliner_span` | export exists; pending F1 |
-| NuNER Zero | entities | `nuner_zero` | export exists; pending F1 |
-| GLiFormer | entities, relations, records | `gliformer`; `record_mode="head"` | I/O inspected; pending F2 |
+| GLiNER 2.5 | entities, relations, records | `gliner25_boundary` + `relation_scorer`; `record_modes={"fields"}` | adapter implemented; catalog entry pending verification |
+| GLiNER v2.1 | entities | `gliner_span` | adapter implemented; catalog entry pending verification |
+| NuNER Zero | entities | `nuner_zero` | adapter implemented; catalog entry pending verification |
+| GLiFormer | entities, relations, records | `gliformer`; `record_modes={"head"}` | I/O inspected; adapter pending F2 |
 | GLiNER-relex | entities, relations | `gliner_relex` | I/O inspected; pending F2 |
 
 ## v1.1
 
 - GLiNER-X, GLiNER PII, GLiNER multi-task, Wikineural, JobBERT, multilingual PII,
   Medical-NER and `supervised_token`.
-- Export and verify the GLiNER 2.5 `RecordHead` for `record_mode="head"`.
+- Export and verify the GLiNER 2.5 `RecordHead` for `record_modes={"head"}`.
 
 ## v2
 

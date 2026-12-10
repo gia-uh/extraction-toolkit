@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -28,6 +29,7 @@ from .errors import (
 from .extractor import Extractor
 from .models import ModelStore
 from .observability import configure_logging
+from .options import ExtractionOptions
 from .schema import schema as build_schema
 
 PROG = "xtk"
@@ -144,6 +146,10 @@ def build_parser() -> argparse.ArgumentParser:
     extract.add_argument("--schema", type=Path, help="YAML/JSON schema file.")
     extract.add_argument("--labels", help="Comma-separated entity labels (convenience).")
     extract.add_argument("--threshold", type=float, default=0.5)
+    extract.add_argument("--entity-threshold", type=float)
+    extract.add_argument("--relation-threshold", type=float)
+    extract.add_argument("--record-threshold", type=float)
+    extract.add_argument("--attribute-threshold", type=float)
     extract.add_argument("--record-mode", choices=("fields", "head"))
     extract.add_argument("--strict", action="store_true")
     extract.add_argument("--threads", type=int, default=4)
@@ -158,6 +164,10 @@ def build_parser() -> argparse.ArgumentParser:
     batch.add_argument("--input", type=Path, required=True)
     batch.add_argument("--schema", type=Path)
     batch.add_argument("--threshold", type=float, default=0.5)
+    batch.add_argument("--entity-threshold", type=float)
+    batch.add_argument("--relation-threshold", type=float)
+    batch.add_argument("--record-threshold", type=float)
+    batch.add_argument("--attribute-threshold", type=float)
     batch.add_argument("--threads", type=int, default=4)
     _add_json(batch)
 
@@ -225,6 +235,20 @@ def _read_text(args: argparse.Namespace) -> str:
     if args.text_file:
         return args.text_file.read_text(encoding="utf-8")
     raise InvalidRequestError("pass --text or --text-file")
+
+
+def _options_from_args(args: argparse.Namespace) -> ExtractionOptions:
+    options = ExtractionOptions.from_threshold(args.threshold)
+    overrides = {
+        "entity_threshold": getattr(args, "entity_threshold", None),
+        "relation_threshold": getattr(args, "relation_threshold", None),
+        "record_threshold": getattr(args, "record_threshold", None),
+        "attribute_threshold": getattr(args, "attribute_threshold", None),
+    }
+    return replace(
+        options,
+        **{name: value for name, value in overrides.items() if value is not None},
+    )
 
 
 def _models(args: argparse.Namespace) -> int:
@@ -358,7 +382,7 @@ def _extract(args: argparse.Namespace) -> int:
     result = extractor.extract(
         text,
         schema,
-        threshold=args.threshold,
+        options=_options_from_args(args),
         record_mode=getattr(args, "record_mode", None),
         strict=args.strict,
     )
@@ -375,7 +399,7 @@ def _extract_batch(args: argparse.Namespace) -> int:
     ]
     texts = [str(row["text"]) for row in rows]
     extractor = Extractor(args.model, variant=args.variant, home=args.home, threads=args.threads)
-    results = extractor.extract_many(texts, schema, threshold=args.threshold)
+    results = extractor.extract_many(texts, schema, options=_options_from_args(args))
     _print({"results": [result.to_payload() for result in results]}, args.json)
     return EXIT_OK
 

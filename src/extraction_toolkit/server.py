@@ -296,7 +296,25 @@ def create_app(
 
     @app.get("/v1/models", tags=["models"], dependencies=protected)
     async def list_models() -> dict[str, Any]:
-        return {"models": [model.info.to_dict() for model in catalog.CATALOG]}
+        models = [model.info.to_dict() for model in catalog.CATALOG]
+        catalog_ids = {model.id for model in catalog.CATALOG}
+        for entry in registry.store.entries():
+            if entry.identifier in catalog_ids:
+                continue
+            models.append(
+                {
+                    "id": entry.identifier,
+                    "variant": entry.variant,
+                    "contract": entry.contract or entry.adapter,
+                    "adapter": entry.adapter,
+                    "status": "cached",
+                    "capabilities": (
+                        entry.capabilities.to_dict() if entry.capabilities is not None else None
+                    ),
+                    "files": dict(entry.files),
+                }
+            )
+        return {"models": models}
 
     @app.get("/v1/models/{model_name:path}", tags=["models"], dependencies=protected)
     async def get_model(model_name: str) -> dict[str, Any]:

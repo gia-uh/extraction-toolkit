@@ -4,9 +4,11 @@
 
 ```
 Extractor (extractor.py)
-  -> tasks/ (entity, relation, record frontends)
-    -> adapters/ (prompt, tensors, decoding)
-      -> engine/ (ONNX sessions + tokenizer)
+  -> ModelRuntime (runtime.py)
+  -> ExtractionService (service.py)
+       -> SchemaExtractor (joint/multi-task)
+       or Entity/Relation/Record/Attribute protocols
+         -> engine/ (ONNX sessions + tokenizer)
 ```
 
 The core also owns the catalog, the model store, configuration, the registry,
@@ -17,23 +19,28 @@ concepts.
 
 ```python
 Capabilities(
-    tasks=("entities", "relations", "records"),
-    zero_shot=True,
-    relations=True,
-    records=True,
-    record_mode="fields",
-    languages=("en",),
+    tasks=frozenset({"entities", "relations", "records"}),
+    architectures=frozenset({"boundary"}),
+    decoders={
+        "entities": frozenset({"boundary"}),
+        "relations": frozenset({"relation_scorer"}),
+        "records": frozenset({"fields"}),
+    },
+    relation_input="joint",
+    record_modes=frozenset({"fields"}),
+    modalities=frozenset({"text"}),
+    languages=("multi", "en"),
 )
 ```
 
-Rules enforced before loading a model:
+Capabilities belong to the **export/variant**, not to the model id. Rules:
 
 - every requested task must be in `tasks`;
-- relations require `relations=True`;
-- records require `records=True` and an explicit `record_mode`;
-- `record_mode` must be `fields` or `head`;
+- records require a non-empty `record_modes`;
+- `relation_input` declares whether relations need text, mentions or a joint pass;
 - fixed-label models reject labels outside `labels`;
-- `max_labels` is checked against the schema.
+- `max_labels` is checked against the schema;
+- `record_mode` is resolved from `record_modes`.
 
 ## Errors
 
@@ -48,6 +55,7 @@ Rules enforced before loading a model:
 | `UnsupportedCapabilityError` | `unsupported_capability` | task/decoder not supported |
 | `TextTooLongError` | `text_too_long` | input exceeds the declared context |
 | `TruncationError` | `truncated_input` | strict mode and truncated input |
+| `AdapterContractError` | `adapter_contract_error` | declared task has no protocol |
 | `AdapterError` | `adapter_error` | adapter failed |
 | `BackendFailureError` | `backend_failure` | ONNX Runtime/tokenizer failed |
 | `VerificationError` | `verification_failed` | hash or session check failed |

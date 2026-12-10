@@ -1,8 +1,9 @@
-"""Adapter contract and shared helpers.
+"""Adapter contracts.
 
-An adapter is the only place that knows a model's usage contract: how to build
-its prompt, which tensors to feed and how to decode its output. Adding a model
-that shares a contract is a catalog variant, not a new adapter.
+An adapter owns a model's usage contract: prompts, tensors and decoding. The
+base ``Adapter`` only declares identity and capabilities; task support is
+expressed through the optional protocols below. A model that handles several
+tasks in one pass implements ``SchemaExtractor`` and the facade calls it once.
 """
 
 from __future__ import annotations
@@ -12,26 +13,46 @@ from typing import Protocol, runtime_checkable
 
 from ..catalog import Capabilities
 from ..engine import OnnxEngine
-from ..results import Entity, Record, Relation
-from ..schema import RecordSchema, RelationSpec
+from ..options import ExtractionOptions
+from ..results import Entity, TaskResult
+from ..schema import AttributeSchema, ExtractionSchema, RecordSchema, RelationSpec
 
 
-@runtime_checkable
 class Adapter(Protocol):
-    """What :class:`~extraction_toolkit.extractor.Extractor` needs."""
+    """Every adapter has a name and an export capability descriptor."""
 
     name: str
     capabilities: Capabilities
 
+
+@runtime_checkable
+class SchemaExtractor(Protocol):
+    """The primary contract for joint/multi-task models."""
+
+    def extract(
+        self,
+        engine: OnnxEngine | None,
+        text: str,
+        schema: ExtractionSchema,
+        *,
+        options: ExtractionOptions,
+    ) -> TaskResult: ...
+
+
+@runtime_checkable
+class EntityExtractor(Protocol):
     def extract_entities(
         self,
         engine: OnnxEngine | None,
         text: str,
         labels: Mapping[str, str],
         *,
-        threshold: float,
-    ) -> tuple[Entity, ...]: ...
+        options: ExtractionOptions,
+    ) -> TaskResult: ...
 
+
+@runtime_checkable
+class RelationExtractor(Protocol):
     def extract_relations(
         self,
         engine: OnnxEngine | None,
@@ -39,9 +60,12 @@ class Adapter(Protocol):
         relations: Mapping[str, RelationSpec],
         entities: tuple[Entity, ...],
         *,
-        threshold: float,
-    ) -> tuple[Relation, ...]: ...
+        options: ExtractionOptions,
+    ) -> TaskResult: ...
 
+
+@runtime_checkable
+class RecordExtractor(Protocol):
     def extract_records(
         self,
         engine: OnnxEngine | None,
@@ -49,8 +73,21 @@ class Adapter(Protocol):
         schema: RecordSchema,
         *,
         mode: str,
-        threshold: float,
-    ) -> tuple[Record, ...]: ...
+        options: ExtractionOptions,
+    ) -> TaskResult: ...
+
+
+@runtime_checkable
+class AttributeExtractor(Protocol):
+    def extract_attributes(
+        self,
+        engine: OnnxEngine | None,
+        text: str,
+        schema: AttributeSchema,
+        entities: tuple[Entity, ...],
+        *,
+        options: ExtractionOptions,
+    ) -> TaskResult: ...
 
 
 def first_span(text: str, needle: str, *, fallback: str | None = None) -> tuple[str, int, int]:
@@ -65,4 +102,12 @@ def first_span(text: str, needle: str, *, fallback: str | None = None) -> tuple[
     return value, start, start + len(value)
 
 
-__all__ = ["Adapter", "first_span"]
+__all__ = [
+    "Adapter",
+    "AttributeExtractor",
+    "EntityExtractor",
+    "RecordExtractor",
+    "RelationExtractor",
+    "SchemaExtractor",
+    "first_span",
+]

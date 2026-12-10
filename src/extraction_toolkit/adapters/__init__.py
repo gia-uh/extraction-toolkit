@@ -11,8 +11,20 @@ from __future__ import annotations
 import logging
 from typing import Any
 
-from ..errors import AdapterNotAvailableError, AdapterNotImplementedError
-from .base import Adapter
+from ..catalog import Capabilities
+from ..errors import (
+    AdapterContractError,
+    AdapterNotAvailableError,
+    AdapterNotImplementedError,
+)
+from .base import (
+    Adapter,
+    AttributeExtractor,
+    EntityExtractor,
+    RecordExtractor,
+    RelationExtractor,
+    SchemaExtractor,
+)
 from .fake import FakeAdapter
 
 logger = logging.getLogger(__name__)
@@ -21,8 +33,19 @@ ADAPTERS: dict[str, Any] = {
     "fake": FakeAdapter,
 }
 
+#: Heavy adapters are imported only when a real model selects them, so the core
+#: package does not require numpy/onnxruntime just to import the toolkit.
+_LAZY_ADAPTERS: dict[str, tuple[str, str]] = {
+    "gliner25_boundary": ("gliner25_boundary", "Gliner25BoundaryAdapter"),
+    "gliner_span": ("gliner_span", "GlinerSpanAdapter"),
+    "nuner_zero": ("gliner_span", "NunerZeroAdapter"),
+}
+
 _REQUIRED_ROLES: dict[str, frozenset[str]] = {
     "fake": frozenset(),
+    "gliner25_boundary": frozenset({"encoder", "boundary", "tokenizer"}),
+    "gliner_span": frozenset({"model", "tokenizer", "gliner_config"}),
+    "nuner_zero": frozenset({"model", "tokenizer", "gliner_config"}),
 }
 
 _ENTRY_POINTS_LOADED = False
@@ -66,16 +89,57 @@ def _load_entry_points() -> None:
             logger.warning("could not load adapter entry point %s: %s", entry_point.name, error)
 
 
+def _load_lazy(name: str) -> Any | None:
+    target = _LAZY_ADAPTERS.get(name)
+    if target is None:
+        return None
+    module_name, class_name = target
+    from importlib import import_module
+
+    module = import_module(f".{module_name}", __package__)
+    adapter_type = getattr(module, class_name)
+    ADAPTERS[name] = adapter_type
+    return adapter_type
+
+
 def create_adapter(name: str, **options: Any) -> Adapter:
-    """Instantiate adapter ``name``."""
+    """Instantiate adapter ``name`` (lazily importing heavy adapters)."""
     _load_entry_points()
-    adapter_type = ADAPTERS.get(name)
+    adapter_type = ADAPTERS.get(name) or _load_lazy(name)
     if adapter_type is None:
         raise AdapterNotImplementedError(
             f"adapter {name!r} is not implemented yet; it is written when its real ONNX "
             "export is inspected (no speculative adapters)"
         )
     return adapter_type(**options)
+
+
+def validate_adapter_contract(adapter: Adapter) -> None:
+    """Fail fast when declared tasks are not backed by a protocol."""
+    capabilities = getattr(adapter, "capabilities", None)
+    if not isinstance(capabilities, Capabilities):
+        raise AdapterContractError(
+            f"adapter {getattr(adapter, 'name', type(adapter).__name__)!r} "
+            "does not declare Capabilities"
+        )
+    if isinstance(adapter, SchemaExtractor):
+        return
+    protocols = {
+        "entities": EntityExtractor,
+        "relations": RelationExtractor,
+        "records": RecordExtractor,
+        "attributes": AttributeExtractor,
+    }
+    missing = [
+        task
+        for task in capabilities.tasks
+        if task in protocols and not isinstance(adapter, protocols[task])
+    ]
+    if missing:
+        raise AdapterContractError(
+            f"adapter {getattr(adapter, 'name', type(adapter).__name__)!r} declares "
+            f"{sorted(missing)} but does not implement the matching protocol(s)"
+        )
 
 
 def required_roles(name: str, files: Any = None) -> frozenset[str]:
@@ -111,8 +175,14 @@ __all__ = [
     "Adapter",
     "FakeAdapter",
     "create_adapter",
+    "AttributeExtractor",
+    "EntityExtractor",
+    "RecordExtractor",
+    "RelationExtractor",
+    "SchemaExtractor",
     "register_adapter",
     "required_roles",
     "unregister_adapter",
+    "validate_adapter_contract",
     "validate_adapter_files",
 ]

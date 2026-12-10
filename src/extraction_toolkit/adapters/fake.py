@@ -1,8 +1,8 @@
 """Deterministic adapter used by the fast test suite and the scaffold examples.
 
-It is intentionally not a model: it exercises the core contract (capabilities,
-schema passing, result normalization, records assembly and wire projections)
-without downloading anything.
+It is intentionally not a model: it exercises the adapter contracts, schema
+passing, joint extraction, records, attributes and result normalization without
+downloading anything.
 """
 
 from __future__ import annotations
@@ -13,8 +13,15 @@ from typing import Any
 
 from ..catalog import Capabilities
 from ..engine import OnnxEngine
-from ..results import Entity, Record, Relation
-from ..schema import FieldSpec, RecordSchema, RelationSpec
+from ..options import ExtractionOptions
+from ..results import Attribute, Entity, Record, Relation, TaskResult, Usage
+from ..schema import (
+    AttributeSchema,
+    ExtractionSchema,
+    FieldSpec,
+    RecordSchema,
+    RelationSpec,
+)
 from .base import first_span
 
 
@@ -28,31 +35,80 @@ class FakeAdapter:
         *,
         capabilities: Capabilities | None = None,
         error: Exception | None = None,
+        warnings: tuple[str, ...] = (),
+        truncated: bool = False,
     ) -> None:
         self.capabilities = capabilities or Capabilities(
-            tasks=("entities", "relations", "records"),
-            zero_shot=True,
-            relations=True,
-            records=True,
-            record_mode="fields",
+            tasks=frozenset({"entities", "relations", "records", "attributes"}),
+            architectures=frozenset({"fake"}),
+            record_modes=frozenset({"fields"}),
+            relation_input="joint",
+            modalities=frozenset({"text"}),
             languages=("en",),
             batch=True,
         )
         self._error = error
+        self._warnings = tuple(warnings)
+        self._truncated = bool(truncated)
         self.calls: list[dict[str, Any]] = []
 
     def _check(self) -> None:
         if self._error is not None:
             raise self._error
 
+    def _result(self, **kwargs: Any) -> TaskResult:
+        text = str(kwargs.pop("text", ""))
+        return TaskResult(
+            **kwargs,
+            warnings=self._warnings,
+            truncated=self._truncated,
+            usage=Usage(input_tokens=len(text.split()), estimated=True),
+        )
+
+    # ------------------------------------------------------------------ joint
+    def extract(
+        self,
+        engine: OnnxEngine | None,
+        text: str,
+        schema: ExtractionSchema,
+        *,
+        options: ExtractionOptions,
+    ) -> TaskResult:
+        self._check()
+        self.calls.append({"task": "schema", "text": text, "schema": schema, "options": options})
+        result = TaskResult()
+        if schema.entities is not None:
+            result = result.merge(self.extract_entities(engine, text, schema.entities.labels, options=options))
+        if schema.relations is not None:
+            result = result.merge(
+                self.extract_relations(
+                    engine,
+                    text,
+                    schema.relations.relations,
+                    result.entities,
+                    options=options,
+                )
+            )
+        if schema.records is not None:
+            mode = next(iter(self.capabilities.record_modes), "fields")
+            result = result.merge(
+                self.extract_records(engine, text, schema.records, mode=mode, options=options)
+            )
+        if schema.attributes is not None:
+            result = result.merge(
+                self.extract_attributes(engine, text, schema.attributes, result.entities, options=options)
+            )
+        return result
+
+    # ------------------------------------------------------------- task methods
     def extract_entities(
         self,
         engine: OnnxEngine | None,
         text: str,
         labels: Mapping[str, str],
         *,
-        threshold: float,
-    ) -> tuple[Entity, ...]:
+        options: ExtractionOptions,
+    ) -> TaskResult:
         self._check()
         self.calls.append({"task": "entities", "text": text, "labels": dict(labels)})
         entities: list[Entity] = []
@@ -76,7 +132,7 @@ class FakeAdapter:
                     score=max(0.0, min(1.0, 0.9 - index * 0.1)),
                 )
             )
-        return tuple(entities)
+        return self._result(entities=tuple(entities), text=text)
 
     def extract_relations(
         self,
@@ -85,8 +141,8 @@ class FakeAdapter:
         relations: Mapping[str, RelationSpec],
         entities: tuple[Entity, ...],
         *,
-        threshold: float,
-    ) -> tuple[Relation, ...]:
+        options: ExtractionOptions,
+    ) -> TaskResult:
         self._check()
         self.calls.append({"task": "relations", "text": text, "relations": dict(relations)})
         by_label: dict[str, Entity] = {}
@@ -98,12 +154,12 @@ class FakeAdapter:
             tail = by_label.get(spec.tail)
             if head is None:
                 value, start, end = first_span(text, spec.head)
-                head = Entity(text=value, label=spec.head, start=start, end=end, score=0.8)
+                head = Entity(text=value, label=spec.head or "entity", start=start, end=end, score=0.8)
             if tail is None:
                 value, start, end = first_span(text, spec.tail)
-                tail = Entity(text=value, label=spec.tail, start=start, end=end, score=0.8)
+                tail = Entity(text=value, label=spec.tail or "entity", start=start, end=end, score=0.8)
             result.append(Relation(head=head, tail=tail, label=label, score=0.8))
-        return tuple(result)
+        return self._result(relations=tuple(result), text=text)
 
     def extract_records(
         self,
@@ -112,8 +168,8 @@ class FakeAdapter:
         schema: RecordSchema,
         *,
         mode: str,
-        threshold: float,
-    ) -> tuple[Record, ...]:
+        options: ExtractionOptions,
+    ) -> TaskResult:
         self._check()
         self.calls.append({"task": "records", "text": text, "schema": schema, "mode": mode})
         records: list[Record] = []
@@ -128,10 +184,33 @@ class FakeAdapter:
                     evidence[name] = (
                         Entity(text=value, label=name, start=start, end=start + len(value), score=0.7),
                     )
-            records.append(
-                Record(type=record_type, fields=fields, evidence=evidence, score=0.8)
-            )
-        return tuple(records)
+            records.append(Record(type=record_type, fields=fields, evidence=evidence, score=0.8))
+        return self._result(records=tuple(records), text=text)
+
+    def extract_attributes(
+        self,
+        engine: OnnxEngine | None,
+        text: str,
+        schema: AttributeSchema,
+        entities: tuple[Entity, ...],
+        *,
+        options: ExtractionOptions,
+    ) -> TaskResult:
+        self._check()
+        self.calls.append({"task": "attributes", "text": text, "schema": schema})
+        attributes: list[Attribute] = []
+        for entity in entities:
+            for label, spec in schema.attributes.items():
+                if spec.applies_to and entity.label not in spec.applies_to:
+                    continue
+                value = spec.choices[0] if spec.choices else "neutral"
+                attributes.append(Attribute(label=label, value=value, entity=entity, score=0.7))
+        return self._result(attributes=tuple(attributes), text=text)
+
+
+def _words(text: str) -> list[str]:
+    words = [word.strip(".,;:!?()[]{}") for word in text.split()]
+    return [word for word in words if word and "@" not in word]
 
 
 def _fake_value(name: str, spec: FieldSpec, text: str) -> Any:
@@ -143,6 +222,10 @@ def _fake_value(name: str, spec: FieldSpec, text: str) -> Any:
         return "2026-01-01"
     if spec.type == "enum":
         return spec.choices[0] if spec.choices else name
+    if spec.type == "record":
+        return {}
+    if spec.type == "list":
+        return []
     lowered = name.lower()
     if lowered in {"email", "e-mail"}:
         match = re.search(r"[\w.+-]+@[\w.-]+\.\w+", text)
@@ -154,11 +237,6 @@ def _fake_value(name: str, spec: FieldSpec, text: str) -> Any:
     if lowered in {"company", "org", "organization"} and words:
         return capitalized[-1] if capitalized else words[-1]
     return name
-
-
-def _words(text: str) -> list[str]:
-    words = [word.strip(".,;:!?()[]{}") for word in text.split()]
-    return [word for word in words if word and "@" not in word]
 
 
 __all__ = ["FakeAdapter"]

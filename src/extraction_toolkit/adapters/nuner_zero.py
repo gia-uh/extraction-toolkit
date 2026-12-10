@@ -1,37 +1,11 @@
-"""Planned adapter for the NuNER Zero token classifier contract.
+"""NuNER Zero re-export.
 
-This module is a scaffold. It will be implemented when the corresponding ONNX
-export passes the verification gate.
+The ONNX export is a fused GLiNER marker/span graph, so the implementation lives
+in :mod:`extraction_toolkit.adapters.gliner_span`.
 """
 
 from __future__ import annotations
 
-from typing import Any
-
-from ..errors import AdapterNotImplementedError
-
-
-class NunerZeroAdapter:
-    """Planned NuNER Zero token classifier adapter."""
-
-    name = "nuner_zero"
-
-    def __init__(self, **options: Any) -> None:
-        self.options = dict(options)
-
-    def _not_ready(self) -> None:
-        raise AdapterNotImplementedError(
-            "adapter 'nuner_zero' is planned but not implemented; verify its ONNX export first"
-        )
-
-    def extract_entities(self, *args: Any, **kwargs: Any) -> Any:
-        self._not_ready()
-
-    def extract_relations(self, *args: Any, **kwargs: Any) -> Any:
-        self._not_ready()
-
-    def extract_records(self, *args: Any, **kwargs: Any) -> Any:
-        self._not_ready()
-
+from .gliner_span import NunerZeroAdapter
 
 __all__ = ["NunerZeroAdapter"]

@@ -7,6 +7,14 @@ All notable changes to this project are documented here.
 ### Added
 
 - Initial scaffold: project metadata, package layout, CI, docs and tests.
+- `SchemaExtractor`/task protocols, `TaskResult`, per-export capabilities and
+  an `ExtractionService` planner.
+- Hierarchical record schema, span attributes, JSON Schema/Pydantic import and
+  per-task thresholds.
+- Working `gliner25_boundary` adapter (entities, relations, records) against the
+  verified local GLiNER 2.5 export.
+- Working `gliner_span` adapter (GLiNER 2.1) and `nuner_zero` adapter (NuNER
+  Zero / NuNER Zero-span).
 - Core types: `ExtractionSchema`, `Entity`, `Relation`, `Record`, `Extraction`,
   `Usage`.
 - `Extractor` facade with lazy loading, capability validation, lifecycle,

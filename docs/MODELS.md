@@ -25,7 +25,10 @@ the runtime catalog. `Extractor("...")` never sees a `pending` model.
       tokenizer.json
 ```
 
-`model.json` records the repo, revision, role -> file map, hashes and adapter.
+`model.json` records the repo, revision, role -> file map, hashes, contract and
+the capabilities of that export. Capabilities live on the variant/export because
+two variants of the same model can use different architectures or record
+decoders.
 Downloads are atomic: a failed download never appears as a usable cache entry.
 
 ## Local preparation script

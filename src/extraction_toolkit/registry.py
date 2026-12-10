@@ -218,11 +218,13 @@ class ModelRegistry:
 
     def is_ready(self) -> tuple[bool, dict[str, object]]:
         if self._fixed is not None:
-            return True, {
+            loaded = self._fixed.is_loaded
+            return loaded, {
                 "model": self._fixed.identifier,
                 "variant": self._fixed.variant,
                 "adapter": self._fixed.adapter_name,
-                "loaded": self._fixed.is_loaded,
+                "loaded": loaded,
+                **({} if loaded else {"detail": "model is not warm"}),
             }
         identifier = self.default_identifier
         if not identifier:

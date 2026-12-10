@@ -22,10 +22,44 @@
       },
       "extra_sha256": {},
       "adapter": "gliner25_boundary",
+      "contract": "gliner25_boundary",
+      "capabilities": {
+        "tasks": [
+          "entities",
+          "relations",
+          "records"
+        ],
+        "architectures": [
+          "boundary"
+        ],
+        "decoders": {
+          "entities": [
+            "boundary"
+          ],
+          "relations": [
+            "relation_scorer"
+          ],
+          "records": [
+            "fields"
+          ]
+        },
+        "relation_input": "joint",
+        "record_modes": [
+          "fields"
+        ],
+        "modalities": [
+          "text"
+        ],
+        "languages": [
+          "multi",
+          "en"
+        ],
+        "max_context": 512
+      },
       "license": "apache-2.0",
       "source": "local",
       "origin": "local:mininvox/models/gliner25",
-      "created_at": "2026-11-06T20:25:26+00:00"
+      "created_at": "2026-12-10T23:33:01+00:00"
     },
     {
       "identifier": "gliner2.5-multi",
@@ -49,10 +83,44 @@
       },
       "extra_sha256": {},
       "adapter": "gliner25_boundary",
+      "contract": "gliner25_boundary",
+      "capabilities": {
+        "tasks": [
+          "entities",
+          "relations",
+          "records"
+        ],
+        "architectures": [
+          "boundary"
+        ],
+        "decoders": {
+          "entities": [
+            "boundary"
+          ],
+          "relations": [
+            "relation_scorer"
+          ],
+          "records": [
+            "fields"
+          ]
+        },
+        "relation_input": "joint",
+        "record_modes": [
+          "fields"
+        ],
+        "modalities": [
+          "text"
+        ],
+        "languages": [
+          "multi",
+          "en"
+        ],
+        "max_context": 512
+      },
       "license": "apache-2.0",
       "source": "local",
       "origin": "local:mininvox/models/gliner25",
-      "created_at": "2026-11-06T20:25:26+00:00"
+      "created_at": "2026-12-10T23:33:02+00:00"
     },
     {
       "identifier": "gliner2.1-multi",
@@ -74,10 +142,33 @@
       },
       "extra_sha256": {},
       "adapter": "gliner_span",
+      "contract": "gliner_span",
+      "capabilities": {
+        "tasks": [
+          "entities"
+        ],
+        "architectures": [
+          "span"
+        ],
+        "decoders": {
+          "entities": [
+            "span_grid"
+          ]
+        },
+        "relation_input": "text",
+        "record_modes": [],
+        "modalities": [
+          "text"
+        ],
+        "languages": [
+          "multi"
+        ],
+        "max_context": 384
+      },
       "license": "apache-2.0",
       "source": "download",
       "origin": "huggingface:onnx-community/gliner_multi-v2.1",
-      "created_at": "2026-11-06T20:25:38+00:00"
+      "created_at": "2026-12-10T23:33:03+00:00"
     },
     {
       "identifier": "nuner-zero",
@@ -99,10 +190,33 @@
       },
       "extra_sha256": {},
       "adapter": "nuner_zero",
+      "contract": "nuner_zero",
+      "capabilities": {
+        "tasks": [
+          "entities"
+        ],
+        "architectures": [
+          "token"
+        ],
+        "decoders": {
+          "entities": [
+            "token"
+          ]
+        },
+        "relation_input": "text",
+        "record_modes": [],
+        "modalities": [
+          "text"
+        ],
+        "languages": [
+          "en"
+        ],
+        "max_context": 384
+      },
       "license": "mit",
       "source": "download",
       "origin": "huggingface:onnx-community/NuNER_Zero",
-      "created_at": "2026-11-06T20:25:39+00:00"
+      "created_at": "2026-12-10T23:33:04+00:00"
     },
     {
       "identifier": "nuner-zero-span",
@@ -124,10 +238,33 @@
       },
       "extra_sha256": {},
       "adapter": "nuner_zero",
+      "contract": "nuner_zero",
+      "capabilities": {
+        "tasks": [
+          "entities"
+        ],
+        "architectures": [
+          "marker"
+        ],
+        "decoders": {
+          "entities": [
+            "span"
+          ]
+        },
+        "relation_input": "text",
+        "record_modes": [],
+        "modalities": [
+          "text"
+        ],
+        "languages": [
+          "en"
+        ],
+        "max_context": 384
+      },
       "license": "mit",
       "source": "download",
       "origin": "huggingface:onnx-community/NuNER_Zero-span",
-      "created_at": "2026-11-06T20:26:20+00:00"
+      "created_at": "2026-12-10T23:33:06+00:00"
     },
     {
       "identifier": "gliformer-base",
@@ -153,10 +290,43 @@
       },
       "extra_sha256": {},
       "adapter": "gliformer",
+      "contract": "gliformer",
+      "capabilities": {
+        "tasks": [
+          "entities",
+          "relations",
+          "records"
+        ],
+        "architectures": [
+          "joint"
+        ],
+        "decoders": {
+          "entities": [
+            "ner"
+          ],
+          "relations": [
+            "relations"
+          ],
+          "records": [
+            "structuring"
+          ]
+        },
+        "relation_input": "joint",
+        "record_modes": [
+          "head"
+        ],
+        "modalities": [
+          "text"
+        ],
+        "languages": [
+          "en"
+        ],
+        "max_context": 384
+      },
       "license": "unknown (upstream)",
       "source": "download",
       "origin": "huggingface:talmago/gliformer-base-v1-onnx",
-      "created_at": "2026-11-06T20:26:22+00:00"
+      "created_at": "2026-12-10T23:33:08+00:00"
     },
     {
       "identifier": "gliner-relex-base",
@@ -180,10 +350,37 @@
       },
       "extra_sha256": {},
       "adapter": "gliner_relex",
+      "contract": "gliner_relex",
+      "capabilities": {
+        "tasks": [
+          "entities",
+          "relations"
+        ],
+        "architectures": [
+          "joint"
+        ],
+        "decoders": {
+          "entities": [
+            "span"
+          ],
+          "relations": [
+            "span_scorer"
+          ]
+        },
+        "relation_input": "joint",
+        "record_modes": [],
+        "modalities": [
+          "text"
+        ],
+        "languages": [
+          "en"
+        ],
+        "max_context": 384
+      },
       "license": "apache-2.0",
       "source": "download",
       "origin": "huggingface:g-gonzalez-brena/gliner-relex-base-onnx",
-      "created_at": "2026-11-06T20:26:23+00:00"
+      "created_at": "2026-12-10T23:33:09+00:00"
     }
   ]
 }

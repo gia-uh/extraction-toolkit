@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
+
+from ..options import ExtractionOptions
 from ..results import Extraction
 from ..schema import ExtractionSchema
 from .extract_v1 import (
@@ -17,12 +20,18 @@ def request_schema(request: ExtractRequest) -> ExtractionSchema:
     return request.schema.to_domain()
 
 
+def request_options(request: ExtractRequest) -> ExtractionOptions:
+    if request.options is not None:
+        options = request.options.to_domain()
+    else:
+        options = ExtractionOptions.from_threshold(request.threshold, strict=request.strict)
+    if request.record_mode is not None:
+        options = replace(options, record_mode=request.record_mode)
+    return options
+
+
 def request_kwargs(request: ExtractRequest) -> dict[str, object]:
-    return {
-        "threshold": request.threshold,
-        "record_mode": request.record_mode,
-        "strict": request.strict,
-    }
+    return {"options": request_options(request)}
 
 
 def extraction_response(result: Extraction) -> ExtractResponse:
@@ -36,6 +45,7 @@ def schema_payload(schema: ExtractionSchema) -> ExtractSchemaModel:
 __all__ = [
     "extraction_response",
     "request_kwargs",
+    "request_options",
     "request_schema",
     "schema_payload",
 ]

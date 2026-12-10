@@ -39,6 +39,9 @@ xtk extract --model gliformer-large --text-file doc.txt \
 
 xtk extract --model gliner2.5-multi --text "..." \
   --schema schema.yaml --record-mode fields --threshold 0.6
+
+xtk extract --model gliner2.5-multi --text "..." --labels person,org \
+  --entity-threshold 0.4 --relation-threshold 0.6
 ```
 
 `--schema` accepts YAML or JSON in the same shape as the REST body. `--labels`

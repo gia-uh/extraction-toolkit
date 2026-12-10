@@ -1,8 +1,8 @@
 """The caller-facing extraction schema.
 
-Every records extraction is schema-first. The schema describes what to extract;
-the model adapter decides how (a ``fields`` decoder assembles records in the
-adapter, a ``head`` decoder reads a record head from the graph).
+The schema is the contract: entities, relations, records and span attributes.
+It is deliberately close to the UIE/GLiNER2 schema vocabulary, while remaining a
+plain Python data structure that can be built from JSON Schema or Pydantic.
 """
 
 from __future__ import annotations
@@ -13,24 +13,32 @@ from typing import Any, Literal
 
 from .errors import InvalidSchemaError
 
-FieldType = Literal["string", "number", "date", "bool", "enum"]
+FieldType = Literal["string", "number", "date", "bool", "enum", "record", "list"]
 FieldMode = Literal["verbatim", "normalize"]
 Cardinality = Literal["one", "many"]
 
-_FIELD_TYPES = {"string", "number", "date", "bool", "enum"}
+_FIELD_TYPES = {"string", "number", "date", "bool", "enum", "record", "list"}
+_SCALAR_FIELD_TYPES = {"string", "number", "date", "bool", "enum"}
 _FIELD_MODES = {"verbatim", "normalize"}
 _CARDINALITIES = {"one", "many"}
 
 
 @dataclass(frozen=True)
 class FieldSpec:
-    """One field of a record schema."""
+    """One field of a record schema.
+
+    ``record`` and ``items`` make the schema recursive, so hierarchical records
+    (company -> departments -> employees) can be represented without a separate
+    schema language.
+    """
 
     type: FieldType
     description: str
     required: bool = False
     mode: FieldMode = "verbatim"
     choices: tuple[str, ...] | None = None
+    record: RecordSpec | None = None
+    items: FieldSpec | None = None
 
     def __post_init__(self) -> None:
         if self.type not in _FIELD_TYPES:
@@ -46,8 +54,23 @@ class FieldSpec:
         if self.type == "enum":
             if not self.choices:
                 raise InvalidSchemaError("an enum field needs a non-empty choices tuple")
-        elif self.choices is not None:
-            raise InvalidSchemaError("choices are only valid for enum fields")
+            if self.record is not None or self.items is not None:
+                raise InvalidSchemaError("enum fields cannot contain record/items")
+        elif self.type == "record":
+            if not isinstance(self.record, RecordSpec):
+                raise InvalidSchemaError("record fields need a RecordSpec in `record`")
+            if self.choices is not None or self.items is not None:
+                raise InvalidSchemaError("record fields cannot contain choices/items")
+        elif self.type == "list":
+            if not isinstance(self.items, FieldSpec):
+                raise InvalidSchemaError("list fields need a FieldSpec in `items`")
+            if self.choices is not None or self.record is not None:
+                raise InvalidSchemaError("list fields cannot contain choices/record")
+        else:
+            if self.record is not None or self.items is not None or self.choices is not None:
+                raise InvalidSchemaError(
+                    f"{self.type} fields cannot contain choices/record/items"
+                )
         if self.choices is not None:
             choices = tuple(str(choice) for choice in self.choices)
             if any(not choice.strip() for choice in choices):
@@ -63,6 +86,10 @@ class FieldSpec:
         }
         if self.choices is not None:
             payload["choices"] = list(self.choices)
+        if self.record is not None:
+            payload["record"] = self.record.to_dict()
+        if self.items is not None:
+            payload["items"] = self.items.to_dict()
         return payload
 
 
@@ -126,24 +153,22 @@ class EntitySchema:
 
 @dataclass(frozen=True)
 class RelationSpec:
-    """One relation type, defined by its head and tail entity labels."""
+    """One relation type, defined by optional head/tail entity labels."""
 
-    head: str
-    tail: str
-    from_entities: bool = False
+    head: str = ""
+    tail: str = ""
     description: str = ""
 
     def __post_init__(self) -> None:
-        if not isinstance(self.head, str) or not self.head.strip():
-            raise InvalidSchemaError("relation head must be a non-empty entity label")
-        if not isinstance(self.tail, str) or not self.tail.strip():
-            raise InvalidSchemaError("relation tail must be a non-empty entity label")
+        if not isinstance(self.head, str):
+            raise InvalidSchemaError("relation head must be a string")
+        if not isinstance(self.tail, str):
+            raise InvalidSchemaError("relation tail must be a string")
 
     def to_dict(self) -> dict[str, Any]:
         return {
             "head": self.head,
             "tail": self.tail,
-            "from_entities": self.from_entities,
             "description": self.description,
         }
 
@@ -193,22 +218,90 @@ class RecordSchema:
 
 
 @dataclass(frozen=True)
+class AttributeSpec:
+    """A span attribute such as sentiment attached to an entity label."""
+
+    label: str
+    choices: tuple[str, ...] | None = None
+    description: str = ""
+    applies_to: tuple[str, ...] = ()
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.label, str) or not self.label.strip():
+            raise InvalidSchemaError("attribute labels must be non-empty strings")
+        if self.choices is not None:
+            choices = tuple(str(choice) for choice in self.choices)
+            if not choices or any(not choice.strip() for choice in choices):
+                raise InvalidSchemaError("attribute choices must be non-empty strings")
+            object.__setattr__(self, "choices", choices)
+        object.__setattr__(
+            self,
+            "applies_to",
+            tuple(str(label) for label in self.applies_to),
+        )
+
+    def to_dict(self) -> dict[str, Any]:
+        payload: dict[str, Any] = {
+            "label": self.label,
+            "description": self.description,
+            "applies_to": list(self.applies_to),
+        }
+        if self.choices is not None:
+            payload["choices"] = list(self.choices)
+        return payload
+
+
+@dataclass(frozen=True)
+class AttributeSchema:
+    """``attribute label -> AttributeSpec``."""
+
+    attributes: Mapping[str, AttributeSpec]
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.attributes, Mapping) or not self.attributes:
+            raise InvalidSchemaError("attributes needs at least one attribute")
+        normalized: dict[str, AttributeSpec] = {}
+        for label, spec in self.attributes.items():
+            if not isinstance(label, str) or not label.strip():
+                raise InvalidSchemaError("attribute labels must be non-empty strings")
+            if not isinstance(spec, AttributeSpec):
+                raise InvalidSchemaError(f"attribute {label!r} must be an AttributeSpec")
+            normalized[label] = spec
+        object.__setattr__(self, "attributes", normalized)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "attributes": {
+                label: spec.to_dict() for label, spec in self.attributes.items()
+            }
+        }
+
+
+@dataclass(frozen=True)
 class ExtractionSchema:
     """The complete schema for one extraction call."""
 
     entities: EntitySchema | None = None
     relations: RelationSchema | None = None
     records: RecordSchema | None = None
+    attributes: AttributeSchema | None = None
 
     def __post_init__(self) -> None:
-        if self.entities is None and self.relations is None and self.records is None:
-            raise InvalidSchemaError("a schema needs entities, relations or records")
+        if (
+            self.entities is None
+            and self.relations is None
+            and self.records is None
+            and self.attributes is None
+        ):
+            raise InvalidSchemaError("a schema needs entities, relations, records or attributes")
         if self.entities is not None and not isinstance(self.entities, EntitySchema):
             raise InvalidSchemaError("schema.entities must be an EntitySchema")
         if self.relations is not None and not isinstance(self.relations, RelationSchema):
             raise InvalidSchemaError("schema.relations must be a RelationSchema")
         if self.records is not None and not isinstance(self.records, RecordSchema):
             raise InvalidSchemaError("schema.records must be a RecordSchema")
+        if self.attributes is not None and not isinstance(self.attributes, AttributeSchema):
+            raise InvalidSchemaError("schema.attributes must be an AttributeSchema")
 
     @property
     def tasks(self) -> tuple[str, ...]:
@@ -219,6 +312,8 @@ class ExtractionSchema:
             tasks.append("relations")
         if self.records is not None:
             tasks.append("records")
+        if self.attributes is not None:
+            tasks.append("attributes")
         return tuple(tasks)
 
     def to_dict(self) -> dict[str, Any]:
@@ -229,6 +324,8 @@ class ExtractionSchema:
             payload.update(self.relations.to_dict())
         if self.records is not None:
             payload.update(self.records.to_dict())
+        if self.attributes is not None:
+            payload.update(self.attributes.to_dict())
         return payload
 
     @classmethod
@@ -242,6 +339,7 @@ class ExtractionSchema:
         entity_schema: EntitySchema | None = None
         relation_schema: RelationSchema | None = None
         record_schema: RecordSchema | None = None
+        attribute_schema: AttributeSchema | None = None
 
         if data.get("entities") is not None:
             raw_entities = data["entities"]
@@ -254,8 +352,14 @@ class ExtractionSchema:
 
         if data.get("relations") is not None:
             raw_relations = data["relations"]
+            if isinstance(raw_relations, Sequence) and not isinstance(
+                raw_relations, (str, bytes)
+            ):
+                raw_relations = {
+                    str(label): {"description": str(label)} for label in raw_relations
+                }
             if not isinstance(raw_relations, Mapping):
-                raise InvalidSchemaError("relations must be a mapping")
+                raise InvalidSchemaError("relations must be a mapping or a sequence")
             parsed_relations: dict[str, RelationSpec] = {}
             for label, value in raw_relations.items():
                 if isinstance(value, RelationSpec):
@@ -264,57 +368,120 @@ class ExtractionSchema:
                     parsed_relations[str(label)] = relation(
                         str(value.get("head") or ""),
                         str(value.get("tail") or ""),
-                        from_entities=bool(value.get("from_entities", False)),
                         description=str(value.get("description") or ""),
                     )
+                elif isinstance(value, str):
+                    parsed_relations[str(label)] = relation(description=value)
                 else:
-                    raise InvalidSchemaError(f"relation {label!r} must be a mapping")
+                    raise InvalidSchemaError(f"relation {label!r} must be a mapping or string")
             relation_schema = relations(parsed_relations)
 
-        if data.get("records") is not None:
-            raw_records = data["records"]
+        if data.get("records") is not None or data.get("structures") is not None:
+            raw_records = data.get("records") or data.get("structures")
             if not isinstance(raw_records, Mapping):
                 raise InvalidSchemaError("records must be a mapping")
-            parsed_records: dict[str, RecordSpec] = {}
-            for name, value in raw_records.items():
-                if isinstance(value, RecordSpec):
-                    parsed_records[str(name)] = value
+            record_schema = records(
+                {
+                    str(name): _record_spec_from_mapping(str(name), value)
+                    for name, value in raw_records.items()
+                }
+            )
+
+        if data.get("attributes") is not None:
+            raw_attributes = data["attributes"]
+            if not isinstance(raw_attributes, Mapping):
+                raise InvalidSchemaError("attributes must be a mapping")
+            parsed_attributes: dict[str, AttributeSpec] = {}
+            for label, value in raw_attributes.items():
+                if isinstance(value, AttributeSpec):
+                    parsed_attributes[str(label)] = value
                 elif isinstance(value, Mapping):
-                    raw_fields = value.get("fields")
-                    if not isinstance(raw_fields, Mapping) or not raw_fields:
-                        raise InvalidSchemaError(f"record {name!r} needs a fields mapping")
-                    parsed_fields: dict[str, FieldSpec] = {}
-                    for field_name, field_value in raw_fields.items():
-                        if isinstance(field_value, FieldSpec):
-                            parsed_fields[str(field_name)] = field_value
-                        elif isinstance(field_value, Mapping):
-                            parsed_fields[str(field_name)] = field(
-                                str(field_value.get("type") or "string"),
-                                str(field_value.get("description") or ""),
-                                required=bool(field_value.get("required", False)),
-                                mode=str(field_value.get("mode") or "verbatim"),
-                                choices=tuple(field_value["choices"])
-                                if field_value.get("choices") is not None
-                                else None,
-                            )
-                        else:
-                            raise InvalidSchemaError(
-                                f"field {field_name!r} of record {name!r} must be a mapping"
-                            )
-                    parsed_records[str(name)] = record(
-                        parsed_fields,
-                        cardinality=str(value.get("cardinality") or "one"),
-                        anchor=value.get("anchor"),
+                    parsed_attributes[str(label)] = AttributeSpec(
+                        label=str(value.get("label") or label),
+                        choices=tuple(value["choices"]) if value.get("choices") else None,
                         description=str(value.get("description") or ""),
+                        applies_to=tuple(value.get("applies_to") or ()),
+                    )
+                elif isinstance(value, Sequence) and not isinstance(value, (str, bytes)):
+                    parsed_attributes[str(label)] = AttributeSpec(
+                        label=str(label),
+                        choices=tuple(str(item) for item in value),
                     )
                 else:
-                    raise InvalidSchemaError(f"record {name!r} must be a mapping")
-            record_schema = records(parsed_records)
+                    raise InvalidSchemaError(f"attribute {label!r} must be a mapping or list")
+            attribute_schema = attributes(parsed_attributes)
 
-        return cls(entities=entity_schema, relations=relation_schema, records=record_schema)
+        return cls(
+            entities=entity_schema,
+            relations=relation_schema,
+            records=record_schema,
+            attributes=attribute_schema,
+        )
+
+    @classmethod
+    def from_gliner2(cls, data: Mapping[str, Any]) -> ExtractionSchema:
+        """Best-effort import of GLiNER2's schema dictionary."""
+        return cls.from_dict(data)
+
+    @classmethod
+    def from_uie(cls, data: Mapping[str, Any]) -> ExtractionSchema:
+        """Best-effort import of a UIE-style entity/relation schema."""
+        return cls.from_dict(data)
+
+    @classmethod
+    def from_json_schema(
+        cls,
+        data: Mapping[str, Any],
+        *,
+        record_name: str = "record",
+    ) -> ExtractionSchema:
+        """Import a JSON Schema object as one record type."""
+        if data.get("type") not in (None, "object"):
+            raise InvalidSchemaError("the top-level JSON Schema must be an object")
+        properties = data.get("properties")
+        if not isinstance(properties, Mapping) or not properties:
+            raise InvalidSchemaError("JSON Schema object needs properties")
+        required = set(data.get("required") or ())
+        fields: dict[str, FieldSpec] = {}
+        for name, prop in properties.items():
+            if not isinstance(prop, Mapping):
+                raise InvalidSchemaError(f"JSON Schema property {name!r} must be an object")
+            fields[str(name)] = _field_from_json_schema(
+                prop,
+                required=str(name) in required,
+                fallback_description=str(name),
+            )
+        return cls(records=records({record_name: record(fields)}))
+
+    @classmethod
+    def from_pydantic(cls, model: type[Any]) -> ExtractionSchema:
+        """Import a Pydantic model as one record type."""
+        if not hasattr(model, "model_json_schema"):
+            raise InvalidSchemaError("from_pydantic needs a Pydantic model class")
+        return cls.from_json_schema(model.model_json_schema(), record_name=model.__name__)
+
+    def to_gliner2(self) -> dict[str, Any]:
+        return self.to_dict()
+
+    def to_uie(self) -> dict[str, Any]:
+        return self.to_dict()
+
+    def to_json_schema(self, *, record_name: str | None = None) -> dict[str, Any]:
+        if self.records is None:
+            raise InvalidSchemaError("to_json_schema needs a records section")
+        name = record_name or next(iter(self.records.records))
+        spec = self.records.records[name]
+        return _record_to_json_schema(spec, title=name)
 
 
-type SchemaInput = ExtractionSchema | Mapping[str, Any]
+type SchemaInput = (
+    ExtractionSchema
+    | EntitySchema
+    | RelationSchema
+    | RecordSchema
+    | AttributeSchema
+    | Mapping[str, Any]
+)
 
 
 def field(
@@ -324,6 +491,8 @@ def field(
     required: bool = False,
     mode: FieldMode = "verbatim",
     choices: tuple[str, ...] | None = None,
+    record: RecordSpec | None = None,
+    items: FieldSpec | None = None,
 ) -> FieldSpec:
     """Build one record field."""
     return FieldSpec(
@@ -332,6 +501,8 @@ def field(
         required=required,
         mode=mode,
         choices=choices,
+        record=record,
+        items=items,
     )
 
 
@@ -357,19 +528,13 @@ def entities(mapping: Mapping[str, str]) -> EntitySchema:
 
 
 def relation(
-    head: str,
-    tail: str,
+    head: str = "",
+    tail: str = "",
     *,
-    from_entities: bool = False,
     description: str = "",
 ) -> RelationSpec:
     """Build one relation type."""
-    return RelationSpec(
-        head=head,
-        tail=tail,
-        from_entities=from_entities,
-        description=description,
-    )
+    return RelationSpec(head=head, tail=tail, description=description)
 
 
 def relations(mapping: Mapping[str, RelationSpec]) -> RelationSchema:
@@ -382,21 +547,28 @@ def records(mapping: Mapping[str, RecordSpec]) -> RecordSchema:
     return RecordSchema(records=mapping)
 
 
+def attributes(mapping: Mapping[str, AttributeSpec]) -> AttributeSchema:
+    """Build the attribute label -> spec mapping."""
+    return AttributeSchema(attributes=mapping)
+
+
 def schema(
     *,
     entities: Mapping[str, str] | None = None,
     relations: Mapping[str, RelationSpec] | None = None,
     records: Mapping[str, RecordSpec] | None = None,
+    attributes: Mapping[str, AttributeSpec] | None = None,
 ) -> ExtractionSchema:
     """Build a complete extraction schema."""
     return ExtractionSchema(
         entities=EntitySchema(entities) if entities is not None else None,
         relations=RelationSchema(relations) if relations is not None else None,
         records=RecordSchema(records) if records is not None else None,
+        attributes=AttributeSchema(attributes) if attributes is not None else None,
     )
 
 
-def normalize_schema(value: SchemaInput | EntitySchema | RelationSchema | RecordSchema | None) -> ExtractionSchema:
+def normalize_schema(value: SchemaInput | None) -> ExtractionSchema:
     """Accept a complete schema, one typed section, or the JSON/YAML mapping form."""
     if value is None:
         raise InvalidSchemaError("an extraction schema is required")
@@ -408,10 +580,170 @@ def normalize_schema(value: SchemaInput | EntitySchema | RelationSchema | Record
         return ExtractionSchema(relations=value)
     if isinstance(value, RecordSchema):
         return ExtractionSchema(records=value)
+    if isinstance(value, AttributeSchema):
+        return ExtractionSchema(attributes=value)
     return ExtractionSchema.from_dict(value)
 
 
+def _record_spec_from_mapping(name: str, value: Any) -> RecordSpec:
+    if isinstance(value, RecordSpec):
+        return value
+    if not isinstance(value, Mapping):
+        raise InvalidSchemaError(f"record {name!r} must be a mapping")
+    raw_fields = value.get("fields")
+    if not isinstance(raw_fields, Mapping) or not raw_fields:
+        raise InvalidSchemaError(f"record {name!r} needs a fields mapping")
+    parsed_fields = {
+        str(field_name): _field_spec_from_value(str(field_name), field_value)
+        for field_name, field_value in raw_fields.items()
+    }
+    return record(
+        parsed_fields,
+        cardinality=str(value.get("cardinality") or "one"),  # type: ignore[arg-type]
+        anchor=value.get("anchor"),
+        description=str(value.get("description") or ""),
+    )
+
+
+def _field_spec_from_value(name: str, value: Any) -> FieldSpec:
+    if isinstance(value, FieldSpec):
+        return value
+    if not isinstance(value, Mapping):
+        raise InvalidSchemaError(f"field {name!r} must be a mapping")
+    raw_type = str(value.get("type") or "string")
+    if raw_type == "record":
+        raw_record = value.get("record")
+        if not isinstance(raw_record, Mapping):
+            raise InvalidSchemaError(f"record field {name!r} needs a record mapping")
+        nested = _record_spec_from_mapping(name, raw_record)
+        return field(
+            "record",
+            str(value.get("description") or name),
+            required=bool(value.get("required", False)),
+            mode=str(value.get("mode") or "verbatim"),  # type: ignore[arg-type]
+            record=nested,
+        )
+    if raw_type == "list":
+        raw_items = value.get("items")
+        if not isinstance(raw_items, Mapping):
+            raise InvalidSchemaError(f"list field {name!r} needs an items mapping")
+        return field(
+            "list",
+            str(value.get("description") or name),
+            required=bool(value.get("required", False)),
+            mode=str(value.get("mode") or "verbatim"),  # type: ignore[arg-type]
+            items=_field_spec_from_value(f"{name}_item", raw_items),
+        )
+    return field(
+        raw_type,  # type: ignore[arg-type]
+        str(value.get("description") or name),
+        required=bool(value.get("required", False)),
+        mode=str(value.get("mode") or "verbatim"),  # type: ignore[arg-type]
+        choices=tuple(value["choices"]) if value.get("choices") is not None else None,
+    )
+
+
+def _field_from_json_schema(
+    prop: Mapping[str, Any],
+    *,
+    required: bool,
+    fallback_description: str,
+) -> FieldSpec:
+    description = str(prop.get("description") or fallback_description)
+    enum = prop.get("enum")
+    if enum:
+        return field(
+            "enum",
+            description,
+            required=required,
+            choices=tuple(str(item) for item in enum),
+        )
+    raw_type = prop.get("type")
+    if raw_type == "object" or "properties" in prop:
+        nested = _record_spec_from_json_schema(
+            prop,
+            name=fallback_description,
+        )
+        return field("record", description, required=required, record=nested)
+    if raw_type == "array":
+        items = prop.get("items") or {"type": "string"}
+        if not isinstance(items, Mapping):
+            raise InvalidSchemaError(f"JSON Schema array {fallback_description!r} needs items")
+        item_spec = _field_from_json_schema(
+            items,
+            required=False,
+            fallback_description=f"{fallback_description}_item",
+        )
+        return field("list", description, required=required, items=item_spec)
+    mapping = {
+        "integer": "number",
+        "number": "number",
+        "boolean": "bool",
+        "string": "string",
+        None: "string",
+    }
+    return field(
+        mapping.get(str(raw_type) if raw_type is not None else None, "string"),  # type: ignore[arg-type]
+        description,
+        required=required,
+    )
+
+
+def _record_spec_from_json_schema(prop: Mapping[str, Any], *, name: str) -> RecordSpec:
+    properties = prop.get("properties")
+    if not isinstance(properties, Mapping) or not properties:
+        raise InvalidSchemaError(f"JSON Schema object {name!r} needs properties")
+    required = set(prop.get("required") or ())
+    fields = {
+        str(field_name): _field_from_json_schema(
+            field_prop,
+            required=str(field_name) in required,
+            fallback_description=str(field_name),
+        )
+        for field_name, field_prop in properties.items()
+        if isinstance(field_prop, Mapping)
+    }
+    return record(fields, description=str(prop.get("description") or ""))
+
+
+def _record_to_json_schema(spec: RecordSpec, *, title: str) -> dict[str, Any]:
+    properties: dict[str, Any] = {}
+    required: list[str] = []
+    for name, field_spec in spec.fields.items():
+        properties[name] = _field_to_json_schema(field_spec)
+        if field_spec.required:
+            required.append(name)
+    payload: dict[str, Any] = {
+        "title": title,
+        "type": "object",
+        "properties": properties,
+    }
+    if required:
+        payload["required"] = required
+    if spec.description:
+        payload["description"] = spec.description
+    return payload
+
+
+def _field_to_json_schema(spec: FieldSpec) -> dict[str, Any]:
+    if spec.type == "enum":
+        return {"type": "string", "enum": list(spec.choices or ())}
+    if spec.type == "record" and spec.record is not None:
+        return _record_to_json_schema(spec.record, title=spec.description)
+    if spec.type == "list" and spec.items is not None:
+        return {"type": "array", "items": _field_to_json_schema(spec.items)}
+    mapping = {
+        "string": "string",
+        "number": "number",
+        "date": "string",
+        "bool": "boolean",
+    }
+    return {"type": mapping.get(spec.type, "string")}
+
+
 __all__ = [
+    "AttributeSchema",
+    "AttributeSpec",
     "Cardinality",
     "EntitySchema",
     "ExtractionSchema",
@@ -423,11 +755,13 @@ __all__ = [
     "RelationSchema",
     "RelationSpec",
     "SchemaInput",
+    "attributes",
     "entities",
     "field",
     "normalize_schema",
     "record",
     "relation",
     "relations",
+    "records",
     "schema",
 ]

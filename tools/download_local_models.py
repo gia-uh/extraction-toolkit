@@ -25,6 +25,91 @@ DEFAULT_DEST = Path.home() / ".local/share/extraction-toolkit/models"
 DEFAULT_MININVOX = Path.home() / "Workspace/mininvox/models/gliner25"
 MANIFEST = Path(__file__).resolve().parents[1] / "models.local.json"
 
+CAPABILITIES: dict[tuple[str, str], dict[str, Any]] = {
+    ("gliner2.5-multi", "fp32"): {
+        "tasks": ["entities", "relations", "records"],
+        "architectures": ["boundary"],
+        "decoders": {
+            "entities": ["boundary"],
+            "relations": ["relation_scorer"],
+            "records": ["fields"],
+        },
+        "relation_input": "joint",
+        "record_modes": ["fields"],
+        "modalities": ["text"],
+        "languages": ["multi", "en"],
+        "max_context": 512,
+    },
+    ("gliner2.5-multi", "int8"): {
+        "tasks": ["entities", "relations", "records"],
+        "architectures": ["boundary"],
+        "decoders": {
+            "entities": ["boundary"],
+            "relations": ["relation_scorer"],
+            "records": ["fields"],
+        },
+        "relation_input": "joint",
+        "record_modes": ["fields"],
+        "modalities": ["text"],
+        "languages": ["multi", "en"],
+        "max_context": 512,
+    },
+    ("gliner2.1-multi", "fp16"): {
+        "tasks": ["entities"],
+        "architectures": ["span"],
+        "decoders": {"entities": ["span_grid"]},
+        "relation_input": "text",
+        "record_modes": [],
+        "modalities": ["text"],
+        "languages": ["multi"],
+        "max_context": 384,
+    },
+    ("nuner-zero", "fp16"): {
+        "tasks": ["entities"],
+        "architectures": ["token"],
+        "decoders": {"entities": ["token"]},
+        "relation_input": "text",
+        "record_modes": [],
+        "modalities": ["text"],
+        "languages": ["en"],
+        "max_context": 384,
+    },
+    ("nuner-zero-span", "fp16"): {
+        "tasks": ["entities"],
+        "architectures": ["marker"],
+        "decoders": {"entities": ["span"]},
+        "relation_input": "text",
+        "record_modes": [],
+        "modalities": ["text"],
+        "languages": ["en"],
+        "max_context": 384,
+    },
+    ("gliformer-base", "fp32"): {
+        "tasks": ["entities", "relations", "records"],
+        "architectures": ["joint"],
+        "decoders": {
+            "entities": ["ner"],
+            "relations": ["relations"],
+            "records": ["structuring"],
+        },
+        "relation_input": "joint",
+        "record_modes": ["head"],
+        "modalities": ["text"],
+        "languages": ["en"],
+        "max_context": 384,
+    },
+    ("gliner-relex-base", "fp16"): {
+        "tasks": ["entities", "relations"],
+        "architectures": ["joint"],
+        "decoders": {"entities": ["span"], "relations": ["span_scorer"]},
+        "relation_input": "joint",
+        "record_modes": [],
+        "modalities": ["text"],
+        "languages": ["en"],
+        "max_context": 384,
+    },
+}
+
 MODELS: tuple[dict[str, Any], ...] = (
     {
         "id": "gliner2.5-multi",
@@ -267,6 +352,8 @@ def prepare(spec: dict[str, Any], dest_root: Path) -> dict[str, Any]:
         "sha256": hashes,
         "extra_sha256": {},
         "adapter": spec["adapter"],
+        "contract": spec["adapter"],
+        "capabilities": CAPABILITIES[(identifier, variant)],
         "license": spec["license"],
         "source": "download" if spec["source"]["kind"] == "hub" else "local",
         "origin": spec["source"]["origin"],

@@ -57,11 +57,13 @@ class ModelEntry:
     extra_files: tuple[str, ...] = ()
     extra_sha256: Mapping[str, str] = dc_field(default_factory=dict)
     revision: str | None = None
+    contract: str | None = None
+    capabilities: catalog.Capabilities | None = None
 
 
 @dataclass(frozen=True)
-class ResolvedModel:
-    """What the engine needs: a local directory and a role -> file mapping."""
+class ResolvedExport:
+    """What the runtime needs: path, file map, contract and capabilities."""
 
     identifier: str
     path: Path | None
@@ -70,6 +72,12 @@ class ResolvedModel:
     files: Mapping[str, str]
     origin: str  # "cache" | "catalog" | "path"
     adapter: str | None = None
+    contract: str | None = None
+    capabilities: catalog.Capabilities | None = None
+
+
+#: Backward-compatible alias.
+ResolvedModel = ResolvedExport
 
 
 def _dir_size(path: Path) -> int:
@@ -156,6 +164,12 @@ class ModelStore:
                     extra_files=tuple(meta.get("extra_files") or ()),
                     extra_sha256=dict(meta.get("extra_sha256") or {}),
                     revision=meta.get("revision"),
+                    contract=meta.get("contract") or meta.get("adapter"),
+                    capabilities=(
+                        catalog.Capabilities.from_dict(meta["capabilities"])
+                        if isinstance(meta.get("capabilities"), Mapping)
+                        else None
+                    ),
                 )
             )
         return found
@@ -362,7 +376,9 @@ class ModelStore:
                     "extra_files": extra_files,
                     "sha256": sha256,
                     "extra_sha256": extra_sha256,
-                    "adapter": model.contract,
+                    "adapter": model.contract_for(chosen),
+                    "contract": model.contract_for(chosen),
+                    "capabilities": model.capabilities_for(chosen).to_dict(),
                     "source": "download",
                     "origin": f"huggingface:{chosen.repo}@{revision or chosen.revision or 'main'}",
                     "created_at": datetime.now(UTC).isoformat(timespec="seconds"),
@@ -428,6 +444,7 @@ class ModelStore:
                 "extra_sha256": {},
                 "revision": None,
                 "adapter": adapter,
+                "contract": adapter,
                 "source": "import",
                 "origin": str(source),
                 "created_at": datetime.now(UTC).isoformat(timespec="seconds"),
@@ -479,16 +496,24 @@ class ModelStore:
             raise ModelNotFoundError(
                 "no model given and none in use; pass a model id or run `xtk models use <id>`"
             )
+        if "@" in identifier and variant is None:
+            base, candidate_variant = identifier.rsplit("@", 1)
+            if self.get(base, candidate_variant) is not None:
+                identifier = base
+                variant = candidate_variant
 
         candidate = Path(identifier).expanduser()
         if candidate.exists():
-            return ResolvedModel(
+            model = catalog.get(identifier)
+            return ResolvedExport(
                 identifier=identifier,
                 path=candidate.resolve(),
-                catalog=catalog.get(identifier),
+                catalog=model,
                 variant=None,
                 files={},
                 origin="path",
+                contract=model.contract if model is not None else None,
+                capabilities=model.capabilities if model is not None else None,
             )
 
         entry = self.get(identifier, variant)
@@ -500,32 +525,46 @@ class ModelStore:
                     chosen = catalog.select_variant(model, entry.variant)
                 except ModelNotFoundError:
                     chosen = None
-            return ResolvedModel(
+            contract = (
+                model.contract_for(chosen)
+                if model is not None and chosen is not None
+                else (entry.contract or entry.adapter)
+            )
+            capabilities = (
+                model.capabilities_for(chosen)
+                if model is not None and chosen is not None
+                else entry.capabilities
+            )
+            return ResolvedExport(
                 identifier=identifier,
                 path=entry.path,
                 catalog=model,
                 variant=chosen,
                 files=entry.files,
                 origin="cache",
-                adapter=entry.adapter or (model.contract if model is not None else None),
+                adapter=entry.adapter or contract,
+                contract=contract,
+                capabilities=capabilities,
             )
 
         model = catalog.get(identifier)
         if model is not None:
             chosen = catalog.select_variant(model, variant) if model.variants else None
-            return ResolvedModel(
+            return ResolvedExport(
                 identifier=identifier,
                 path=None,
                 catalog=model,
                 variant=chosen,
                 files=dict(chosen.files) if chosen else {},
                 origin="catalog",
-                adapter=model.contract,
+                adapter=model.contract_for(chosen),
+                contract=model.contract_for(chosen),
+                capabilities=model.capabilities_for(chosen),
             )
 
         repo = identifier.removeprefix("hf:")
         if "/" in repo:
-            return ResolvedModel(
+            return ResolvedExport(
                 identifier=identifier,
                 path=None,
                 catalog=None,
@@ -541,4 +580,4 @@ class ModelStore:
         )
 
 
-__all__ = ["ModelEntry", "ModelStore", "ResolvedModel"]
+__all__ = ["ModelEntry", "ModelStore", "ResolvedExport", "ResolvedModel"]

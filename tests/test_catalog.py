@@ -55,7 +55,34 @@ def test_catalog_model_info_and_default_variant():
 
 def test_capabilities_require_record_mode():
     with pytest.raises(ValueError):
-        Capabilities(tasks=("entities", "records"), records=True)
+        Capabilities(tasks=frozenset({"entities", "records"}))
+
+
+def test_variant_capabilities_override_model_defaults():
+    variant = Variant(
+        name="head",
+        repo="org/model",
+        graphs=(GraphSpec("encoder", "encoder.onnx"),),
+        quant="fp16",
+        size_mb=1.0,
+        capabilities=Capabilities(
+            tasks=frozenset({"entities", "records"}),
+            record_modes=frozenset({"head"}),
+        ),
+    )
+    model = CatalogModel(
+        id="demo",
+        name="Demo",
+        contract="fake",
+        license="MIT",
+        params="",
+        architecture="",
+        capabilities=Capabilities(tasks=frozenset({"entities"})),
+        variants=(variant,),
+    )
+    assert model.capabilities_for(variant).record_modes == frozenset({"head"})
+    assert model.capabilities_for(None) == model.capabilities
+    assert model.contract_for(variant) == "fake"
 
 
 def test_parse_alias(monkeypatch):
