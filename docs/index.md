@@ -12,9 +12,9 @@ scores.
 
 ## Status
 
-This repository is the **scaffold** for the v0.1 implementation. The core types,
-facade, store, CLI, REST contract and tests are in place. The catalog is empty
-until the first ONNX exports pass the verification gate; planned models live in
+This repository is the **v0.1 implementation** of the schema-first contract. The
+core types, facade, store, CLI, REST contract, tests and three real adapters are
+in place. The catalog exposes four verified variants; planned models live in
 [Roadmap](ROADMAP.md).
 
 ## Start here

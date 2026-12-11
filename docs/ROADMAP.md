@@ -1,7 +1,7 @@
 # Roadmap
 
-The runtime catalog is empty until an export passes the gate. This page is the
-only place for models that are still being researched, exported or verified.
+The runtime catalog contains only verified exports. This page lists the models
+that are still being researched, exported or implemented.
 
 ## v1 target families
 

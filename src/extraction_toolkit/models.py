@@ -299,6 +299,11 @@ class ModelStore:
                 "models (custom ONNX files: import them or point at a local directory)"
             )
         chosen = catalog.select_variant(model, variant)
+        if chosen.repo.startswith("local:"):
+            raise ModelNotFoundError(
+                f"{identifier}@{chosen.name} is a local variant ({chosen.repo}); "
+                "it is already in the cache or must be copied with `xtk models import`"
+            )
         final_dir = self.models_dir / _dirname(identifier, chosen.name)
 
         with _DOWNLOAD_LOCK:

@@ -56,5 +56,5 @@ xtk models use gliner2.5-multi --variant fp16
 xtk extract --text "Tim Cook works for Apple." --labels person,org --json
 ```
 
-The catalog is intentionally empty in the scaffold. See [Roadmap](ROADMAP.md)
-for the gate each family must pass.
+The catalog currently exposes GLiNER 2.5, GLiNER 2.1 and NuNER Zero / span.
+See [Roadmap](ROADMAP.md) for the remaining families.

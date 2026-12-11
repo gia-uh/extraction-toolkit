@@ -12,8 +12,8 @@ uv run python bench/load.py --model gliner2.5-multi --variant fp16
 - `bench/run.py`: latency, throughput and extraction counts.
 - `bench/load.py`: cold load and warmup time.
 
-The scaffold ships an empty smoke suite because the catalog is empty. Add rows
-when the first verified model lands.
+The scaffold ships an empty smoke suite. Add rows for the verified models you
+want to benchmark.
 
 ## What to measure
 

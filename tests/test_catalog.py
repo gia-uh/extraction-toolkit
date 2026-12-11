@@ -11,7 +11,7 @@ from extraction_toolkit.catalog import (
     parse_alias,
     select_variant,
 )
-from extraction_toolkit.errors import VariantNotFoundError
+from extraction_toolkit.errors import ModelNotFoundError, VariantNotFoundError
 
 
 def _variant(name: str = "fp16", role: str = "default") -> Variant:
@@ -83,6 +83,23 @@ def test_variant_capabilities_override_model_defaults():
     assert model.capabilities_for(variant).record_modes == frozenset({"head"})
     assert model.capabilities_for(None) == model.capabilities
     assert model.contract_for(variant) == "fake"
+
+
+def test_catalog_has_runnable_models():
+    assert {model.id for model in catalog.CATALOG} == {
+        "gliner2.5-multi",
+        "gliner2.1-multi",
+        "nuner-zero",
+        "nuner-zero-span",
+    }
+    assert all(model.default_variant is not None for model in catalog.CATALOG)
+
+
+def test_local_variant_cannot_be_downloaded(home):
+    from extraction_toolkit.models import ModelStore
+
+    with pytest.raises(ModelNotFoundError, match="local variant"):
+        ModelStore(home=home).download("gliner2.5-multi", "fp32")
 
 
 def test_parse_alias(monkeypatch):

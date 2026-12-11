@@ -352,7 +352,186 @@ class ModelInfo:
 
 
 #: Only verified, runnable models belong here.
-CATALOG: tuple[CatalogModel, ...] = ()
+_GLINER25_CAPS = Capabilities(
+    tasks=frozenset({"entities", "relations", "records"}),
+    architectures=frozenset({"boundary"}),
+    decoders={
+        "entities": frozenset({"boundary"}),
+        "relations": frozenset({"relation_scorer"}),
+        "records": frozenset({"fields"}),
+    },
+    relation_input="joint",
+    record_modes=frozenset({"fields"}),
+    languages=("multi", "en"),
+    max_context=512,
+)
+_GLINER21_CAPS = Capabilities(
+    tasks=frozenset({"entities"}),
+    architectures=frozenset({"span"}),
+    decoders={"entities": frozenset({"span_grid"})},
+    languages=("multi",),
+    max_context=384,
+)
+_NUNER_CAPS = Capabilities(
+    tasks=frozenset({"entities"}),
+    architectures=frozenset({"token", "marker"}),
+    decoders={"entities": frozenset({"token", "span"})},
+    languages=("en",),
+    max_context=384,
+)
+
+
+def _graph(role: str, file: str, sha256: str) -> GraphSpec:
+    return GraphSpec(role=role, file=file, sha256=sha256)
+
+
+CATALOG: tuple[CatalogModel, ...] = (
+    CatalogModel(
+        id="gliner2.5-multi",
+        name="GLiNER 2.5 multi",
+        contract="gliner25_boundary",
+        license="apache-2.0",
+        params="287M",
+        architecture="mDeBERTa-v3-base + boundary",
+        languages="multi",
+        variants=(
+            Variant(
+                name="fp32",
+                repo="local:mininvox",
+                graphs=(
+                    _graph("encoder", "encoder.onnx", "ab5f77ea6df6de0c8e5be3038d3bd55bb2dfe28b37dfbd2b1248cf17c6073579"),
+                    _graph("boundary", "boundary.onnx", "131f64aa024ea46a991de880562ffc94c02f8fa7886b8afe03c55d927c9e33e2"),
+                    _graph("relation_scorer", "relation_scorer.onnx", "ef3ff271398f2b8698341446183c736cfdaae7f987b178fb431a5b70ceda2902"),
+                    _graph("tokenizer", "tokenizer.json", "c62446df87ae18ec98b133f8f84fc449a07cc89bbf8ef192a4cb5f9c53777a7a"),
+                    _graph("config", "gliner2_config.json", "96089e65559fbd5d4484063cd165c50522ba65954d9710e3f44459233cb083db"),
+                ),
+                quant="fp32",
+                size_mb=1155.7,
+                role="default",
+                revision="local",
+                extra_files=(),
+                capabilities=_GLINER25_CAPS,
+                contract="gliner25_boundary",
+                architecture="boundary",
+                verified_at="2026-12-11",
+            ),
+            Variant(
+                name="int8",
+                repo="local:mininvox",
+                graphs=(
+                    _graph("encoder", "encoder_int8.onnx", "ffa7cf5e850092fa06430bf8ea8ddf0f1ed21217ac124b4fab5461f20eb27c40"),
+                    _graph("boundary", "boundary.onnx", "131f64aa024ea46a991de880562ffc94c02f8fa7886b8afe03c55d927c9e33e2"),
+                    _graph("relation_scorer", "relation_scorer_int8.onnx", "51df3675bdbf1b87baa21a5e7976bf7a3d4a9ae680f491f6e9648735112500ad"),
+                    _graph("tokenizer", "tokenizer.json", "c62446df87ae18ec98b133f8f84fc449a07cc89bbf8ef192a4cb5f9c53777a7a"),
+                    _graph("config", "gliner2_config.json", "96089e65559fbd5d4484063cd165c50522ba65954d9710e3f44459233cb083db"),
+                ),
+                quant="int8",
+                size_mb=364.0,
+                role="quality",
+                revision="local",
+                capabilities=_GLINER25_CAPS,
+                contract="gliner25_boundary",
+                architecture="boundary",
+                verified_at="2026-12-11",
+            ),
+        ),
+        capabilities=_GLINER25_CAPS,
+        notes="Local mininvox export; adapter and real smoke test verified.",
+    ),
+    CatalogModel(
+        id="gliner2.1-multi",
+        name="GLiNER 2.1 multi",
+        contract="gliner_span",
+        license="apache-2.0",
+        params="~300M",
+        architecture="mDeBERTa-v3-base + span grid",
+        languages="multi",
+        variants=(
+            Variant(
+                name="fp16",
+                repo="onnx-community/gliner_multi-v2.1",
+                graphs=(
+                    _graph("model", "onnx/model_fp16.onnx", "9cec3c771bfa7e886e029cd013326b13ad7d18f58fac33824f43c106fbdfe920"),
+                    _graph("tokenizer", "tokenizer.json", "914bd3c8fb7b525af9e23b60d0ec7b1248ddb2b99014efd9c02ebeb022f8cab7"),
+                    _graph("config", "config.json", "8aece71b73ca0fbd6dd121ad755deb736e7757d053ced523c2e4959ff446d3f5"),
+                    _graph("gliner_config", "gliner_config.json", "1ef59c57fe6816a155697a5670ca8d0faf0babe13f199a2c2b5b65113399ed72"),
+                ),
+                quant="fp16",
+                size_mb=600.4,
+                role="default",
+                revision="6ddaeb9413b0e71ad8457da1aab378a165b24058",
+                capabilities=_GLINER21_CAPS,
+                contract="gliner_span",
+                architecture="span",
+                verified_at="2026-12-11",
+            ),
+        ),
+        capabilities=_GLINER21_CAPS,
+        notes="Fused GLiNER span graph; adapter and real smoke test verified.",
+    ),
+    CatalogModel(
+        id="nuner-zero",
+        name="NuNER Zero",
+        contract="nuner_zero",
+        license="mit",
+        params="~300M",
+        architecture="DeBERTa-v3-large + token/marker head",
+        languages="en",
+        variants=(
+            Variant(
+                name="fp16",
+                repo="onnx-community/NuNER_Zero",
+                graphs=(
+                    _graph("model", "onnx/model_fp16.onnx", "b7d8fe77ddc8d1ce5a4093b8b6e1a05f6d0cb47712a96d0cbcc627954d863033"),
+                    _graph("tokenizer", "tokenizer.json", "677203884d026e721115cf0daccf70ec4239545a13d6619e3e66d7151e0c9ce3"),
+                    _graph("config", "config.json", "8aece71b73ca0fbd6dd121ad755deb736e7757d053ced523c2e4959ff446d3f5"),
+                    _graph("gliner_config", "gliner_config.json", "aebbf937fd8dcc2502141db616cc5862e61020c2b41520faeb7da5e1b81d32b4"),
+                ),
+                quant="fp16",
+                size_mb=912.4,
+                role="default",
+                revision="fe2a966130fe3ca7d4c2d1a6366745776f53c021",
+                capabilities=_NUNER_CAPS,
+                contract="nuner_zero",
+                architecture="token",
+                verified_at="2026-12-11",
+            ),
+        ),
+        capabilities=_NUNER_CAPS,
+        notes="Token-level checkpoint; labels are lower-cased by the adapter.",
+    ),
+    CatalogModel(
+        id="nuner-zero-span",
+        name="NuNER Zero span",
+        contract="nuner_zero",
+        license="mit",
+        params="~300M",
+        architecture="DeBERTa-v3-large + span marker head",
+        languages="en",
+        variants=(
+            Variant(
+                name="fp16",
+                repo="onnx-community/NuNER_Zero-span",
+                graphs=(
+                    _graph("model", "onnx/model_fp16.onnx", "3b979942c40b82d7eca261fc54895ef6f20d07b1aea9d2a964058056a48e8bca"),
+                    _graph("tokenizer", "tokenizer.json", "677203884d026e721115cf0daccf70ec4239545a13d6619e3e66d7151e0c9ce3"),
+                    _graph("config", "config.json", "8aece71b73ca0fbd6dd121ad755deb736e7757d053ced523c2e4959ff446d3f5"),
+                    _graph("gliner_config", "gliner_config.json", "8ae97b2564f99480473950d7a03e7d5426fea03dff812da9f521004359e71bcc"),
+                ),
+                quant="fp16",
+                size_mb=912.4,
+                role="default",
+                revision="d1d6eec6228f60f75b3ffdea099b6841c0b16b56",
+                capabilities=_NUNER_CAPS,
+                contract="nuner_zero",
+                architecture="marker",
+                verified_at="2026-12-11",
+            ),
+        ),
+        capabilities=_NUNER_CAPS,
+        notes="Long-span variant of NuNER Zero.",
+    ),
+)
 CATALOG_BY_ID: dict[str, CatalogModel] = {model.id: model for model in CATALOG}
 
 #: Adapters that ship with the toolkit today.

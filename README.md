@@ -11,8 +11,8 @@ the runtime.
 > **Status:** F0/F1 with working `gliner25_boundary`, `gliner_span` and
 > `nuner_zero` adapters. The core types, schema IR, capability planner, store,
 > CLI and wire contracts are in place; `gliformer` and `gliner_relex` are the
-> next adapters. The catalog is empty until an ONNX export passes the
-> verification gate.
+> next adapters. The catalog currently exposes four verified variants:
+> GLiNER 2.5, GLiNER 2.1 and NuNER Zero / span.
 
 ## Install
 

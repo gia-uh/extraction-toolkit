@@ -25,8 +25,8 @@ xtk models import ./my-model --name my-model --adapter gliner_span \
   --files encoder=encoder.onnx --files tokenizer=tokenizer.json
 ```
 
-`models download` is the only network command. The catalog is empty until the
-first verified export lands.
+`models download` is the only network command. The catalog currently exposes
+GLiNER 2.5, GLiNER 2.1 and NuNER Zero / span.
 
 ## Extract
 

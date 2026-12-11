@@ -12,6 +12,18 @@ A model enters `CATALOG` only when:
 Models that are researched but not verified live in [Roadmap](ROADMAP.md), not in
 the runtime catalog. `Extractor("...")` never sees a `pending` model.
 
+## Runnable today
+
+| Model | Contract | Tasks | Variants |
+|---|---|---|---|
+| `gliner2.5-multi` | `gliner25_boundary` | entities, relations, records | `fp32`, `int8` (local) |
+| `gliner2.1-multi` | `gliner_span` | entities | `fp16` |
+| `nuner-zero` | `nuner_zero` | entities | `fp16` |
+| `nuner-zero-span` | `nuner_zero` | entities | `fp16` |
+
+GLiFormer and GLiNER-relex remain in the [Roadmap](ROADMAP.md) until their
+prompt/decoder logic is implemented.
+
 ## Cache layout
 
 ```
