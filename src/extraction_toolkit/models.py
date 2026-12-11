@@ -415,15 +415,21 @@ class ModelStore:
         *,
         adapter: str | None = None,
         files: Mapping[str, str] | None = None,
+        variant: str = "local",
     ) -> ModelEntry:
         """Copy a local model directory into the toolkit cache."""
         source = Path(path).expanduser().resolve()
         if not source.is_dir():
             raise ModelNotFoundError(f"local model path not found: {source}")
         identifier = name or source.name
-        local_dir = self.models_dir / _dirname(identifier, "local")
+        variant = variant.strip()
+        if not variant:
+            raise ModelNotFoundError("import variant must be a non-empty name")
+        local_dir = self.models_dir / _dirname(identifier, variant)
         if local_dir.exists():
-            raise ModelNotFoundError(f"{identifier}@local is already in the toolkit cache")
+            raise ModelNotFoundError(
+                f"{identifier}@{variant} is already in the toolkit cache"
+            )
         role_map = dict(files or {})
         for role, relative in role_map.items():
             if not isinstance(role, str) or not role.strip():
@@ -441,7 +447,7 @@ class ModelStore:
             }
             meta = {
                 "identifier": identifier,
-                "variant": "local",
+                "variant": variant,
                 "repo": "",
                 "files": role_map,
                 "extra_files": [],
@@ -461,7 +467,7 @@ class ModelStore:
         except Exception:
             shutil.rmtree(partial, ignore_errors=True)
             raise
-        return self.get(identifier, "local")  # type: ignore[return-value]
+        return self.get(identifier, variant)  # type: ignore[return-value]
 
     def use(self, identifier: str, variant: str | None = None) -> None:
         """Set the model (and optional variant) in use, persistently."""
@@ -472,10 +478,10 @@ class ModelStore:
                 f"{identifier!r} is neither in the toolkit cache nor the catalog; "
                 "run `xtk models list` / `xtk models download <id>`"
             )
-        if variant is not None:
+        if variant is not None and cached is None:
             if model is not None:
                 catalog.select_variant(model, variant)
-            elif cached is None:
+            else:
                 raise ModelNotFoundError(
                     f"{identifier!r} is not cached with variant {variant!r}"
                 )

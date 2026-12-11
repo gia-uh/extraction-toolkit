@@ -17,17 +17,24 @@ the runtime catalog. `Extractor("...")` never sees a `pending` model.
 | Model | Contract | Tasks | Variants |
 |---|---|---|---|
 | `gliner2.5-multi` | `gliner25_boundary` | entities, relations, records | `fp32`, `int8` (local) |
-| `gliner2.1-multi` | `gliner_span` | entities | `fp16` |
-| `nuner-zero` | `nuner_zero` | entities | `fp16` |
-| `nuner-zero-span` | `nuner_zero` | entities | `fp16` |
+| `gliner2.1-multi` | `gliner_span` | entities | `fp16`, `q4f16` |
+| `nuner-zero` | `nuner_zero` | entities | `fp16`, `q4f16` |
+| `nuner-zero-span` | `nuner_zero` | entities | `fp16`, `q4f16` |
 | `gliner-biomed-small` | `gliner_biomed` | entities | `fp32` |
-| `gliner-pii-multi` | `gliner_pii` | entities | `fp16` |
+| `gliner-pii-multi` | `gliner_pii` | entities | `fp16`, `q4f16` |
 | `gliner2-base` | `gliner2_span` | entities | `fp32` |
 | `gliner-x-large` | `gliner_span` | entities | `fp32` |
 | `gliner-relex-large` | `gliner_relex` | entities, relations | `fp32` |
 
 GLiFormer remains in the [Roadmap](ROADMAP.md) only as a candidate; the current
 export is not self-contained and therefore is not catalogued.
+
+The `q4f16` builds are weight-only 4-bit edge variants. They were measured
+against a small extraction gold set and keep the reference quality; the faster
+upstream `int8` / `uint8` builds are intentionally not catalogued because they
+lose too much recall. See [Variants and quantization](VARIANTS.md) for the size
+and parity table, and for creating a local `q4` build of the models that only
+ship fp32.
 
 ## Cache layout
 
@@ -54,8 +61,9 @@ Downloads are atomic: a failed download never appears as a usable cache entry.
 uv run python tools/download_local_models.py
 ```
 
-It downloads the v1 families into the cache, writes a `model.json` per variant
-and records hashes in `models.local.json`. It never adds a model to `CATALOG`.
+It downloads the catalog variants (including `q4f16`) into the cache, writes a
+`model.json` per variant and records hashes in `models.local.json`. It never
+adds a model to `CATALOG`.
 
 ## Commands
 

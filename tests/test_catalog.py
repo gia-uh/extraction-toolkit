@@ -85,6 +85,22 @@ def test_variant_capabilities_override_model_defaults():
     assert model.contract_for(variant) == "fake"
 
 
+def test_q4f16_edge_variants_are_selectable():
+    for identifier, expected_f1 in (
+        ("gliner2.1-multi", 0.97),
+        ("nuner-zero", 0.71),
+        ("nuner-zero-span", 1.0),
+        ("gliner-pii-multi", 1.0),
+    ):
+        model = catalog.get(identifier)
+        assert model is not None
+        variant = select_variant(model, "q4f16")
+        assert variant.role == "edge"
+        assert variant.quant == "q4f16"
+        assert variant.parity is not None
+        assert variant.parity["f1"] == expected_f1
+
+
 def test_catalog_has_runnable_models():
     assert {model.id for model in catalog.CATALOG} == {
         "gliner2.5-multi",

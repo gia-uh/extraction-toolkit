@@ -14,7 +14,7 @@ scores.
 
 This repository is the **v0.1 implementation** of the schema-first contract. The
 core types, facade, store, CLI, REST contract, tests and five real adapters are
-in place. The catalog exposes ten verified variants; planned models live in
+in place. The catalog exposes nine verified models in fourteen variants; planned models live in
 [Roadmap](ROADMAP.md).
 
 ## Start here

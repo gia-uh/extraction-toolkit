@@ -18,6 +18,12 @@ All notable changes to this project are documented here.
   GLiNER-relex large).
 - Catalog entries and pinned variants for GLiNER 2.5, GLiNER 2.1, NuNER
   Zero / span, BioMed, PII, GLiNER2, GLiNER-X and GLiNER-relex large.
+- Measured `q4f16` edge variants for GLiNER 2.1, NuNER Zero / span and PII
+  multi, with parity metadata in the catalog and a documented rejection of the
+  upstream dynamic `int8` / `uint8` builds.
+- `tools/quantize_onnx.py` for local weight-only `q4` builds of models without
+  an upstream quantized export, and `xtk models import --variant` to register
+  them in the cache.
 - REST extraction metrics and a uniform validation-error envelope.
 - Core types: `ExtractionSchema`, `Entity`, `Relation`, `Record`, `Extraction`,
   `Usage`.

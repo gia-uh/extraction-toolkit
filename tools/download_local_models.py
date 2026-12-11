@@ -345,6 +345,51 @@ CAPABILITIES.update(
     }
 )
 
+CAPABILITIES.update(
+    {
+        ("gliner2.1-multi", "q4f16"): {
+            "tasks": ["entities"],
+            "architectures": ["span"],
+            "decoders": {"entities": ["span_grid"]},
+            "relation_input": "text",
+            "record_modes": [],
+            "modalities": ["text"],
+            "languages": ["multi"],
+            "max_context": 384,
+        },
+        ("nuner-zero", "q4f16"): {
+            "tasks": ["entities"],
+            "architectures": ["token"],
+            "decoders": {"entities": ["token"]},
+            "relation_input": "text",
+            "record_modes": [],
+            "modalities": ["text"],
+            "languages": ["en"],
+            "max_context": 384,
+        },
+        ("nuner-zero-span", "q4f16"): {
+            "tasks": ["entities"],
+            "architectures": ["marker"],
+            "decoders": {"entities": ["span"]},
+            "relation_input": "text",
+            "record_modes": [],
+            "modalities": ["text"],
+            "languages": ["en"],
+            "max_context": 384,
+        },
+        ("gliner-pii-multi", "q4f16"): {
+            "tasks": ["entities"],
+            "architectures": ["span"],
+            "decoders": {"entities": ["span_grid"]},
+            "relation_input": "text",
+            "record_modes": [],
+            "modalities": ["text"],
+            "languages": ["multi"],
+            "max_context": 384,
+        },
+    }
+)
+
 EXCLUDED_MODELS = {"gliformer-base", "gliner-relex-base"}
 
 MODELS = MODELS + (
@@ -454,6 +499,109 @@ MODELS = MODELS + (
                 "dest": "gliner_config.json",
             },
         ],
+    },
+    {
+        "id": "gliner2.1-multi",
+        "variant": "q4f16",
+        "adapter": "gliner_span",
+        "license": "apache-2.0",
+        "source": {
+            "kind": "hub",
+            "repo": "onnx-community/gliner_multi-v2.1",
+            "revision": "6ddaeb9413b0e71ad8457da1aab378a165b24058",
+            "origin": "huggingface:onnx-community/gliner_multi-v2.1",
+        },
+        "files": {
+            "model": "onnx/model_q4f16.onnx",
+            "tokenizer": "tokenizer.json",
+            "config": "config.json",
+            "gliner_config": "gliner_config.json",
+        },
+        "allow": [
+            "onnx/model_q4f16.onnx",
+            "tokenizer.json",
+            "tokenizer_config.json",
+            "config.json",
+            "gliner_config.json",
+            "special_tokens_map.json",
+            "added_tokens.json",
+            "spm.model",
+        ],
+    },
+    {
+        "id": "nuner-zero",
+        "variant": "q4f16",
+        "adapter": "nuner_zero",
+        "license": "mit",
+        "source": {
+            "kind": "hub",
+            "repo": "onnx-community/NuNER_Zero",
+            "revision": "fe2a966130fe3ca7d4c2d1a6366745776f53c021",
+            "origin": "huggingface:onnx-community/NuNER_Zero",
+        },
+        "files": {
+            "model": "onnx/model_q4f16.onnx",
+            "tokenizer": "tokenizer.json",
+            "config": "config.json",
+            "gliner_config": "gliner_config.json",
+        },
+        "allow": [
+            "onnx/model_q4f16.onnx",
+            "tokenizer.json",
+            "tokenizer_config.json",
+            "config.json",
+            "gliner_config.json",
+            "special_tokens_map.json",
+            "added_tokens.json",
+            "spm.model",
+        ],
+    },
+    {
+        "id": "nuner-zero-span",
+        "variant": "q4f16",
+        "adapter": "nuner_zero",
+        "license": "mit",
+        "source": {
+            "kind": "hub",
+            "repo": "onnx-community/NuNER_Zero-span",
+            "revision": "d1d6eec6228f60f75b3ffdea099b6841c0b16b56",
+            "origin": "huggingface:onnx-community/NuNER_Zero-span",
+        },
+        "files": {
+            "model": "onnx/model_q4f16.onnx",
+            "tokenizer": "tokenizer.json",
+            "config": "config.json",
+            "gliner_config": "gliner_config.json",
+        },
+        "allow": [
+            "onnx/model_q4f16.onnx",
+            "tokenizer.json",
+            "tokenizer_config.json",
+            "config.json",
+            "gliner_config.json",
+            "special_tokens_map.json",
+            "added_tokens.json",
+            "spm.model",
+        ],
+    },
+    {
+        "id": "gliner-pii-multi",
+        "variant": "q4f16",
+        "adapter": "gliner_pii",
+        "license": "see upstream",
+        "source": {
+            "kind": "hub",
+            "repo": "onnx-community/gliner_multi_pii-v1",
+            "revision": "2e0397a7e8a250d76c37122232b3cbde42c8d629",
+            "origin": "huggingface:onnx-community/gliner_multi_pii-v1",
+        },
+        "files": {
+            "model": "onnx/model_q4f16.onnx",
+            "tokenizer": "tokenizer.json",
+            "config": "config.json",
+            "gliner_config": "gliner_config.json",
+        },
+        "allow": ["onnx/model_q4f16.onnx", "tokenizer.json", "config.json", "gliner_config.json"],
     },
 )
 

@@ -32,6 +32,21 @@ def test_store_import_and_resolve(home, tmp_path):
     assert resolved.files["encoder"] == "encoder.onnx"
 
 
+def test_store_import_with_custom_variant(home, tmp_path):
+    store = ModelStore(home=home)
+    entry = store.import_model(
+        _source(tmp_path),
+        name="gliner2.1-multi",
+        variant="q4local",
+        adapter="fake",
+    )
+    assert entry.variant == "q4local"
+    assert store.get("gliner2.1-multi", "q4local") is not None
+    store.use("gliner2.1-multi", "q4local")
+    assert store.current() == "gliner2.1-multi"
+    assert store.current_variant() == "q4local"
+
+
 def test_store_use_and_delete(home, tmp_path):
     store = ModelStore(home=home)
     store.import_model(_source(tmp_path), name="demo", adapter="fake")

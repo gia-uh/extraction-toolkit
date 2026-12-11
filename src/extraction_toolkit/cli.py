@@ -130,6 +130,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     models_import.add_argument("path")
     models_import.add_argument("--name")
+    models_import.add_argument("--variant", default="local")
     models_import.add_argument("--adapter")
     models_import.add_argument("--files", action="append", default=[], metavar="ROLE=PATH")
     _add_json(models_import)
@@ -362,7 +363,13 @@ def _models(args: argparse.Namespace) -> int:
                 raise InvalidRequestError("--files entries must be ROLE=PATH")
             role, path = item.split("=", 1)
             files[role] = path
-        entry = store.import_model(args.path, args.name, adapter=args.adapter, files=files)
+        entry = store.import_model(
+            args.path,
+            args.name,
+            adapter=args.adapter,
+            files=files,
+            variant=args.variant,
+        )
         _print({"identifier": entry.identifier, "variant": entry.variant, "path": str(entry.path)}, args.json)
         return EXIT_OK
 
