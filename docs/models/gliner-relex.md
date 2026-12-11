@@ -5,7 +5,7 @@
 - **Records:** not supported
 - **Graphs:** `entity_model`, `relation_model`
 - **License:** check the upstream checkpoint
-- **Status:** planned; I/O inspected, pending F2 verification
+- **Status:** catalogued with the self-contained large ONNX export
 
 ## Contract notes
 

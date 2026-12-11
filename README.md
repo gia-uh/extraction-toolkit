@@ -8,11 +8,12 @@ One ONNX engine, one adapter per model contract, a curated catalog, a local mode
 store, and three surfaces: library, CLI (`xtk`) and REST. CPU-first. No Torch in
 the runtime.
 
-> **Status:** F0/F1 with working `gliner25_boundary`, `gliner_span` and
-> `nuner_zero` adapters. The core types, schema IR, capability planner, store,
-> CLI and wire contracts are in place; `gliformer` and `gliner_relex` are the
-> next adapters. The catalog currently exposes four verified variants:
-> GLiNER 2.5, GLiNER 2.1 and NuNER Zero / span.
+> **Status:** F0/F1 with working `gliner25_boundary`, `gliner_span`,
+> `gliner2_span`, `nuner_zero` and `gliner_relex` adapters. The core types,
+> schema IR, capability planner, store, CLI and wire contracts are in place.
+> GLiFormer is excluded until a self-contained ONNX export exists. The catalog
+> currently exposes ten verified variants:
+> GLiNER 2.5, GLiNER 2.1, NuNER Zero / span, BioMed small, PII multi, GLiNER2 base, GLiNER-X large and GLiNER-relex large.
 
 ## Install
 

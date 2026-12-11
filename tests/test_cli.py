@@ -22,6 +22,11 @@ def test_models_list_json(home, capsys):
         "gliner2.1-multi",
         "nuner-zero",
         "nuner-zero-span",
+        "gliner-biomed-small",
+        "gliner-pii-multi",
+        "gliner2-base",
+        "gliner-x-large",
+        "gliner-relex-large",
     }
     assert payload["current"] is None
 
@@ -40,7 +45,7 @@ def test_models_list_includes_cached_models(home, tmp_path, capsys):
 def test_doctor_json(home, capsys):
     assert main(["--home", str(home), "doctor", "--json"]) == 0
     payload = json.loads(capsys.readouterr().out)
-    assert payload["catalog"] == 4
+    assert payload["catalog"] == 9
     assert "python" in payload
 
 

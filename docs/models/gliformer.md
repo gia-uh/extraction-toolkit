@@ -6,7 +6,7 @@
 - **Graphs:** `encoder`, `ner`, `relations`, `structuring` (base export also
   includes `rnn` and `classification`)
 - **License:** check the upstream checkpoint
-- **Status:** planned; I/O inspected, pending F2 verification
+- **Status:** excluded until a self-contained ONNX export exists
 
 ## Contract notes
 

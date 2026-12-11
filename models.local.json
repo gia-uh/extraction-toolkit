@@ -59,7 +59,7 @@
       "license": "apache-2.0",
       "source": "local",
       "origin": "local:mininvox/models/gliner25",
-      "created_at": "2026-12-10T23:33:01+00:00"
+      "created_at": "2026-12-11T22:01:46+00:00"
     },
     {
       "identifier": "gliner2.5-multi",
@@ -120,7 +120,7 @@
       "license": "apache-2.0",
       "source": "local",
       "origin": "local:mininvox/models/gliner25",
-      "created_at": "2026-12-10T23:33:02+00:00"
+      "created_at": "2026-12-11T22:01:47+00:00"
     },
     {
       "identifier": "gliner2.1-multi",
@@ -168,7 +168,7 @@
       "license": "apache-2.0",
       "source": "download",
       "origin": "huggingface:onnx-community/gliner_multi-v2.1",
-      "created_at": "2026-12-10T23:33:03+00:00"
+      "created_at": "2026-12-11T22:01:50+00:00"
     },
     {
       "identifier": "nuner-zero",
@@ -216,7 +216,7 @@
       "license": "mit",
       "source": "download",
       "origin": "huggingface:onnx-community/NuNER_Zero",
-      "created_at": "2026-12-10T23:33:04+00:00"
+      "created_at": "2026-12-11T22:01:53+00:00"
     },
     {
       "identifier": "nuner-zero-span",
@@ -264,89 +264,23 @@
       "license": "mit",
       "source": "download",
       "origin": "huggingface:onnx-community/NuNER_Zero-span",
-      "created_at": "2026-12-10T23:33:06+00:00"
+      "created_at": "2026-12-11T22:01:56+00:00"
     },
     {
-      "identifier": "gliformer-base",
+      "identifier": "gliner-relex-large",
       "variant": "fp32",
-      "repo": "talmago/gliformer-base-v1-onnx",
-      "revision": "36331de7148ede8b07ec685bade7b518f53e2418",
+      "repo": "Yoctottainc/gliner-relex-large-v1.0-onnx",
+      "revision": "599738c9c6f725bc8ef8a529bcbd9e3018b876f6",
       "files": {
-        "encoder": "onnx/encoder.onnx",
-        "ner": "onnx/ner.onnx",
-        "relations": "onnx/relations.onnx",
-        "structuring": "onnx/structuring.onnx",
+        "model": "onnx/model.onnx",
         "tokenizer": "tokenizer.json",
-        "config": "gliner_config.json"
+        "gliner_config": "gliner_config.json"
       },
       "extra_files": [],
       "sha256": {
-        "encoder": "be548a6dd14461b69de4f74a77f7f1abe254c43a08cf23aa356119034d24b680",
-        "ner": "1fe5a4d364f45f725d192677b2513b55a628c89caadfd6ec5c7752bb4a7bb12f",
-        "relations": "8ea8f3038e3ca62fdd4b278d607a5d548e21bc3c0d25de63bf79bedce2cd01ee",
-        "structuring": "c472bf9405585a07d81b1256ed4f8c650431ea3e619e5285baab33fb76bf4258",
-        "tokenizer": "353c85dab0518ebedbfb84eea1fc8a5d8d11b15634788d6372bb92077387af64",
-        "config": "9bd2694134ebc7695302bc680468049ea6c195bcc361fb1a081237dc32800859"
-      },
-      "extra_sha256": {},
-      "adapter": "gliformer",
-      "contract": "gliformer",
-      "capabilities": {
-        "tasks": [
-          "entities",
-          "relations",
-          "records"
-        ],
-        "architectures": [
-          "joint"
-        ],
-        "decoders": {
-          "entities": [
-            "ner"
-          ],
-          "relations": [
-            "relations"
-          ],
-          "records": [
-            "structuring"
-          ]
-        },
-        "relation_input": "joint",
-        "record_modes": [
-          "head"
-        ],
-        "modalities": [
-          "text"
-        ],
-        "languages": [
-          "en"
-        ],
-        "max_context": 384
-      },
-      "license": "unknown (upstream)",
-      "source": "download",
-      "origin": "huggingface:talmago/gliformer-base-v1-onnx",
-      "created_at": "2026-12-10T23:33:08+00:00"
-    },
-    {
-      "identifier": "gliner-relex-base",
-      "variant": "fp16",
-      "repo": "g-gonzalez-brena/gliner-relex-base-onnx",
-      "revision": "a04d4e79824340dc6ea98d8a637bf7d82497238b",
-      "files": {
-        "entity_model": "entity_model.fp16.onnx",
-        "relation_model": "relation_model.fp16.onnx",
-        "tokenizer": "tokenizer.json",
-        "config": "gliner_config.json",
-        "special_tokens": "special_tokens.json"
-      },
-      "extra_files": [],
-      "sha256": {
-        "entity_model": "caf12b05826c3d450d5908a7682138ffefc1d05e49329eb68885971495d90043",
-        "relation_model": "b33c00eabaa7775ee65c67bfbd51dbecf4481a179d6fd9496d066b61ab93e64f",
-        "tokenizer": "ee21f7a8d304cfe23f55f69d810b77590e23d8ccb0e698ceb0598d55fa1d3c3c",
-        "config": "213c70e4edcc05efb4ae86134b33b3172959e9adcfc2f760bc007a921bd2f920",
-        "special_tokens": "113395c00ee2861758c47859fabe4240513eff1baeffe66d9770c3a5e9102707"
+        "model": "2bc1f6c9ae8c5432173c1f6ee9f1a93cd0ee5b80a83c9220a02e6b4a924bc69b",
+        "tokenizer": "1ff2f7e95fed6049d197bfc2272a50084c899960eea89b8024546d9a8b14a5b9",
+        "gliner_config": "009031313c27dbdc255d4e9d85bdfb89f17259ccf4c82e8982ac763c249c1cdb"
       },
       "extra_sha256": {},
       "adapter": "gliner_relex",
@@ -364,7 +298,7 @@
             "span"
           ],
           "relations": [
-            "span_scorer"
+            "rel_idx"
           ]
         },
         "relation_input": "joint",
@@ -375,12 +309,201 @@
         "languages": [
           "en"
         ],
-        "max_context": 384
+        "max_context": 2048
       },
       "license": "apache-2.0",
       "source": "download",
-      "origin": "huggingface:g-gonzalez-brena/gliner-relex-base-onnx",
-      "created_at": "2026-12-10T23:33:09+00:00"
+      "origin": "huggingface:Yoctottainc/gliner-relex-large-v1.0-onnx",
+      "created_at": "2026-12-11T22:01:59+00:00"
+    },
+    {
+      "identifier": "gliner-biomed-small",
+      "variant": "fp32",
+      "repo": "rahulrajsonu/medisync-gliner-biomed-small-onnx",
+      "revision": "c86760871aee072c4712f914752207d90dd528fa",
+      "files": {
+        "model": "model.onnx",
+        "tokenizer": "tokenizer.json",
+        "gliner_config": "gliner_config.json"
+      },
+      "extra_files": [],
+      "sha256": {
+        "model": "24bfd80ed82624146f53bd8f4fda11ea37c9d9af0816c3e1b1b4860531a85a9d",
+        "tokenizer": "e5bc31c9671429c7ce84162ac3d47648518a2338089daa1280f9d411cf336213",
+        "gliner_config": "e6e5c1cdd0b7044926ea5d78407b7bf50ad9e6e2252f0abe6bc842eb97396936"
+      },
+      "extra_sha256": {},
+      "adapter": "gliner_biomed",
+      "contract": "gliner_biomed",
+      "capabilities": {
+        "tasks": [
+          "entities"
+        ],
+        "architectures": [
+          "span"
+        ],
+        "decoders": {
+          "entities": [
+            "span_grid"
+          ]
+        },
+        "relation_input": "text",
+        "record_modes": [],
+        "modalities": [
+          "text"
+        ],
+        "languages": [
+          "en"
+        ],
+        "max_context": 2048
+      },
+      "license": "apache-2.0",
+      "source": "download",
+      "origin": "huggingface:rahulrajsonu/medisync-gliner-biomed-small-onnx",
+      "created_at": "2026-12-11T22:02:01+00:00"
+    },
+    {
+      "identifier": "gliner-pii-multi",
+      "variant": "fp16",
+      "repo": "onnx-community/gliner_multi_pii-v1",
+      "revision": "2e0397a7e8a250d76c37122232b3cbde42c8d629",
+      "files": {
+        "model": "onnx/model_fp16.onnx",
+        "tokenizer": "tokenizer.json",
+        "config": "config.json",
+        "gliner_config": "gliner_config.json"
+      },
+      "extra_files": [],
+      "sha256": {
+        "model": "e756837e13d16ef832f6cd9fca473c2c3dd1eb232cab13e6443d958d608e797b",
+        "tokenizer": "914bd3c8fb7b525af9e23b60d0ec7b1248ddb2b99014efd9c02ebeb022f8cab7",
+        "config": "8aece71b73ca0fbd6dd121ad755deb736e7757d053ced523c2e4959ff446d3f5",
+        "gliner_config": "69e141f7fe1864e0d81ab0e542c68387d588db62393bcd93b471d54dcf0f5c16"
+      },
+      "extra_sha256": {},
+      "adapter": "gliner_pii",
+      "contract": "gliner_pii",
+      "capabilities": {
+        "tasks": [
+          "entities"
+        ],
+        "architectures": [
+          "span"
+        ],
+        "decoders": {
+          "entities": [
+            "span_grid"
+          ]
+        },
+        "relation_input": "text",
+        "record_modes": [],
+        "modalities": [
+          "text"
+        ],
+        "languages": [
+          "multi"
+        ],
+        "max_context": 384
+      },
+      "license": "see upstream",
+      "source": "download",
+      "origin": "huggingface:onnx-community/gliner_multi_pii-v1",
+      "created_at": "2026-12-11T22:02:03+00:00"
+    },
+    {
+      "identifier": "gliner2-base",
+      "variant": "fp32",
+      "repo": "lion-ai/gliner2-base-v1-onnx",
+      "revision": "5551729ccc76b30395bc9600f2348ec52a87cead",
+      "files": {
+        "model": "model.onnx",
+        "tokenizer": "tokenizer.json"
+      },
+      "extra_files": [],
+      "sha256": {
+        "model": "fd35c38c038495693fe783b54df8381de75529e8f6836325f0186f8754d54a3d",
+        "tokenizer": "1b7fbabfb4c690bed84c6793bfecae9b8dfe205751b04f9ffd1e76a1e7df9c16"
+      },
+      "extra_sha256": {},
+      "adapter": "gliner2_span",
+      "contract": "gliner2_span",
+      "capabilities": {
+        "tasks": [
+          "entities"
+        ],
+        "architectures": [
+          "span"
+        ],
+        "decoders": {
+          "entities": [
+            "span_grid"
+          ]
+        },
+        "relation_input": "text",
+        "record_modes": [],
+        "modalities": [
+          "text"
+        ],
+        "languages": [
+          "en",
+          "multi"
+        ],
+        "max_context": 512
+      },
+      "license": "apache-2.0",
+      "source": "download",
+      "origin": "huggingface:lion-ai/gliner2-base-v1-onnx",
+      "created_at": "2026-12-11T22:02:04+00:00"
+    },
+    {
+      "identifier": "gliner-x-large",
+      "variant": "fp32",
+      "repo": "piotrekwitek/gliner-x-large-v0.5-onnx",
+      "revision": "157a48b5cd30b8dc15ce62b733921008d8c529e7",
+      "files": {
+        "model": "model_v05.onnx",
+        "tokenizer": "tokenizer.json",
+        "gliner_config": "gliner_config.json"
+      },
+      "extra_files": [
+        "model_v05.onnx.data"
+      ],
+      "sha256": {
+        "model": "b8769588efb30d21b6c5618f8d832cba7fe7000b76901ef17764b8467fecaf06",
+        "tokenizer": "644a91650f64b0fe5974cefcd293bafa754f014f8f72503ae7940ae652d22b2f",
+        "gliner_config": "69614bd5c1e56c158a351bf89680d8c8008090feb378f61e41a433f805bc7dc6"
+      },
+      "extra_sha256": {
+        "model_v05.onnx.data": "6f05e5aaa1425cbcb00533f472af778e519c9b25659ed73b392aae251afa19e1"
+      },
+      "adapter": "gliner_span",
+      "contract": "gliner_span",
+      "capabilities": {
+        "tasks": [
+          "entities"
+        ],
+        "architectures": [
+          "span"
+        ],
+        "decoders": {
+          "entities": [
+            "span_grid"
+          ]
+        },
+        "relation_input": "text",
+        "record_modes": [],
+        "modalities": [
+          "text"
+        ],
+        "languages": [
+          "multi"
+        ],
+        "max_context": 1024
+      },
+      "license": "see upstream",
+      "source": "download",
+      "origin": "huggingface:piotrekwitek/gliner-x-large-v0.5-onnx",
+      "created_at": "2026-12-11T22:02:09+00:00"
     }
   ]
 }

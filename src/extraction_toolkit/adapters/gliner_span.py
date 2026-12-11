@@ -198,6 +198,38 @@ class GlinerSpanAdapter:
         return input_ids, words_mask
 
 
+class BiomedGlinerSpanAdapter(GlinerSpanAdapter):
+    """GLiNER-BioMed uses the same fused span graph as GLiNER 2.1."""
+
+    name = "gliner_biomed"
+    capabilities = Capabilities(
+        tasks=frozenset({"entities"}),
+        architectures=frozenset({"span"}),
+        decoders={"entities": frozenset({"span_grid"})},
+        relation_input="text",
+        record_modes=frozenset(),
+        modalities=frozenset({"text"}),
+        languages=("en",),
+        max_context=2048,
+    )
+
+
+class PIIGlinerSpanAdapter(GlinerSpanAdapter):
+    """Multilingual GLiNER PII span graph."""
+
+    name = "gliner_pii"
+    capabilities = Capabilities(
+        tasks=frozenset({"entities"}),
+        architectures=frozenset({"span"}),
+        decoders={"entities": frozenset({"span_grid"})},
+        relation_input="text",
+        record_modes=frozenset(),
+        modalities=frozenset({"text"}),
+        languages=("multi",),
+        max_context=384,
+    )
+
+
 class NunerZeroAdapter(GlinerSpanAdapter):
     """NuNER Zero uses the same span graph with a token-wide max_width."""
 
@@ -263,4 +295,4 @@ def _sigmoid(value: float) -> float:
     return exponential / (1.0 + exponential)
 
 
-__all__ = ["GlinerSpanAdapter", "NunerZeroAdapter"]
+__all__ = ["BiomedGlinerSpanAdapter", "GlinerSpanAdapter", "NunerZeroAdapter", "PIIGlinerSpanAdapter"]

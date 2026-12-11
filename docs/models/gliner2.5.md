@@ -5,7 +5,7 @@
 - **Decoder:** `fields`
 - **Graphs:** `encoder`, `boundary`, optional `relation_scorer`
 - **License:** Apache-2.0
-- **Status:** planned; export exists, pending verification
+- **Status:** catalogued
 
 ## Contract notes
 

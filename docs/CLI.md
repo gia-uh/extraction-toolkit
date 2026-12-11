@@ -26,7 +26,7 @@ xtk models import ./my-model --name my-model --adapter gliner_span \
 ```
 
 `models download` is the only network command. The catalog currently exposes
-GLiNER 2.5, GLiNER 2.1 and NuNER Zero / span.
+GLiNER 2.5, GLiNER 2.1, NuNER Zero / span, BioMed small, PII multi, GLiNER2 base, GLiNER-X large and GLiNER-relex large.
 
 ## Extract
 
@@ -34,7 +34,7 @@ GLiNER 2.5, GLiNER 2.1 and NuNER Zero / span.
 xtk extract --model gliner2.5-multi --text "Ada works at Acme." \
   --labels person,org --json
 
-xtk extract --model gliformer-large --text-file doc.txt \
+xtk extract --model gliner-relex-large --text-file doc.txt \
   --schema schema.yaml --json
 
 xtk extract --model gliner2.5-multi --text "..." \

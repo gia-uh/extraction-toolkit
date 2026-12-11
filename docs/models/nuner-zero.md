@@ -5,7 +5,7 @@
 - **Records:** not supported
 - **Graphs:** `encoder`, token classifier
 - **License:** check the upstream checkpoint
-- **Status:** planned; export exists, pending F1 verification
+- **Status:** catalogued
 
 ## Contract notes
 

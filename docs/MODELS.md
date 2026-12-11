@@ -20,9 +20,14 @@ the runtime catalog. `Extractor("...")` never sees a `pending` model.
 | `gliner2.1-multi` | `gliner_span` | entities | `fp16` |
 | `nuner-zero` | `nuner_zero` | entities | `fp16` |
 | `nuner-zero-span` | `nuner_zero` | entities | `fp16` |
+| `gliner-biomed-small` | `gliner_biomed` | entities | `fp32` |
+| `gliner-pii-multi` | `gliner_pii` | entities | `fp16` |
+| `gliner2-base` | `gliner2_span` | entities | `fp32` |
+| `gliner-x-large` | `gliner_span` | entities | `fp32` |
+| `gliner-relex-large` | `gliner_relex` | entities, relations | `fp32` |
 
-GLiFormer and GLiNER-relex remain in the [Roadmap](ROADMAP.md) until their
-prompt/decoder logic is implemented.
+GLiFormer remains in the [Roadmap](ROADMAP.md) only as a candidate; the current
+export is not self-contained and therefore is not catalogued.
 
 ## Cache layout
 

@@ -56,5 +56,5 @@ xtk models use gliner2.5-multi --variant fp16
 xtk extract --text "Tim Cook works for Apple." --labels person,org --json
 ```
 
-The catalog currently exposes GLiNER 2.5, GLiNER 2.1 and NuNER Zero / span.
+The catalog currently exposes GLiNER 2.5, GLiNER 2.1, NuNER Zero / span, BioMed small, PII multi, GLiNER2 base, GLiNER-X large and GLiNER-relex large.
 See [Roadmap](ROADMAP.md) for the remaining families.

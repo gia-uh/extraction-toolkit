@@ -38,14 +38,22 @@ ADAPTERS: dict[str, Any] = {
 _LAZY_ADAPTERS: dict[str, tuple[str, str]] = {
     "gliner25_boundary": ("gliner25_boundary", "Gliner25BoundaryAdapter"),
     "gliner_span": ("gliner_span", "GlinerSpanAdapter"),
+    "gliner2_span": ("gliner2_span", "Gliner2SpanAdapter"),
     "nuner_zero": ("gliner_span", "NunerZeroAdapter"),
+    "gliner_biomed": ("gliner_span", "BiomedGlinerSpanAdapter"),
+    "gliner_pii": ("gliner_span", "PIIGlinerSpanAdapter"),
+    "gliner_relex": ("gliner_relex", "GlinerRelexAdapter"),
 }
 
 _REQUIRED_ROLES: dict[str, frozenset[str]] = {
     "fake": frozenset(),
     "gliner25_boundary": frozenset({"encoder", "boundary", "tokenizer"}),
     "gliner_span": frozenset({"model", "tokenizer", "gliner_config"}),
+    "gliner2_span": frozenset({"model", "tokenizer"}),
     "nuner_zero": frozenset({"model", "tokenizer", "gliner_config"}),
+    "gliner_biomed": frozenset({"model", "tokenizer", "gliner_config"}),
+    "gliner_pii": frozenset({"model", "tokenizer", "gliner_config"}),
+    "gliner_relex": frozenset({"model", "tokenizer", "gliner_config"}),
 }
 
 _ENTRY_POINTS_LOADED = False

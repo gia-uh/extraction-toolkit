@@ -290,6 +290,174 @@ MODELS: tuple[dict[str, Any], ...] = (
 )
 
 
+CAPABILITIES.update(
+    {
+        ("gliner-relex-large", "fp32"): {
+            "tasks": ["entities", "relations"],
+            "architectures": ["joint"],
+            "decoders": {"entities": ["span"], "relations": ["rel_idx"]},
+            "relation_input": "joint",
+            "record_modes": [],
+            "modalities": ["text"],
+            "languages": ["en"],
+            "max_context": 2048,
+        },
+        ("gliner-biomed-small", "fp32"): {
+            "tasks": ["entities"],
+            "architectures": ["span"],
+            "decoders": {"entities": ["span_grid"]},
+            "relation_input": "text",
+            "record_modes": [],
+            "modalities": ["text"],
+            "languages": ["en"],
+            "max_context": 2048,
+        },
+        ("gliner-pii-multi", "fp16"): {
+            "tasks": ["entities"],
+            "architectures": ["span"],
+            "decoders": {"entities": ["span_grid"]},
+            "relation_input": "text",
+            "record_modes": [],
+            "modalities": ["text"],
+            "languages": ["multi"],
+            "max_context": 384,
+        },
+        ("gliner2-base", "fp32"): {
+            "tasks": ["entities"],
+            "architectures": ["span"],
+            "decoders": {"entities": ["span_grid"]},
+            "relation_input": "text",
+            "record_modes": [],
+            "modalities": ["text"],
+            "languages": ["en", "multi"],
+            "max_context": 512,
+        },
+        ("gliner-x-large", "fp32"): {
+            "tasks": ["entities"],
+            "architectures": ["span"],
+            "decoders": {"entities": ["span_grid"]},
+            "relation_input": "text",
+            "record_modes": [],
+            "modalities": ["text"],
+            "languages": ["multi"],
+            "max_context": 1024,
+        },
+    }
+)
+
+EXCLUDED_MODELS = {"gliformer-base", "gliner-relex-base"}
+
+MODELS = MODELS + (
+    {
+        "id": "gliner-relex-large",
+        "variant": "fp32",
+        "adapter": "gliner_relex",
+        "license": "apache-2.0",
+        "source": {
+            "kind": "hub",
+            "repo": "Yoctottainc/gliner-relex-large-v1.0-onnx",
+            "revision": "599738c9c6f725bc8ef8a529bcbd9e3018b876f6",
+            "origin": "huggingface:Yoctottainc/gliner-relex-large-v1.0-onnx",
+        },
+        "files": {
+            "model": "onnx/model.onnx",
+            "tokenizer": "tokenizer.json",
+            "gliner_config": "gliner_config.json",
+        },
+        "allow": ["onnx/model.onnx", "tokenizer.json"],
+        "extra_hub_files": [
+            {
+                "repo": "knowledgator/gliner-relex-large-v1.0",
+                "file": "gliner_config.json",
+                "dest": "gliner_config.json",
+            }
+        ],
+    },
+    {
+        "id": "gliner-biomed-small",
+        "variant": "fp32",
+        "adapter": "gliner_biomed",
+        "license": "apache-2.0",
+        "source": {
+            "kind": "hub",
+            "repo": "rahulrajsonu/medisync-gliner-biomed-small-onnx",
+            "revision": "c86760871aee072c4712f914752207d90dd528fa",
+            "origin": "huggingface:rahulrajsonu/medisync-gliner-biomed-small-onnx",
+        },
+        "files": {
+            "model": "model.onnx",
+            "tokenizer": "tokenizer.json",
+            "gliner_config": "gliner_config.json",
+        },
+        "allow": ["model.onnx", "tokenizer.json", "gliner_config.json"],
+    },
+    {
+        "id": "gliner-pii-multi",
+        "variant": "fp16",
+        "adapter": "gliner_pii",
+        "license": "see upstream",
+        "source": {
+            "kind": "hub",
+            "repo": "onnx-community/gliner_multi_pii-v1",
+            "revision": "2e0397a7e8a250d76c37122232b3cbde42c8d629",
+            "origin": "huggingface:onnx-community/gliner_multi_pii-v1",
+        },
+        "files": {
+            "model": "onnx/model_fp16.onnx",
+            "tokenizer": "tokenizer.json",
+            "config": "config.json",
+            "gliner_config": "gliner_config.json",
+        },
+        "allow": ["onnx/model_fp16.onnx", "tokenizer.json", "config.json", "gliner_config.json"],
+    },
+    {
+        "id": "gliner2-base",
+        "variant": "fp32",
+        "adapter": "gliner2_span",
+        "license": "apache-2.0",
+        "source": {
+            "kind": "hub",
+            "repo": "lion-ai/gliner2-base-v1-onnx",
+            "revision": "5551729ccc76b30395bc9600f2348ec52a87cead",
+            "origin": "huggingface:lion-ai/gliner2-base-v1-onnx",
+        },
+        "files": {"model": "model.onnx", "tokenizer": "tokenizer.json"},
+        "allow": ["model.onnx", "tokenizer.json"],
+    },
+    {
+        "id": "gliner-x-large",
+        "variant": "fp32",
+        "adapter": "gliner_span",
+        "license": "see upstream",
+        "source": {
+            "kind": "hub",
+            "repo": "piotrekwitek/gliner-x-large-v0.5-onnx",
+            "revision": "157a48b5cd30b8dc15ce62b733921008d8c529e7",
+            "origin": "huggingface:piotrekwitek/gliner-x-large-v0.5-onnx",
+        },
+        "files": {
+            "model": "model_v05.onnx",
+            "tokenizer": "tokenizer.json",
+            "gliner_config": "gliner_config.json",
+        },
+        "extra_files": ["model_v05.onnx.data"],
+        "allow": ["model_v05.onnx", "model_v05.onnx.data"],
+        "extra_hub_files": [
+            {
+                "repo": "knowledgator/gliner-x-large-v0.5",
+                "file": "tokenizer.json",
+                "dest": "tokenizer.json",
+            },
+            {
+                "repo": "knowledgator/gliner-x-large-v0.5",
+                "file": "gliner_config.json",
+                "dest": "gliner_config.json",
+            },
+        ],
+    },
+)
+
+
 def sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as handle:
@@ -309,6 +477,17 @@ def _download_hub(spec: dict[str, Any], target: Path) -> None:
         local_dir=str(target),
         allow_patterns=spec["allow"],
     )
+    for extra in spec.get("extra_hub_files", ()):
+        from huggingface_hub import hf_hub_download
+
+        downloaded = hf_hub_download(
+            extra["repo"],
+            extra["file"],
+            revision=extra.get("revision"),
+        )
+        destination = target / extra["dest"]
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(downloaded, destination)
     cache_dir = target / ".cache"
     if cache_dir.is_dir():
         shutil.rmtree(cache_dir)
@@ -342,15 +521,17 @@ def prepare(spec: dict[str, Any], dest_root: Path) -> dict[str, Any]:
 
     files = dict(spec["files"])
     hashes = {role: sha256(target / relative) for role, relative in files.items()}
+    extra_files = list(spec.get("extra_files", ()))
+    extra_hashes = {relative: sha256(target / relative) for relative in extra_files}
     meta = {
         "identifier": identifier,
         "variant": variant,
         "repo": spec["source"].get("repo", ""),
         "revision": spec["source"].get("revision", "local"),
         "files": files,
-        "extra_files": [],
+        "extra_files": extra_files,
         "sha256": hashes,
-        "extra_sha256": {},
+        "extra_sha256": extra_hashes,
         "adapter": spec["adapter"],
         "contract": spec["adapter"],
         "capabilities": CAPABILITIES[(identifier, variant)],
@@ -373,7 +554,8 @@ def main() -> int:
     selected = [
         spec
         for spec in MODELS
-        if args.only is None or spec["id"] == args.only
+        if spec["id"] not in EXCLUDED_MODELS
+        and (args.only is None or spec["id"] == args.only)
     ]
     if not selected:
         parser.error(f"no model matched {args.only!r}")

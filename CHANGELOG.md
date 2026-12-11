@@ -13,10 +13,11 @@ All notable changes to this project are documented here.
   per-task thresholds.
 - Working `gliner25_boundary` adapter (entities, relations, records) against the
   verified local GLiNER 2.5 export.
-- Working `gliner_span` adapter (GLiNER 2.1) and `nuner_zero` adapter (NuNER
-  Zero / NuNER Zero-span).
-- Catalog entries and pinned variants for GLiNER 2.5, GLiNER 2.1 and NuNER
-  Zero / span.
+- Working `gliner_span` adapter (GLiNER 2.1, BioMed, PII, GLiNER-X), `gliner2_span`
+  (GLiNER2), `nuner_zero` (NuNER Zero / span) and `gliner_relex` (self-contained
+  GLiNER-relex large).
+- Catalog entries and pinned variants for GLiNER 2.5, GLiNER 2.1, NuNER
+  Zero / span, BioMed, PII, GLiNER2, GLiNER-X and GLiNER-relex large.
 - REST extraction metrics and a uniform validation-error envelope.
 - Core types: `ExtractionSchema`, `Entity`, `Relation`, `Record`, `Extraction`,
   `Usage`.
@@ -28,4 +29,5 @@ All notable changes to this project are documented here.
 - `FakeAdapter` for fast contract tests.
 - `xtk` CLI skeleton and `POST /v1/extract` REST projection.
 - Contract models for the v1 extraction wire format.
-- Planned adapter modules and record decoder placeholders.
+- GLiFormer remains excluded: its current ONNX heads are not self-contained
+  (they require label/parent embeddings that the export does not provide).

@@ -91,6 +91,11 @@ def test_catalog_has_runnable_models():
         "gliner2.1-multi",
         "nuner-zero",
         "nuner-zero-span",
+        "gliner-biomed-small",
+        "gliner-pii-multi",
+        "gliner2-base",
+        "gliner-x-large",
+        "gliner-relex-large",
     }
     assert all(model.default_variant is not None for model in catalog.CATALOG)
 
