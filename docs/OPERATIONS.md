@@ -20,6 +20,8 @@ The server exposes `GET /metrics` with Prometheus text exposition:
 
 - `xtk_http_requests_total`
 - `xtk_http_request_duration_seconds`
+- `xtk_extractions_total`
+- `xtk_extraction_duration_seconds`
 - `xtk_server_busy_total`
 
 The `Metrics` class is dependency-free and process-local.

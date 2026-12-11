@@ -15,6 +15,9 @@ All notable changes to this project are documented here.
   verified local GLiNER 2.5 export.
 - Working `gliner_span` adapter (GLiNER 2.1) and `nuner_zero` adapter (NuNER
   Zero / NuNER Zero-span).
+- Catalog entries and pinned variants for GLiNER 2.5, GLiNER 2.1 and NuNER
+  Zero / span.
+- REST extraction metrics and a uniform validation-error envelope.
 - Core types: `ExtractionSchema`, `Entity`, `Relation`, `Record`, `Extraction`,
   `Usage`.
 - `Extractor` facade with lazy loading, capability validation, lifecycle,

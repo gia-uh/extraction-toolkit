@@ -111,6 +111,7 @@ def create_app(
     """Build the FastAPI app. Importing this needs the ``[server]`` extra."""
     try:
         from fastapi import Depends, FastAPI, Header, HTTPException, Request
+        from fastapi.exceptions import RequestValidationError
         from fastapi.middleware.cors import CORSMiddleware
         from fastapi.responses import JSONResponse, PlainTextResponse
     except ImportError as error:  # pragma: no cover - depends on environment
@@ -194,6 +195,19 @@ def create_app(
         if isinstance(error, ServerBusyError):
             headers["Retry-After"] = str(error.retry_after)
         return JSONResponse(_error_body(error), status_code=status, headers=headers)
+
+    @app.exception_handler(RequestValidationError)
+    async def _validation_error(_request: Request, error: RequestValidationError) -> JSONResponse:
+        return JSONResponse(
+            error_payload(
+                "; ".join(
+                    f"{'.'.join(str(part) for part in item.get('loc', ()))}: {item.get('msg', '')}"
+                    for item in error.errors()
+                ),
+                code="invalid_request",
+            ),
+            status_code=422,
+        )
 
     @app.middleware("http")
     async def _request_middleware(request: Request, call_next: Any) -> Any:
@@ -336,12 +350,23 @@ def create_app(
 
     @app.post("/v1/extract", response_model=ExtractResponse, tags=["extract"], dependencies=protected)
     async def extract(request: ExtractRequest) -> ExtractResponse:
+        started = time.perf_counter()
         with registry.acquire(request.model, request.variant) as extractor:
             result = await run(
                 extractor.extract,
                 request.text,
                 request_schema(request),
                 **request_kwargs(request),
+            )
+        if metrics_enabled:
+            metrics.inc(
+                "xtk_extractions_total",
+                {"model": result.model or "", "variant": result.variant or "", "status": "ok"},
+            )
+            metrics.observe(
+                "xtk_extraction_duration_seconds",
+                time.perf_counter() - started,
+                {"model": result.model or "", "variant": result.variant or ""},
             )
         return extraction_response(result)
 
@@ -354,12 +379,23 @@ def create_app(
     async def extract_batch(batch: ExtractBatchRequest) -> ExtractBatchResponse:
         results: list[ExtractResponse] = []
         for request in batch.requests:
+            started = time.perf_counter()
             with registry.acquire(request.model, request.variant) as extractor:
                 result = await run(
                     extractor.extract,
                     request.text,
                     request_schema(request),
                     **request_kwargs(request),
+                )
+            if metrics_enabled:
+                metrics.inc(
+                    "xtk_extractions_total",
+                    {"model": result.model or "", "variant": result.variant or "", "status": "ok"},
+                )
+                metrics.observe(
+                    "xtk_extraction_duration_seconds",
+                    time.perf_counter() - started,
+                    {"model": result.model or "", "variant": result.variant or ""},
                 )
             results.append(extraction_response(result))
         return ExtractBatchResponse(results=results)
