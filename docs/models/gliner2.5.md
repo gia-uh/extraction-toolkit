@@ -19,7 +19,9 @@ groups spans by anchor/cardinality.
 
 ## Variants
 
-No variant is in the catalog yet. Planned default: `fp16`.
+- `fp32` — default, local `mininvox` export, 1155.7 MB.
+- `int8` — edge, local `mininvox` export, 364.0 MB; smoke parity for entities
+  and relations, not a quality reference.
 
 ## Limitations
 

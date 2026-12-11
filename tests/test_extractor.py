@@ -2,7 +2,10 @@ from __future__ import annotations
 
 import asyncio
 
+import pytest
+
 from extraction_toolkit import Extractor, field, record, records, relation, schema
+from extraction_toolkit.errors import ModelNotDownloadedError, VariantNotFoundError
 
 
 def test_entity_extraction(fake_extractor):
@@ -49,6 +52,18 @@ def test_record_extraction(fake_extractor):
     )
     assert result.record_mode == "fields"
     assert result.records[0].fields["active"] is True
+
+
+def test_catalog_alias_reports_not_downloaded(home):
+    extractor = Extractor("gliner2.1-multi@q4f16", home=home)
+    assert extractor.variant == "q4f16"
+    with pytest.raises(ModelNotDownloadedError, match="q4f16"):
+        extractor.warmup()
+
+
+def test_catalog_alias_reports_unknown_variant(home):
+    with pytest.raises(VariantNotFoundError, match="q4f16"):
+        Extractor("gliner2.1-multi@missing", home=home).warmup()
 
 
 def test_lifecycle_and_model_info(fake_extractor):

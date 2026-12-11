@@ -22,12 +22,15 @@ that are still being researched, exported or implemented.
 
 ### Quantization
 
-- Catalogued `q4f16` edge variants for GLiNER 2.1, NuNER Zero / span and PII
-  multi after measuring gold-set parity.
+- `q4f16` is the default for GLiNER 2.1, NuNER Zero / span and PII multi after
+  measuring gold-set parity; `fp16` remains the `quality` reference.
+- Added the measured `q8emb4` PII edge build (293 MB, 15-case parity).
 - Added `tools/quantize_onnx.py` to create local `q4` builds for BioMed,
   GLiNER2 base, GLiNER-X large and GLiNER-relex large.
 - Dynamic `int8` / `uint8` builds are rejected: they are fast but lose too much
   recall on these models.
+- Catalog selection is exposed consistently: `*` default, `★` current, `✓`
+  cached, aliases `id@variant`, and `/v1/models` with cached variants.
 
 ## v2
 

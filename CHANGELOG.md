@@ -18,9 +18,15 @@ All notable changes to this project are documented here.
   GLiNER-relex large).
 - Catalog entries and pinned variants for GLiNER 2.5, GLiNER 2.1, NuNER
   Zero / span, BioMed, PII, GLiNER2, GLiNER-X and GLiNER-relex large.
-- Measured `q4f16` edge variants for GLiNER 2.1, NuNER Zero / span and PII
-  multi, with parity metadata in the catalog and a documented rejection of the
-  upstream dynamic `int8` / `uint8` builds.
+- Measured `q4f16` variants for GLiNER 2.1, NuNER Zero / span and PII multi,
+  now the catalog defaults; `fp16` remains the quality reference.
+- Measured `q8emb4` PII edge build (293 MB) and parity metadata for all
+  quantized variants; upstream dynamic `int8` / `uint8` builds remain rejected.
+- Variant-first CLI: `models list` prints one row per variant with default,
+  current and cached markers; `models variants` includes aliases, parity and
+  exact commands; `models use` accepts `id@variant`.
+- REST exposes variant aliases, `cached_variants`, `current_variant` and
+  `current_alias`; catalog defaults are validated to be unique.
 - `tools/quantize_onnx.py` for local weight-only `q4` builds of models without
   an upstream quantized export, and `xtk models import --variant` to register
   them in the cache.

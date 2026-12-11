@@ -257,18 +257,80 @@ def _models(args: argparse.Namespace) -> int:
     command = args.models_command
     if command in (None, "list"):
         entries = store.entries()
-        cached = {entry.identifier: entry.variant for entry in entries}
+        current = store.current()
+        current_variant = store.current_variant()
+        cached_by_model: dict[str, dict[str, Any]] = {}
+        for entry in entries:
+            cached_by_model.setdefault(entry.identifier, {})[entry.variant] = entry
+
         rows = []
+        cached: dict[str, str] = {}
         for model in catalog.CATALOG:
             default = model.default_variant
+            model_cache = cached_by_model.get(model.id, {})
+            cached_names = sorted(model_cache)
+            if current == model.id and current_variant in model_cache:
+                cached[model.id] = current_variant
+            elif default is not None and default.name in model_cache:
+                cached[model.id] = default.name
+            elif cached_names:
+                cached[model.id] = cached_names[0]
+
+            variants = []
+            for variant in model.variants:
+                is_default = variant is default
+                is_current = model.id == current and (
+                    current_variant == variant.name
+                    if current_variant is not None
+                    else is_default
+                )
+                is_cached = variant.name in model_cache
+                item = variant.to_dict()
+                item.update(
+                    {
+                        "alias": f"{model.id}@{variant.name}",
+                        "default": is_default,
+                        "current": is_current,
+                        "cached": is_cached,
+                        "catalog": True,
+                        "download": (
+                            f"xtk models download {model.id} --variant {variant.name}"
+                        ),
+                        "select": f"xtk models use {model.id} --variant {variant.name}",
+                    }
+                )
+                variants.append(item)
+            for name, entry in sorted(model_cache.items()):
+                if any(variant.name == name for variant in model.variants):
+                    continue
+                variants.append(
+                    {
+                        "name": name,
+                        "alias": f"{model.id}@{name}",
+                        "quant": "local",
+                        "size_mb": round(entry.size_bytes / 1e6, 1),
+                        "role": "local",
+                        "default": False,
+                        "current": model.id == current and current_variant == name,
+                        "cached": True,
+                        "catalog": False,
+                        "path": str(entry.path),
+                        "download": None,
+                        "select": f"xtk models use {model.id} --variant {name}",
+                    }
+                )
             rows.append(
                 {
                     "id": model.id,
                     "contract": model.contract,
                     "default_variant": default.name if default else None,
+                    "current": model.id == current,
+                    "current_variant": current_variant if model.id == current else None,
+                    "cached_variants": cached_names,
                     "cached": cached.get(model.id),
                     "status": model.status,
                     "capabilities": model.capabilities.to_dict(),
+                    "variants": variants,
                 }
             )
         catalog_ids = {model.id for model in catalog.CATALOG}
@@ -276,6 +338,7 @@ def _models(args: argparse.Namespace) -> int:
             {
                 "id": entry.identifier,
                 "variant": entry.variant,
+                "alias": f"{entry.identifier}@{entry.variant}",
                 "adapter": entry.adapter,
                 "size_mb": round(entry.size_bytes / 1e6, 1),
                 "path": str(entry.path),
@@ -289,31 +352,154 @@ def _models(args: argparse.Namespace) -> int:
                     "models": rows,
                     "cached": cached,
                     "cached_models": cached_rows,
-                    "current": store.current(),
+                    "current": current,
+                    "current_variant": current_variant,
                 },
                 True,
             )
         elif not rows and not cached_rows:
             print("No verified models in the catalog yet. See docs/ROADMAP.md.")
         else:
+            headers = [
+                "current",
+                "id",
+                "variant",
+                "alias",
+                "quant",
+                "role",
+                "size",
+                "cached",
+            ]
+            table: list[list[str]] = []
             for row in rows:
-                print(f"{row['id']:<28} {row['contract']:<22} {row['default_variant'] or '-':<8}")
+                for item in row["variants"]:
+                    label = f"{item['name']}*" if item["default"] else item["name"]
+                    table.append(
+                        [
+                            "★" if item["current"] else "",
+                            row["id"],
+                            label,
+                            item["alias"],
+                            item["quant"],
+                            item["role"],
+                            f"{item['size_mb']:.1f} MB",
+                            "✓" if item["cached"] else "",
+                        ]
+                    )
             for row in cached_rows:
-                print(
-                    f"{row['id']:<28} {row['adapter'] or 'custom':<22} "
-                    f"{row['variant']:<8} {row['size_mb']:>7.1f} MB  cached"
+                label = row["variant"]
+                table.append(
+                    [
+                        "★" if row["id"] == current and row["variant"] == current_variant else "",
+                        row["id"],
+                        label,
+                        row["alias"],
+                        "local",
+                        "local",
+                        f"{row['size_mb']:.1f} MB",
+                        "✓",
+                    ]
                 )
+            widths = [
+                max(len(str(row[column])) for row in [headers, *table])
+                for column in range(len(headers))
+            ]
+            for row in [headers, *table]:
+                print(
+                    "  ".join(
+                        str(value).ljust(width)
+                        for value, width in zip(row, widths, strict=True)
+                    ).rstrip()
+                )
+            print("\n* default variant.  ★ current selection.  ✓ downloaded.")
+            print("download: xtk models download <id> --variant <name>")
+            print("select:   xtk models use <id> --variant <name>")
         return EXIT_OK
 
     if command == "variants":
         model = catalog.get(args.model)
         if model is None:
             raise ModelNotFoundError(f"{args.model!r} is not a catalog model")
-        payload = [variant.to_dict() for variant in model.variants]
-        _print(payload if args.json else "\n".join(
-            f"{item['name']:<8} {item['quant']:<10} {item['size_mb']:>8.1f} MB  {item['role']}"
-            for item in payload
-        ), args.json)
+        entries = {
+            entry.variant: entry
+            for entry in store.entries()
+            if entry.identifier == model.id
+        }
+        default = model.default_variant
+        variants = []
+        for variant in model.variants:
+            item = variant.to_dict()
+            item.update(
+                {
+                    "alias": f"{model.id}@{variant.name}",
+                    "default": variant is default,
+                    "current": model.id == store.current()
+                    and (
+                        store.current_variant() == variant.name
+                        if store.current_variant() is not None
+                        else variant is default
+                    ),
+                    "cached": variant.name in entries,
+                    "catalog": True,
+                    "download": f"xtk models download {model.id} --variant {variant.name}",
+                    "select": f"xtk models use {model.id} --variant {variant.name}",
+                }
+            )
+            variants.append(item)
+        for name, entry in sorted(entries.items()):
+            if any(variant.name == name for variant in model.variants):
+                continue
+            variants.append(
+                {
+                    "name": name,
+                    "alias": f"{model.id}@{name}",
+                    "quant": "local",
+                    "size_mb": round(entry.size_bytes / 1e6, 1),
+                    "role": "local",
+                    "default": False,
+                    "current": model.id == store.current()
+                    and store.current_variant() == name,
+                    "cached": True,
+                    "catalog": False,
+                    "path": str(entry.path),
+                    "download": None,
+                    "select": f"xtk models use {model.id} --variant {name}",
+                }
+            )
+        payload = {
+            "id": model.id,
+            "contract": model.contract,
+            "default_variant": default.name if default else None,
+            "cached_variants": sorted(entries),
+            "variants": variants,
+        }
+        if args.json:
+            _print(payload, True)
+        else:
+            print(
+                f"{model.id} · contract={model.contract} · "
+                f"default={default.name if default else '-'}"
+            )
+            for item in variants:
+                label = f"{item['name']}*" if item["default"] else item["name"]
+                cached_mark = " ✓" if item["cached"] else ""
+                current_mark = " ★" if item["current"] else ""
+                print(
+                    f"{label:<10} {item['quant']:<10} "
+                    f"{item['size_mb']:>8.1f} MB  {item['role']:<8} "
+                    f"{item['alias']}{cached_mark}{current_mark}"
+                )
+                parity = item.get("parity")
+                if parity:
+                    print(
+                        "           parity: "
+                        f"F1 {parity.get('f1')} "
+                        f"(ref {parity.get('reference_f1', '-')}, "
+                        f"n={parity.get('cases', '?')})"
+                    )
+                if item["download"]:
+                    print(f"           download: {item['download']}")
+                print(f"           select:   {item['select']}")
         return EXIT_OK
 
     if command == "download":
@@ -328,20 +514,41 @@ def _models(args: argparse.Namespace) -> int:
 
     if command == "use":
         store.use(args.model, args.variant)
+        current = store.current()
+        current_variant = store.current_variant()
         _print(
-            {"current": args.model, "variant": args.variant}
+            {
+                "current": current,
+                "variant": current_variant,
+                "alias": (
+                    f"{current}@{current_variant}"
+                    if current is not None and current_variant is not None
+                    else current
+                ),
+            }
             if args.json
-            else f"now using {args.model}" + (f"@{args.variant}" if args.variant else ""),
+            else f"now using {current}"
+            + (f"@{current_variant}" if current_variant else ""),
             args.json,
         )
         return EXIT_OK
 
     if command == "current":
+        current = store.current()
+        current_variant = store.current_variant()
         _print(
-            {"current": store.current(), "variant": store.current_variant()}
+            {
+                "current": current,
+                "variant": current_variant,
+                "alias": (
+                    f"{current}@{current_variant}"
+                    if current is not None and current_variant is not None
+                    else current
+                ),
+            }
             if args.json
-            else f"{store.current() or '(none)'}"
-            + (f"@{store.current_variant()}" if store.current_variant() else ""),
+            else f"{current or '(none)'}"
+            + (f"@{current_variant}" if current_variant else ""),
             args.json,
         )
         return EXIT_OK

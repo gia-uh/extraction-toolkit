@@ -13,25 +13,29 @@ traceback.
 ## Models
 
 ```bash
-xtk models list
+xtk models list                  # every variant: * default, ★ current, ✓ cached
 xtk models list --json
-xtk models variants gliner2.5-multi
-xtk models download gliner2.5-multi --variant fp16
-xtk models use gliner2.5-multi --variant fp16
-xtk models current
 xtk models variants gliner2.1-multi
+xtk models variants gliner2.1-multi --json
 xtk models download gliner2.1-multi --variant q4f16
-xtk models verify gliner2.5-multi --variant fp16
-xtk models delete gliner2.5-multi --variant fp16
+xtk models use gliner2.1-multi --variant q4f16
+xtk models use gliner2.1-multi@q4f16
+xtk models current
+# gliner2.1-multi@q4f16
+xtk models verify gliner2.1-multi --variant q4f16
+xtk models delete gliner2.1-multi --variant q4f16
 xtk models import ./my-model --name my-model --variant q4 --adapter gliner_span \
   --files encoder=encoder.onnx --files tokenizer=tokenizer.json
 ```
 
-`models download` is the only network command. The catalog currently exposes
-nine models in fourteen variants: GLiNER 2.5, GLiNER 2.1, NuNER Zero / span,
-BioMed small, PII multi, GLiNER2 base, GLiNER-X large and GLiNER-relex large.
-GLiNER 2.1, NuNER Zero / span and PII multi have a measured `q4f16` edge
-variant; see [Variants](VARIANTS.md).
+`models download` is the only network command. `models list` prints one row per
+variant with `*` (default), `★` (current selection) and `✓` (cached).
+`models use` accepts both `--variant` and the alias `id@variant`; an unknown
+alias lists the available variants. The catalog currently exposes nine models
+in fifteen variants: GLiNER 2.5, GLiNER 2.1, NuNER Zero / span, BioMed small,
+PII multi, GLiNER2 base, GLiNER-X large and GLiNER-relex large. GLiNER 2.1,
+NuNER Zero / span and PII multi default to a measured `q4f16` build; PII also
+has a `q8emb4` edge variant. See [Variants](VARIANTS.md).
 
 ## Extract
 

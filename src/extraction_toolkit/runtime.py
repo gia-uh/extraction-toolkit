@@ -16,7 +16,7 @@ from .adapters import (
     validate_adapter_contract,
     validate_adapter_files,
 )
-from .catalog import Capabilities, ModelInfo
+from .catalog import Capabilities, ModelInfo, parse_alias
 from .catalog import get as get_catalog_model
 from .engine import OnnxEngine
 from .errors import AdapterNotAvailableError, ModelNotDownloadedError
@@ -68,6 +68,10 @@ class ModelRuntime:
             return self._resolved.variant.name
         if self._variant is not None:
             return self._variant
+        if self._identifier is not None:
+            _, alias_variant = parse_alias(self._identifier)
+            if alias_variant is not None:
+                return alias_variant
         if self._identifier is None or self._identifier == self._store.current():
             selected = self._store.current_variant()
             if selected is not None:

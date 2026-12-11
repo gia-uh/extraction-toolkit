@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from extraction_toolkit.errors import ModelNotFoundError
+from extraction_toolkit.errors import ModelNotFoundError, VariantNotFoundError
 from extraction_toolkit.models import ModelStore
 
 
@@ -45,6 +45,35 @@ def test_store_import_with_custom_variant(home, tmp_path):
     store.use("gliner2.1-multi", "q4local")
     assert store.current() == "gliner2.1-multi"
     assert store.current_variant() == "q4local"
+
+
+def test_catalog_alias_resolves_without_cache(home):
+    store = ModelStore(home=home)
+    resolved = store.resolve("gliner2.1-multi@q4f16")
+    assert resolved.identifier == "gliner2.1-multi"
+    assert resolved.origin == "catalog"
+    assert resolved.path is None
+    assert resolved.variant is not None
+    assert resolved.variant.name == "q4f16"
+
+
+def test_unknown_catalog_alias_lists_variants(home):
+    store = ModelStore(home=home)
+    with pytest.raises(VariantNotFoundError, match="q4f16"):
+        store.resolve("gliner2.1-multi@missing")
+
+
+def test_store_use_accepts_cached_alias(home, tmp_path):
+    store = ModelStore(home=home)
+    store.import_model(
+        _source(tmp_path),
+        name="gliner2.1-multi",
+        variant="q4f16",
+        adapter="fake",
+    )
+    store.use("gliner2.1-multi@q4f16")
+    assert store.current() == "gliner2.1-multi"
+    assert store.current_variant() == "q4f16"
 
 
 def test_store_use_and_delete(home, tmp_path):

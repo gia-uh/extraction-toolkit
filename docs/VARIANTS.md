@@ -5,15 +5,15 @@ hashes, revision, size and measured parity.
 
 ```python
 Variant(
-    name="fp16",
+    name="q4f16",
     repo="org/model-onnx",
     graphs=(
         GraphSpec(role="encoder", file="encoder.onnx", sha256="..."),
         GraphSpec(role="boundary", file="boundary.onnx", sha256="..."),
         GraphSpec(role="tokenizer", file="tokenizer.json", sha256="..."),
     ),
-    quant="fp16",
-    size_mb=577.1,
+    quant="q4f16",
+    size_mb=471.8,
     role="default",
     revision="...",
 )
@@ -23,41 +23,85 @@ Variant(
 
 | Role | Meaning |
 |---|---|
-| `default` | normal choice |
-| `quality` | larger/slower build with the best quality |
-| `edge` | smaller build for constrained hardware |
+| `default` | recommended build; used when no variant is requested |
+| `quality` | reference build for maximum fidelity or audit (`fp32`/`fp16`) |
+| `edge` | smaller build for constrained hardware, with a documented trade-off |
 
-The first `default` variant is selected when the caller does not pass a variant.
+Every catalog model has **exactly one** `default` variant. `default_variant`
+never falls back silently to the first variant: a missing or duplicate default
+fails when the catalog is loaded.
+
+## Selection
+
+The same policy is used by the library, CLI and REST:
+
+1. an explicit variant (`Extractor(..., variant=...)`, `--variant`, or the REST
+   alias `id@variant`);
+2. the persisted selection (`xtk models use <id> --variant <name>`);
+3. the catalog `default` marked with `*`.
+
+`xtk models current` prints the selected alias:
+
+```bash
+xtk models current
+# gliner2.1-multi@q4f16
+```
+
+`xtk models use` accepts both forms:
+
+```bash
+xtk models use gliner2.1-multi --variant q4f16
+xtk models use gliner2.1-multi@q4f16
+```
+
+Downloading a variant never changes the selection.
 
 ## Aliases
 
-REST and CLI accept the standard `id@variant` form:
+CLI and REST accept the standard `id@variant` form:
 
 ```
-gliner2.5-multi@fp16
+gliner2.1-multi@q4f16
 ```
 
-There is no separate non-standard `variant` field in the wire contract; the
-optional `variant` field is a local convenience.
+An unknown alias fails with the list of available variants. The REST `variant`
+field is a local extension kept for compatibility; the canonical REST selector
+is the model alias:
 
-## Hashes
+```json
+{
+  "model": "gliner2.1-multi@q4f16",
+  "text": "Steve Jobs founded Apple Inc. in Cupertino.",
+  "schema": {"entities": {"person": "people", "company": "companies"}}
+}
+```
 
-Every graph and external-data file can pin a SHA256. `xtk models verify` checks
-the files and opens each ONNX session. A missing or mismatched hash fails with
-`VerificationError`.
+## Inspect the catalog
+
+```bash
+xtk models list
+# one row per variant: * default, ★ current, ✓ cached
+xtk models variants gliner2.1-multi
+# alias, quantization, role, size, parity and exact commands
+xtk models variants gliner2.1-multi --json
+```
+
+`xtk models list --json` includes, for every model, all `variants`,
+`cached_variants`, `default_variant`, `current` and `current_variant`. It also
+lists local cached variants such as a generated `q4` build.
 
 ## Quantized variants
 
 Quantization is useful on CPU-only hosts, but not every quantized graph keeps
-the extraction quality of its reference build. The toolkit therefore catalogues
-only quantized variants that were measured on a small schema-extraction gold
-set, not every file an upstream repository happens to publish.
+the extraction quality of its reference build. The catalog only exposes
+quantized variants that were measured against a small schema-extraction gold
+set.
 
 ### Supported: `q4f16`
 
 `q4f16` is weight-only 4-bit quantization (`MatMulNBits`, block size 32) with
-fp16 activations. It is the best pre-quantized option for these models: it
-keeps the reference quality while reducing the model file.
+fp16 activations. It is the default for the three families where it was
+measured:
 
 | Model | Reference | `q4f16` | Size change | Gold F1 (reference → q4f16) |
 |---|---|---|---|---|
@@ -66,9 +110,8 @@ keeps the reference quality while reducing the model file.
 | `nuner-zero-span` | `fp16` 912.4 MB | 551.4 MB | −40% | 1.00 → **1.00** |
 | `gliner-pii-multi` | `fp16` 579.7 MB | 471.8 MB | −19% | 1.00 → **1.00** |
 
-The F1 numbers come from a small gold set (person/company/city/date, PII email
-and phone, and NuNER entity prompts) evaluated at the default threshold `0.5`.
-They are a guardrail, not a benchmark. In particular:
+The F1 numbers come from a small gold set evaluated at the default threshold
+`0.5`. They are a guardrail, not a benchmark. In particular:
 
 - `gliner2.1-multi@q4f16` finds **more** true entities than the fp16 build at
   threshold `0.5` because the quantized logits are calibrated differently.
@@ -77,39 +120,18 @@ They are a guardrail, not a benchmark. In particular:
 - `nuner-zero-span@q4f16` keeps the span-level output and matches the fp16
   entities in the gold set.
 
-Use it with the normal variant controls:
+The `fp16` build remains available as the `quality` reference.
 
-```bash
-xtk models download gliner2.1-multi --variant q4f16
-xtk models use gliner2.1-multi --variant q4f16
+### Supported: `q8emb4` for PII
 
-xtk extract \
-  --model gliner2.1-multi \
-  --variant q4f16 \
-  --text 'Steve Jobs founded Apple Inc. in Cupertino.' \
-  --labels person,company,city
-```
+`gliner-pii-multi` also has a community `q8emb4` build: 8-bit
+`MatMulNBits` weights plus a 4-bit embedding table (`GatherBlockQuantized`).
+It is the smallest catalogued build at 293.0 MB and is marked `edge`.
 
-```python
-from extraction_toolkit import Extractor, schema
-
-extractor = Extractor("gliner-pii-multi", variant="q4f16")
-result = extractor.extract(
-    "Contact john@acme.com or +1 555 0100.",
-    schema(entities={"email": "email addresses", "phone": "phone numbers"}),
-)
-```
-
-REST callers pass the same variant field:
-
-```json
-{
-  "model": "gliner2.1-multi",
-  "variant": "q4f16",
-  "text": "Steve Jobs founded Apple Inc. in Cupertino.",
-  "schema": {"entities": {"person": "people", "company": "companies"}}
-}
-```
+On a 15-case PII suite it matched `fp16` exactly (F1 0.926, precision 0.926,
+recall 0.926). The upstream model card reports 33/41 vs 35/41 for a different
+41-item sample, so it is **not** the default: treat it as an edge build and
+validate it on your own data.
 
 ### Rejected: dynamic `int8` and `uint8`
 
@@ -122,17 +144,29 @@ which breaks the scoring behaviour of these small GLiNER heads. They are
 | Model | Variant | Size | Gold F1 | Reference F1 |
 |---|---|---|---|---|
 | `gliner2.1-multi` | `int8` / `uint8` | 349.1 MB | 0.25 / 0.32 | 0.77 |
-| `gliner-pii-multi` | `int8` / `uint8` | 349.1 MB | 0.74 / 0.29 | 1.00 |
+| `gliner-pii-multi` | `int8` / `uint8` | 349.1 MB | 0.49 / 0.29 | 0.93 |
 
 `nuner-zero` and `nuner-zero-span` behave inconsistently with int8: the same
 model returns plausible entities for one sentence and none for another at the
 default threshold. Do not use those builds when schema correctness matters.
 
-### Models without an upstream `q4f16`
+### GLiNER 2.5
+
+The catalog entry is the local `mininvox` export with `fp32` (default) and
+`int8` (edge). The int8 build was checked for entity and relation smoke parity
+but is not a `quality` reference.
+
+Public GLiNER 2.5 quantizations such as `florian-h05` `int4` and `arlenecc`
+`int8` use an `encoder + boundary + classifier` layout, not our
+`encoder + boundary + relation_scorer` contract. They are not catalogued
+without a separate adapter and verification.
+
+### Models without an upstream compatible quantization
 
 `gliner-biomed-small`, `gliner2-base`, `gliner-x-large` and
-`gliner-relex-large` only ship an fp32 graph. The repository includes a
-weight-only quantizer that creates a local `q4` build from a cached variant:
+`gliner-relex-large` only ship a compatible `fp32` graph. The repository
+includes a weight-only quantizer that creates a local `q4` build from a cached
+variant:
 
 ```bash
 # 1. Create <home>/models/gliner-relex-large@q4 from the cached fp32 graph.
@@ -145,7 +179,7 @@ python tools/quantize_onnx.py \
 xtk models verify gliner-relex-large --variant q4
 
 # 3. Use it like any other cached variant.
-xtk models use gliner-relex-large --variant q4
+xtk models use gliner-relex-large@q4
 ```
 
 Measured on this machine with block size 32 and symmetric 4-bit weights:
@@ -174,12 +208,12 @@ python tools/quantize_onnx.py model.onnx model-q4.onnx --block-size 32
 
 - `MatMulNBits` requires a reasonably recent ONNX Runtime. The tested runtime
   here is 1.22.1 with the CPU execution provider.
-- Weight-only 4-bit quantization reduces **disk and RAM footprint**, not
-  necessarily latency. On CPU, ONNX Runtime dequantizes weights before the
-  matmul; the measured `q4f16` latency was close to `fp16` (sometimes slightly
-  faster, sometimes slower depending on the sentence and thread count).
-- Dynamic `int8` is the fastest option, but it is rejected for quality reasons
-  as described above.
+- `q8emb4` uses `GatherBlockQuantized`; the upstream model card recommends a
+  newer runtime (≥1.31). It loaded here with 1.22.1, but pin and test the
+  runtime version you deploy.
+- Weight-only quantization reduces **disk and RAM footprint**, not necessarily
+  latency. On CPU, ONNX Runtime dequantizes weights before the matmul; measured
+  `q4f16` latency was close to `fp16`.
 - Quantized logits are not numerically identical to the reference. Re-tune
   thresholds on a validation set if your application is sensitive to score
   calibration.

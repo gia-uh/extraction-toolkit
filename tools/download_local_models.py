@@ -387,6 +387,16 @@ CAPABILITIES.update(
             "languages": ["multi"],
             "max_context": 384,
         },
+        ("gliner-pii-multi", "q8emb4"): {
+            "tasks": ["entities"],
+            "architectures": ["span"],
+            "decoders": {"entities": ["span_grid"]},
+            "relation_input": "text",
+            "record_modes": [],
+            "modalities": ["text"],
+            "languages": ["multi"],
+            "max_context": 384,
+        },
     }
 )
 
@@ -602,6 +612,24 @@ MODELS = MODELS + (
             "gliner_config": "gliner_config.json",
         },
         "allow": ["onnx/model_q4f16.onnx", "tokenizer.json", "config.json", "gliner_config.json"],
+    },
+    {
+        "id": "gliner-pii-multi",
+        "variant": "q8emb4",
+        "adapter": "gliner_pii",
+        "license": "apache-2.0",
+        "source": {
+            "kind": "hub",
+            "repo": "greg-gajda/gliner_multi_pii-v1-onnx-q8-emb4",
+            "revision": "6f0fb72527ee7b344a9a0071dd10a90f93d45e2e",
+            "origin": "huggingface:greg-gajda/gliner_multi_pii-v1-onnx-q8-emb4",
+        },
+        "files": {
+            "model": "model_q8_emb4.onnx",
+            "tokenizer": "tokenizer.json",
+            "gliner_config": "gliner_config.json",
+        },
+        "allow": ["model_q8_emb4.onnx", "tokenizer.json", "gliner_config.json"],
     },
 )
 

@@ -277,6 +277,13 @@ class CatalogModel:
         if not self.contract.strip():
             raise ValueError(f"model {self.id!r} needs a non-empty contract")
         object.__setattr__(self, "variants", tuple(self.variants))
+        if self.variants:
+            defaults = [variant for variant in self.variants if variant.role == "default"]
+            if len(defaults) != 1:
+                raise ValueError(
+                    f"model {self.id!r} needs exactly one default variant; "
+                    f"found {len(defaults)}"
+                )
 
     @property
     def default_variant(self) -> Variant | None:
@@ -346,7 +353,10 @@ class ModelInfo:
             "status": self.status,
             "capabilities": self.capabilities.to_dict(),
             "default_variant": default.name if default else None,
-            "variants": [variant.to_dict() for variant in self.variants],
+            "variants": [
+                {**variant.to_dict(), "alias": f"{self.id}@{variant.name}"}
+                for variant in self.variants
+            ],
             "notes": self.notes,
         }
 
@@ -427,7 +437,7 @@ CATALOG: tuple[CatalogModel, ...] = (
                 ),
                 quant="int8",
                 size_mb=364.0,
-                role="quality",
+                role="edge",
                 revision="local",
                 capabilities=_GLINER25_CAPS,
                 contract="gliner25_boundary",
@@ -458,7 +468,7 @@ CATALOG: tuple[CatalogModel, ...] = (
                 ),
                 quant="fp16",
                 size_mb=600.4,
-                role="default",
+                role="quality",
                 revision="6ddaeb9413b0e71ad8457da1aab378a165b24058",
                 capabilities=_GLINER21_CAPS,
                 contract="gliner_span",
@@ -476,7 +486,7 @@ CATALOG: tuple[CatalogModel, ...] = (
                 ),
                 quant="q4f16",
                 size_mb=471.8,
-                role="edge",
+                role="default",
                 revision="6ddaeb9413b0e71ad8457da1aab378a165b24058",
                 capabilities=_GLINER21_CAPS,
                 contract="gliner_span",
@@ -485,6 +495,7 @@ CATALOG: tuple[CatalogModel, ...] = (
                 parity={
                     "reference": "fp16",
                     "suite": "gold-quant-v1",
+                    "cases": 4,
                     "threshold": 0.5,
                     "precision": 0.94,
                     "recall": 1.0,
@@ -494,7 +505,7 @@ CATALOG: tuple[CatalogModel, ...] = (
             ),
         ),
         capabilities=_GLINER21_CAPS,
-        notes="Fused GLiNER span graph; the q4f16 edge variant keeps fp16 quality at 79% of the size.",
+        notes="Fused GLiNER span graph; the q4f16 default build keeps fp16 quality at 79% of the size.",
     ),
     CatalogModel(
         id="nuner-zero",
@@ -516,7 +527,7 @@ CATALOG: tuple[CatalogModel, ...] = (
                 ),
                 quant="fp16",
                 size_mb=912.4,
-                role="default",
+                role="quality",
                 revision="fe2a966130fe3ca7d4c2d1a6366745776f53c021",
                 capabilities=_NUNER_CAPS,
                 contract="nuner_zero",
@@ -534,7 +545,7 @@ CATALOG: tuple[CatalogModel, ...] = (
                 ),
                 quant="q4f16",
                 size_mb=551.4,
-                role="edge",
+                role="default",
                 revision="fe2a966130fe3ca7d4c2d1a6366745776f53c021",
                 capabilities=_NUNER_CAPS,
                 contract="nuner_zero",
@@ -543,6 +554,7 @@ CATALOG: tuple[CatalogModel, ...] = (
                 parity={
                     "reference": "fp16",
                     "suite": "gold-quant-v1",
+                    "cases": 2,
                     "threshold": 0.5,
                     "precision": 0.67,
                     "recall": 0.75,
@@ -552,7 +564,7 @@ CATALOG: tuple[CatalogModel, ...] = (
             ),
         ),
         capabilities=_NUNER_CAPS,
-        notes="Token-level checkpoint; the q4f16 edge variant keeps the same token-level quality at 60% of the size.",
+        notes="Token-level checkpoint; the q4f16 default build keeps the same token-level quality at 60% of the size.",
     ),
     CatalogModel(
         id="gliner-biomed-small",
@@ -618,7 +630,7 @@ CATALOG: tuple[CatalogModel, ...] = (
                 ),
                 quant="fp16",
                 size_mb=579.7,
-                role="default",
+                role="quality",
                 revision="2e0397a7e8a250d76c37122232b3cbde42c8d629",
                 capabilities=Capabilities(
                     tasks=frozenset({"entities"}),
@@ -643,7 +655,7 @@ CATALOG: tuple[CatalogModel, ...] = (
                 ),
                 quant="q4f16",
                 size_mb=471.8,
-                role="edge",
+                role="default",
                 revision="2e0397a7e8a250d76c37122232b3cbde42c8d629",
                 capabilities=Capabilities(
                     tasks=frozenset({"entities"}),
@@ -659,11 +671,47 @@ CATALOG: tuple[CatalogModel, ...] = (
                 parity={
                     "reference": "fp16",
                     "suite": "gold-quant-v1",
+                    "cases": 2,
                     "threshold": 0.5,
                     "precision": 1.0,
                     "recall": 1.0,
                     "f1": 1.0,
                     "reference_f1": 1.0,
+                },
+            ),
+            Variant(
+                name="q8emb4",
+                repo="greg-gajda/gliner_multi_pii-v1-onnx-q8-emb4",
+                graphs=(
+                    _graph("model", "model_q8_emb4.onnx", "bee75d24aefc09df9b02136c846846c8e827b6122bf4ccada6ef00960f9ccae2"),
+                    _graph("tokenizer", "tokenizer.json", "c5b8041501fcdee792b9b112dd592861f04391a24633a73fd9f05aaaf6e8eff1"),
+                    _graph("gliner_config", "gliner_config.json", "5e77904c4332c4477097c726b8f9dd7029c351e1ed010da0253be524f046c09b"),
+                ),
+                quant="q8emb4",
+                size_mb=293.0,
+                role="edge",
+                revision="6f0fb72527ee7b344a9a0071dd10a90f93d45e2e",
+                capabilities=Capabilities(
+                    tasks=frozenset({"entities"}),
+                    architectures=frozenset({"span"}),
+                    decoders={"entities": frozenset({"span_grid"})},
+                    relation_input="text",
+                    languages=("multi",),
+                    max_context=384,
+                ),
+                contract="gliner_pii",
+                architecture="span",
+                verified_at="2026-12-11",
+                parity={
+                    "reference": "fp16",
+                    "suite": "pii-gold-v1",
+                    "cases": 15,
+                    "threshold": 0.5,
+                    "precision": 0.926,
+                    "recall": 0.926,
+                    "f1": 0.926,
+                    "reference_f1": 0.926,
+                    "notes": "Matches fp16 on the 15-case suite; upstream card reports 33/41 vs 35/41 for the 41-item sample.",
                 },
             ),
         ),
@@ -675,7 +723,7 @@ CATALOG: tuple[CatalogModel, ...] = (
             languages=("multi",),
             max_context=384,
         ),
-        notes="Multilingual PII span model; the q4f16 edge variant keeps full quality at 81% of the size.",
+        notes="Multilingual PII span model; q4f16 is the default and the community q8emb4 build is the smallest measured edge option.",
     ),
     CatalogModel(
         id="gliner2-base",
@@ -836,7 +884,7 @@ CATALOG: tuple[CatalogModel, ...] = (
                 ),
                 quant="fp16",
                 size_mb=912.4,
-                role="default",
+                role="quality",
                 revision="d1d6eec6228f60f75b3ffdea099b6841c0b16b56",
                 capabilities=_NUNER_CAPS,
                 contract="nuner_zero",
@@ -854,7 +902,7 @@ CATALOG: tuple[CatalogModel, ...] = (
                 ),
                 quant="q4f16",
                 size_mb=551.4,
-                role="edge",
+                role="default",
                 revision="d1d6eec6228f60f75b3ffdea099b6841c0b16b56",
                 capabilities=_NUNER_CAPS,
                 contract="nuner_zero",
@@ -863,6 +911,7 @@ CATALOG: tuple[CatalogModel, ...] = (
                 parity={
                     "reference": "fp16",
                     "suite": "gold-quant-v1",
+                    "cases": 2,
                     "threshold": 0.5,
                     "precision": 1.0,
                     "recall": 1.0,
@@ -872,7 +921,7 @@ CATALOG: tuple[CatalogModel, ...] = (
             ),
         ),
         capabilities=_NUNER_CAPS,
-        notes="Long-span variant of NuNER Zero; the q4f16 edge variant keeps full quality at 60% of the size.",
+        notes="Long-span variant of NuNER Zero; the q4f16 default build keeps full quality at 60% of the size.",
     ),
 )
 CATALOG_BY_ID: dict[str, CatalogModel] = {model.id: model for model in CATALOG}
@@ -888,12 +937,16 @@ def get(model_id: str) -> CatalogModel | None:
 
 
 def parse_alias(model_id: str) -> tuple[str, str | None]:
-    """Split ``catalog-id@variant`` for catalog models."""
+    """Split ``catalog-id@variant`` for catalog models.
+
+    The variant is returned even when it is unknown: the caller can then use
+    :func:`select_variant` to produce the canonical error that lists every
+    available variant.
+    """
     if "@" not in model_id:
         return model_id, None
     base, variant_name = model_id.rsplit("@", 1)
-    model = get(base)
-    if model is not None and any(variant.name == variant_name for variant in model.variants):
+    if get(base) is not None:
         return base, variant_name
     return model_id, None
 

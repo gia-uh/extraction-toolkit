@@ -12,10 +12,11 @@ the runtime.
 > `gliner2_span`, `nuner_zero` and `gliner_relex` adapters. The core types,
 > schema IR, capability planner, store, CLI and wire contracts are in place.
 > GLiFormer is excluded until a self-contained ONNX export exists. The catalog
-> currently exposes nine verified models in fourteen variants: GLiNER 2.5,
+> currently exposes nine verified models in fifteen variants: GLiNER 2.5,
 > GLiNER 2.1, NuNER Zero / span, BioMed small, PII multi, GLiNER2 base,
 > GLiNER-X large and GLiNER-relex large. GLiNER 2.1, NuNER Zero / span and PII
-> multi also ship a measured `q4f16` edge build (see [Variants](docs/VARIANTS.md)).
+> multi default to the measured `q4f16` build; PII also has a `q8emb4` edge
+> build (see [Variants](docs/VARIANTS.md)).
 
 ## Install
 
@@ -35,7 +36,7 @@ pip install "extraction-toolkit[onnx]"
 ```python
 from extraction_toolkit import Extractor, entities, schema
 
-ext = Extractor("gliner2.5-multi", variant="int8")  # cached local export
+ext = Extractor("gliner2.1-multi")  # q4f16 default; fp16 stays available
 result = ext.extract(
     "Apple CEO Tim Cook announced iPhone 15 in Cupertino.",
     schema(entities={"person": "names of people", "company": "companies"}),
@@ -57,7 +58,7 @@ result = ext.extract("Ada works at Acme.", schema(entities={"person": "people"})
 
 ## Local model preparation
 
-The catalog variants, including the measured `q4f16` edge builds, can be
+The catalog variants, including the measured `q4f16` and `q8emb4` builds, can be
 populated into the toolkit cache with:
 
 ```bash

@@ -298,49 +298,109 @@ def create_app(
 
     @app.get("/v1/info", tags=["meta"])
     async def info() -> dict[str, Any]:
+        current = registry.store.current()
+        current_variant = registry.store.current_variant()
         return {
             "name": "extraction-toolkit",
             "version": __version__,
             "contract": "extract-v1",
             "default_model": registry.default_identifier,
             "default_variant": registry.default_variant,
+            "current": current,
+            "current_variant": current_variant,
+            "current_alias": (
+                f"{current}@{current_variant}"
+                if current is not None and current_variant is not None
+                else current
+            ),
             "catalog_size": len(catalog.CATALOG),
             "settings": app.state.settings,
         }
 
     @app.get("/v1/models", tags=["models"], dependencies=protected)
     async def list_models() -> dict[str, Any]:
-        models = [model.info.to_dict() for model in catalog.CATALOG]
+        entries = registry.store.entries()
+        current = registry.store.current()
+        current_variant = registry.store.current_variant()
+        cached_by_model: dict[str, dict[str, Any]] = {}
+        for entry in entries:
+            cached_by_model.setdefault(entry.identifier, {})[entry.variant] = entry
+
+        models = []
+        for model in catalog.CATALOG:
+            payload = model.info.to_dict()
+            model_cache = cached_by_model.get(model.id, {})
+            cached_names = sorted(model_cache)
+            payload["cached_variants"] = cached_names
+            payload["current"] = model.id == current
+            payload["current_variant"] = current_variant if model.id == current else None
+            for variant in payload["variants"]:
+                variant["alias"] = f"{model.id}@{variant['name']}"
+                variant["default"] = variant["name"] == payload["default_variant"]
+                variant["cached"] = variant["name"] in cached_names
+                variant["catalog"] = True
+            for name, entry in sorted(model_cache.items()):
+                if any(variant["name"] == name for variant in payload["variants"]):
+                    continue
+                payload["variants"].append(
+                    {
+                        "name": name,
+                        "alias": f"{model.id}@{name}",
+                        "quant": "local",
+                        "size_mb": round(entry.size_bytes / 1e6, 1),
+                        "role": "local",
+                        "default": False,
+                        "current": model.id == current and current_variant == name,
+                        "cached": True,
+                        "catalog": False,
+                        "path": str(entry.path),
+                        "select": f"xtk models use {model.id}@{name}",
+                    }
+                )
+            models.append(payload)
+
         catalog_ids = {model.id for model in catalog.CATALOG}
-        for entry in registry.store.entries():
+        for entry in entries:
             if entry.identifier in catalog_ids:
                 continue
             models.append(
                 {
                     "id": entry.identifier,
                     "variant": entry.variant,
+                    "alias": f"{entry.identifier}@{entry.variant}",
                     "contract": entry.contract or entry.adapter,
                     "adapter": entry.adapter,
                     "status": "cached",
+                    "cached": True,
+                    "current": entry.identifier == current,
                     "capabilities": (
                         entry.capabilities.to_dict() if entry.capabilities is not None else None
                     ),
                     "files": dict(entry.files),
                 }
             )
-        return {"models": models}
+        return {
+            "models": models,
+            "current": current,
+            "current_variant": current_variant,
+        }
 
     @app.get("/v1/models/{model_name:path}", tags=["models"], dependencies=protected)
     async def get_model(model_name: str) -> dict[str, Any]:
-        base, _ = catalog.parse_alias(model_name)
+        base, selected_variant = catalog.parse_alias(model_name)
         model = catalog.get(base)
         if model is not None:
-            return model.info.to_dict()
-        entry = registry.store.get(base)
+            if selected_variant is not None:
+                catalog.select_variant(model, selected_variant)
+            payload = model.info.to_dict()
+            payload["selected_variant"] = selected_variant
+            return payload
+        entry = registry.store.get(model_name)
         if entry is not None:
             return {
                 "id": entry.identifier,
                 "variant": entry.variant,
+                "alias": f"{entry.identifier}@{entry.variant}",
                 "status": "custom",
                 "files": dict(entry.files),
                 "adapter": entry.adapter,

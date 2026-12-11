@@ -45,6 +45,19 @@ def test_pii_q4f16_real_smoke():
 
 
 @pytest.mark.skipif(
+    not (ROOT / "gliner-pii-multi@q8emb4").is_dir(),
+    reason="GLiNER PII q8emb4 is not cached",
+)
+def test_pii_q8emb4_real_smoke():
+    result = Extractor("gliner-pii-multi", variant="q8emb4").extract(
+        "Contact john@acme.com or +1 555 0100.",
+        schema(entities={"email": "email addresses", "phone": "phone numbers"}),
+    )
+    got = {(entity.text, entity.label) for entity in result.entities}
+    assert {("john@acme.com", "email"), ("+1 555 0100", "phone")} <= got
+
+
+@pytest.mark.skipif(
     not (ROOT / "nuner-zero@q4f16").is_dir(),
     reason="NuNER Zero q4f16 is not cached",
 )

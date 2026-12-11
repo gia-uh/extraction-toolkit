@@ -85,7 +85,7 @@ def test_variant_capabilities_override_model_defaults():
     assert model.contract_for(variant) == "fake"
 
 
-def test_q4f16_edge_variants_are_selectable():
+def test_q4f16_variants_are_defaults():
     for identifier, expected_f1 in (
         ("gliner2.1-multi", 0.97),
         ("nuner-zero", 0.71),
@@ -95,10 +95,32 @@ def test_q4f16_edge_variants_are_selectable():
         model = catalog.get(identifier)
         assert model is not None
         variant = select_variant(model, "q4f16")
-        assert variant.role == "edge"
+        assert variant is model.default_variant
+        assert variant.role == "default"
         assert variant.quant == "q4f16"
         assert variant.parity is not None
         assert variant.parity["f1"] == expected_f1
+        assert select_variant(model, "fp16").role == "quality"
+
+
+def test_pii_q8emb4_is_a_measured_edge_variant():
+    model = catalog.get("gliner-pii-multi")
+    assert model is not None
+    variant = select_variant(model, "q8emb4")
+    assert variant.role == "edge"
+    assert variant.size_mb < select_variant(model, "q4f16").size_mb
+    assert variant.parity is not None
+    assert variant.parity["f1"] == variant.parity["reference_f1"]
+
+
+def test_every_catalog_model_has_one_default_and_measured_parity():
+    for model in catalog.CATALOG:
+        defaults = [variant for variant in model.variants if variant.role == "default"]
+        assert len(defaults) == 1, model.id
+        for variant in model.variants:
+            if variant.parity and "f1" in variant.parity:
+                reference = variant.parity.get("reference_f1", variant.parity["f1"])
+                assert variant.parity["f1"] >= reference - 0.01, (model.id, variant.name)
 
 
 def test_catalog_has_runnable_models():
@@ -135,5 +157,7 @@ def test_parse_alias(monkeypatch):
     )
     monkeypatch.setitem(catalog.CATALOG_BY_ID, "demo", model)
     assert parse_alias("demo@fp16") == ("demo", "fp16")
-    assert parse_alias("demo@int8") == ("demo@int8", None)
+    assert parse_alias("demo@int8") == ("demo", "int8")
     assert parse_alias("other") == ("other", None)
+    with pytest.raises(VariantNotFoundError, match="available"):
+        select_variant(model, "int8")

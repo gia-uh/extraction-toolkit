@@ -174,8 +174,31 @@ class ModelStore:
             )
         return found
 
+    def _split_alias(
+        self,
+        identifier: str,
+        variant: str | None,
+    ) -> tuple[str, str | None]:
+        """Resolve ``id@variant`` without requiring the variant to be cached."""
+        base, alias_variant = catalog.parse_alias(identifier)
+        if alias_variant is not None:
+            if variant is not None and variant != alias_variant:
+                raise ModelNotFoundError(
+                    f"model alias selects variant {alias_variant!r}, not {variant!r}"
+                )
+            return base, variant if variant is not None else alias_variant
+        if variant is None and "@" in identifier:
+            cached_base, cached_variant = identifier.rsplit("@", 1)
+            if any(
+                entry.identifier == cached_base and entry.variant == cached_variant
+                for entry in self.entries()
+            ):
+                return cached_base, cached_variant
+        return identifier, variant
+
     def get(self, identifier: str, variant: str | None = None) -> ModelEntry | None:
         """The cache entry for ``identifier``, optionally a specific variant."""
+        identifier, variant = self._split_alias(identifier, variant)
         candidates = [entry for entry in self.entries() if entry.identifier == identifier]
         if variant is not None:
             candidates = [entry for entry in candidates if entry.variant == variant]
@@ -292,6 +315,7 @@ class ModelStore:
         force: bool = False,
     ) -> ModelEntry:
         """Download one variant of a catalog model (the only network command)."""
+        identifier, variant = self._split_alias(identifier, variant)
         model = catalog.get(identifier)
         if model is None:
             raise ModelNotFoundError(
@@ -471,6 +495,7 @@ class ModelStore:
 
     def use(self, identifier: str, variant: str | None = None) -> None:
         """Set the model (and optional variant) in use, persistently."""
+        identifier, variant = self._split_alias(identifier, variant)
         model = catalog.get(identifier)
         cached = self.get(identifier, variant)
         if model is None and cached is None and "/" not in identifier:
@@ -507,11 +532,7 @@ class ModelStore:
             raise ModelNotFoundError(
                 "no model given and none in use; pass a model id or run `xtk models use <id>`"
             )
-        if "@" in identifier and variant is None:
-            base, candidate_variant = identifier.rsplit("@", 1)
-            if self.get(base, candidate_variant) is not None:
-                identifier = base
-                variant = candidate_variant
+        identifier, variant = self._split_alias(identifier, variant)
 
         candidate = Path(identifier).expanduser()
         if candidate.exists():

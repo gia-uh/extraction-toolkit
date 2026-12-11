@@ -45,7 +45,7 @@ sections are rejected with `InvalidSchemaError`.
 ```python
 from extraction_toolkit import Extractor, ExtractionOptions
 
-with Extractor.from_pretrained("gliner2.5-multi", variant="fp16") as extractor:
+with Extractor.from_pretrained("gliner2.1-multi", variant="q4f16") as extractor:
     result = extractor.extract(
         text,
         full,

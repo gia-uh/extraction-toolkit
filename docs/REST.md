@@ -19,12 +19,27 @@ xtk serve --model gliner2.5-multi --port 8000
 | `POST` | `/v1/extract/batch` | up to 64 extractions |
 | `GET` | `/metrics` | Prometheus text exposition |
 
+## Selecting a quantization
+
+The canonical selector is the model alias `id@variant` in the standard
+`model` field:
+
+```json
+{"model": "gliner2.1-multi@q4f16", "text": "...", "schema": {...}}
+```
+
+The optional top-level `variant` field is a local extension; new clients should
+prefer the alias. `GET /v1/models` returns every variant with `alias`, `cached`,
+`default`, `quant`, `role` and `parity`; each model also has
+`cached_variants`, `current` and `current_variant`. `GET /v1/info` exposes the
+current selection as `current`, `current_variant` and `current_alias`.
+
 ## Extract request
 
 ```http
 POST /v1/extract
 {
-  "model": "gliner2.5-multi@fp16",
+  "model": "gliner2.1-multi@q4f16",
   "text": "María López trabaja en Acme; su email es maria@acme.com.",
   "schema": {
     "records": {
@@ -52,9 +67,9 @@ POST /v1/extract
 
 ```json
 {
-  "model": "gliner2.5-multi",
-  "variant": "fp16",
-  "adapter": "gliner25_boundary",
+  "model": "gliner2.1-multi",
+  "variant": "q4f16",
+  "adapter": "gliner_span",
   "record_mode": "fields",
   "entities": [],
   "relations": [],

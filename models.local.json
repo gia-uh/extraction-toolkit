@@ -59,7 +59,7 @@
       "license": "apache-2.0",
       "source": "local",
       "origin": "local:mininvox/models/gliner25",
-      "created_at": "2026-12-11T22:32:12+00:00"
+      "created_at": "2026-12-11T23:29:11+00:00"
     },
     {
       "identifier": "gliner2.5-multi",
@@ -120,7 +120,7 @@
       "license": "apache-2.0",
       "source": "local",
       "origin": "local:mininvox/models/gliner25",
-      "created_at": "2026-12-11T22:32:13+00:00"
+      "created_at": "2026-12-11T23:29:11+00:00"
     },
     {
       "identifier": "gliner2.1-multi",
@@ -168,7 +168,7 @@
       "license": "apache-2.0",
       "source": "download",
       "origin": "huggingface:onnx-community/gliner_multi-v2.1",
-      "created_at": "2026-12-11T22:32:15+00:00"
+      "created_at": "2026-12-11T23:29:13+00:00"
     },
     {
       "identifier": "nuner-zero",
@@ -216,7 +216,7 @@
       "license": "mit",
       "source": "download",
       "origin": "huggingface:onnx-community/NuNER_Zero",
-      "created_at": "2026-12-11T22:32:18+00:00"
+      "created_at": "2026-12-11T23:29:16+00:00"
     },
     {
       "identifier": "nuner-zero-span",
@@ -264,7 +264,7 @@
       "license": "mit",
       "source": "download",
       "origin": "huggingface:onnx-community/NuNER_Zero-span",
-      "created_at": "2026-12-11T22:32:21+00:00"
+      "created_at": "2026-12-11T23:29:18+00:00"
     },
     {
       "identifier": "gliner-relex-large",
@@ -314,7 +314,7 @@
       "license": "apache-2.0",
       "source": "download",
       "origin": "huggingface:Yoctottainc/gliner-relex-large-v1.0-onnx",
-      "created_at": "2026-12-11T22:32:24+00:00"
+      "created_at": "2026-12-11T23:29:23+00:00"
     },
     {
       "identifier": "gliner-biomed-small",
@@ -360,7 +360,7 @@
       "license": "apache-2.0",
       "source": "download",
       "origin": "huggingface:rahulrajsonu/medisync-gliner-biomed-small-onnx",
-      "created_at": "2026-12-11T22:32:25+00:00"
+      "created_at": "2026-12-11T23:29:25+00:00"
     },
     {
       "identifier": "gliner-pii-multi",
@@ -408,7 +408,7 @@
       "license": "see upstream",
       "source": "download",
       "origin": "huggingface:onnx-community/gliner_multi_pii-v1",
-      "created_at": "2026-12-11T22:32:27+00:00"
+      "created_at": "2026-12-11T23:29:26+00:00"
     },
     {
       "identifier": "gliner2-base",
@@ -453,7 +453,7 @@
       "license": "apache-2.0",
       "source": "download",
       "origin": "huggingface:lion-ai/gliner2-base-v1-onnx",
-      "created_at": "2026-12-11T22:32:30+00:00"
+      "created_at": "2026-12-11T23:29:28+00:00"
     },
     {
       "identifier": "gliner-x-large",
@@ -503,7 +503,7 @@
       "license": "see upstream",
       "source": "download",
       "origin": "huggingface:piotrekwitek/gliner-x-large-v0.5-onnx",
-      "created_at": "2026-12-11T22:32:36+00:00"
+      "created_at": "2026-12-11T23:29:34+00:00"
     },
     {
       "identifier": "gliner2.1-multi",
@@ -551,7 +551,7 @@
       "license": "apache-2.0",
       "source": "download",
       "origin": "huggingface:onnx-community/gliner_multi-v2.1",
-      "created_at": "2026-12-11T22:32:38+00:00"
+      "created_at": "2026-12-11T23:29:34+00:00"
     },
     {
       "identifier": "nuner-zero",
@@ -599,7 +599,7 @@
       "license": "mit",
       "source": "download",
       "origin": "huggingface:onnx-community/NuNER_Zero",
-      "created_at": "2026-12-11T22:32:40+00:00"
+      "created_at": "2026-12-11T23:29:36+00:00"
     },
     {
       "identifier": "nuner-zero-span",
@@ -647,7 +647,7 @@
       "license": "mit",
       "source": "download",
       "origin": "huggingface:onnx-community/NuNER_Zero-span",
-      "created_at": "2026-12-11T22:32:41+00:00"
+      "created_at": "2026-12-11T23:29:38+00:00"
     },
     {
       "identifier": "gliner-pii-multi",
@@ -695,7 +695,53 @@
       "license": "see upstream",
       "source": "download",
       "origin": "huggingface:onnx-community/gliner_multi_pii-v1",
-      "created_at": "2026-12-11T22:32:43+00:00"
+      "created_at": "2026-12-11T23:29:38+00:00"
+    },
+    {
+      "identifier": "gliner-pii-multi",
+      "variant": "q8emb4",
+      "repo": "greg-gajda/gliner_multi_pii-v1-onnx-q8-emb4",
+      "revision": "6f0fb72527ee7b344a9a0071dd10a90f93d45e2e",
+      "files": {
+        "model": "model_q8_emb4.onnx",
+        "tokenizer": "tokenizer.json",
+        "gliner_config": "gliner_config.json"
+      },
+      "extra_files": [],
+      "sha256": {
+        "model": "bee75d24aefc09df9b02136c846846c8e827b6122bf4ccada6ef00960f9ccae2",
+        "tokenizer": "c5b8041501fcdee792b9b112dd592861f04391a24633a73fd9f05aaaf6e8eff1",
+        "gliner_config": "5e77904c4332c4477097c726b8f9dd7029c351e1ed010da0253be524f046c09b"
+      },
+      "extra_sha256": {},
+      "adapter": "gliner_pii",
+      "contract": "gliner_pii",
+      "capabilities": {
+        "tasks": [
+          "entities"
+        ],
+        "architectures": [
+          "span"
+        ],
+        "decoders": {
+          "entities": [
+            "span_grid"
+          ]
+        },
+        "relation_input": "text",
+        "record_modes": [],
+        "modalities": [
+          "text"
+        ],
+        "languages": [
+          "multi"
+        ],
+        "max_context": 384
+      },
+      "license": "apache-2.0",
+      "source": "download",
+      "origin": "huggingface:greg-gajda/gliner_multi_pii-v1-onnx-q8-emb4",
+      "created_at": "2026-12-11T23:29:39+00:00"
     }
   ]
 }
