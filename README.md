@@ -8,15 +8,14 @@ One ONNX engine, one adapter per model contract, a curated catalog, a local mode
 store, and three surfaces: library, CLI (`xtk`) and REST. CPU-first. No Torch in
 the runtime.
 
-> **Status:** F0/F1 with working `gliner25_boundary`, `gliner_span`,
-> `gliner2_span`, `nuner_zero` and `gliner_relex` adapters. The core types,
-> schema IR, capability planner, store, CLI and wire contracts are in place.
-> GLiFormer is excluded until a self-contained ONNX export exists. The catalog
-> currently exposes nine verified models in fifteen variants: GLiNER 2.5,
-> GLiNER 2.1, NuNER Zero / span, BioMed small, PII multi, GLiNER2 base,
-> GLiNER-X large and GLiNER-relex large. GLiNER 2.1, NuNER Zero / span and PII
-> multi default to the measured `q4f16` build; PII also has a `q8emb4` edge
-> build (see [Variants](docs/VARIANTS.md)).
+> **Status:** v0.1 (alpha). Working `gliner25_boundary`, `gliner_span`,
+> `gliner2_span`, `nuner_zero` and `gliner_relex` adapters. The catalog exposes
+> nine verified models in fifteen variants: GLiNER 2.5, GLiNER 2.1, NuNER
+> Zero / span, BioMed small, PII multi, GLiNER2 base, GLiNER-X large and
+> GLiNER-relex large. GLiNER 2.1, NuNER Zero / span and PII multi default to
+> the measured `q4f16` build; PII also has a `q8emb4` edge build (see
+> [Variants](https://github.matcom.uh.cu/gia-uh/extraction-toolkit/blob/main/docs/VARIANTS.md)).
+> GLiFormer is excluded until a self-contained ONNX export exists.
 
 ## Install
 
@@ -33,8 +32,13 @@ pip install "extraction-toolkit[onnx]"
 
 ## Quickstart
 
+```bash
+pip install "extraction-toolkit[onnx]"
+xtk models download gliner2.1-multi --variant q4f16
+```
+
 ```python
-from extraction_toolkit import Extractor, entities, schema
+from extraction_toolkit import Extractor, schema
 
 ext = Extractor("gliner2.1-multi")  # q4f16 default; fp16 stays available
 result = ext.extract(
@@ -45,7 +49,7 @@ for entity in result.entities:
     print(entity.label, entity.text, entity.start, entity.end, entity.score)
 ```
 
-The scaffold ships a deterministic `FakeAdapter` for tests and for exercising the
+The package includes a deterministic `FakeAdapter` for tests and for exercising the
 core without downloading a model:
 
 ```python
@@ -95,8 +99,10 @@ src/extraction_toolkit/
   server.py         POST /v1/extract and metadata endpoints
 ```
 
-See [Core API](docs/CORE.md), [Records](docs/RECORDS.md) and
-[Roadmap](docs/ROADMAP.md) for the design and phases.
+See [Core API](https://github.matcom.uh.cu/gia-uh/extraction-toolkit/blob/main/docs/CORE.md),
+[Records](https://github.matcom.uh.cu/gia-uh/extraction-toolkit/blob/main/docs/RECORDS.md) and
+[Roadmap](https://github.matcom.uh.cu/gia-uh/extraction-toolkit/blob/main/docs/ROADMAP.md)
+for the design and phases.
 
 ## Development
 

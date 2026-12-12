@@ -2,6 +2,16 @@
 
 Requires Python 3.12 or newer.
 
+## From PyPI
+
+```bash
+pip install "extraction-toolkit[onnx]"
+xtk --version
+```
+
+The core package only needs `huggingface_hub` and `PyYAML`; add `[onnx]` to run
+models, `[server]` for the REST API and `[tracing]` for OpenTelemetry.
+
 ## From source
 
 ```bash

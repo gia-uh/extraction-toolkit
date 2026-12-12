@@ -51,9 +51,14 @@ jobs:
         with:
           name: distributions
           path: dist/
+      # Token-based publishing is the supported path for this repository
+      # (github.matcom.uh.cu). Set the TEST_PYPI_API_TOKEN environment secret.
+      # For PyPI trusted publishing on github.com, remove the password input
+      # and keep the id-token: write permission.
       - uses: pypa/gh-action-pypi-publish@release/v1
         with:
           repository-url: https://test.pypi.org/legacy/
+          password: ${{ secrets.TEST_PYPI_API_TOKEN }}
 
   publish-pypi:
     name: publish PyPI
@@ -69,3 +74,5 @@ jobs:
           name: distributions
           path: dist/
       - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          password: ${{ secrets.PYPI_API_TOKEN }}
