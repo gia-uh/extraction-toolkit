@@ -38,8 +38,9 @@ State the scope explicitly in the release notes:
   GLiNER 2.5 `RecordHead` are not part of 0.1;
 - the package is an aggregator: model weights are downloaded separately and
   keep their own licenses;
-- GLiNER-X large is **non-commercial**; a deployment that selects it is
-  non-commercial, while Apache-2.0/MIT models are not restricted by us;
+- GLiNER-X large is **non-commercial** and remains catalogued for non-commercial
+  deployments; commercial deployments should select an Apache-2.0/MIT model or
+  obtain upstream permission;
 - the bench suites are fixed regression/parity checks, not a general-quality
   benchmark.
 

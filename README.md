@@ -135,9 +135,10 @@ license of the selected model governs the extraction output and any commercial
 use.
 
 Model weights are downloaded separately and keep their upstream licenses.
-**GLiNER-X large is CC BY-NC-SA 4.0 (non-commercial)**; using that model makes
-the deployment non-commercial. Apache-2.0/MIT models do not carry that
-restriction. The PII and other ONNX conversions may have no explicit license
+**GLiNER-X large is CC BY-NC-SA 4.0 (non-commercial)**: it remains catalogued
+and is usable for non-commercial work; a commercial deployment should choose an
+Apache-2.0/MIT model or obtain permission from the upstream rights holder.
+Apache-2.0/MIT models do not carry that restriction. The PII and other ONNX conversions may have no explicit license
 card, so the upstream checkpoint license applies. See
 [Licensing and provenance](https://github.matcom.uh.cu/gia-uh/extraction-toolkit/blob/main/docs/LICENSES.md)
 before redistributing or using a model commercially.

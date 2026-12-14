@@ -20,7 +20,7 @@ extra rights. Check the upstream card before redistribution or commercial use.
 | GLiNER-BioMed small | Apache-2.0 (`Ihor/gliner-biomed-small-v1.0`) | `rahulrajsonu/medisync-gliner-biomed-small-onnx` | The ONNX export declares Apache-2.0. |
 | GLiNER PII multi | Apache-2.0 (`urchade/gliner_multi_pii-v1`) | `onnx-community/gliner_multi_pii-v1` | The ONNX repo has no explicit license card. The `q8emb4` conversion (`greg-gajda`) declares Apache-2.0; it is a community edge build, not an official export. |
 | GLiNER2 base | Apache-2.0 (`fastino/gliner2-base-v1`) | `lion-ai/gliner2-base-v1-onnx` | The ONNX export declares Apache-2.0. |
-| GLiNER-X large | **CC BY-NC-SA 4.0** (`knowledgator/gliner-x-large-v0.5`) | `piotrekwitek/gliner-x-large-v0.5-onnx` | **Non-commercial.** The ONNX repo has no license card; the tokenizer/config come from the upstream checkpoint. The weights are not bundled. |
+| GLiNER-X large | **CC BY-NC-SA 4.0** (`knowledgator/gliner-x-large-v0.5`) | `piotrekwitek/gliner-x-large-v0.5-onnx` | **Non-commercial use is supported.** Commercial use requires permission from the upstream rights holder. The ONNX repo has no license card; the tokenizer/config come from the upstream checkpoint. The weights are not bundled. |
 | GLiNER-relex large | Apache-2.0 (`knowledgator/gliner-relex-large-v1.0`) | `Yoctottainc/gliner-relex-large-v1.0-onnx` | The ONNX export declares Apache-2.0. |
 | GLiFormer | unknown / check upstream | not catalogued | Excluded because the current ONNX heads are not self-contained. |
 
@@ -34,8 +34,9 @@ license of their source checkpoint. They are the user's responsibility.
 
 - Do not assume that an ONNX conversion is Apache-2.0 just because another entry
   in the catalog is.
-- Do not use GLiNER-X large commercially without checking the CC BY-NC-SA 4.0
-  terms and the upstream checkpoint.
+- GLiNER-X large stays in the catalog because non-commercial use is a valid
+  deployment. Do not use it commercially without checking the CC BY-NC-SA 4.0
+  terms and obtaining permission from the upstream rights holder.
 - The PII model is intended for redaction workflows; validate it on your locale
   and dataset before relying on it.
 - Model downloads are explicit: `xtk models download` is the only network

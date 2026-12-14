@@ -14,7 +14,7 @@ are marked as such.
 | [GLiNER-BioMed small](gliner-biomed-small.md) | `gliner_biomed` | E | `fp32`* 611.3 MB | smoke 1/1 | catalogued |
 | [GLiNER PII multi](gliner-pii-multi.md) | `gliner_pii` | E | `q4f16`* 471.8 MB; `fp16` 579.7 MB; `q8emb4` 293.0 MB | PII 13/15, F1 0.926 | catalogued |
 | [GLiNER2 base](gliner2-base.md) | `gliner2_span` | E | `fp32`* 825.4 MB | smoke 1/1 | catalogued |
-| [GLiNER-X large](gliner-x-large.md) | `gliner_span` | E | `fp32`* 2434.0 MB | smoke 1/1 | catalogued; non-commercial |
+| [GLiNER-X large](gliner-x-large.md) | `gliner_span` | E | `fp32`* 2434.0 MB | smoke 1/1 | catalogued; non-commercial use supported |
 | [GLiNER-relex large](gliner-relex-large.md) | `gliner_relex` | E, R | `fp32`* 1869.1 MB | smoke 1/1 | catalogued |
 | [GLiFormer](gliformer.md) | `gliformer` | E, R, Rec (`head`) | — | excluded: ONNX not self-contained |
 | [Supervised token](supervised.md) | `supervised_token` | E | — | v1.1, adapter pending |

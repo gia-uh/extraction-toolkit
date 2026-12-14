@@ -64,8 +64,9 @@ upstream checkpoint. The adapter uses the shared `gliner_span` decoder.
 ## Known limitations
 
 - **Non-commercial license:** the upstream
-  `knowledgator/gliner-x-large-v0.5` checkpoint is CC BY-NC-SA 4.0. Check
-  before any commercial use.
+  `knowledgator/gliner-x-large-v0.5` checkpoint is CC BY-NC-SA 4.0. This model
+  stays catalogued for non-commercial use; commercial use requires permission
+  from the upstream rights holder.
 - The ONNX repository itself ships only the graph/external data; the cache
   variant adds tokenizer/config from the upstream checkpoint.
 - No relations, records or attributes.
