@@ -7,7 +7,7 @@ are marked as such.
 
 | Model | Contract | Tasks | Variants (default *) | Bench | Status |
 |---|---|---|---|---|---|
-| [GLiNER 2.5 multi](gliner2.5-multi.md) | `gliner25_boundary` | E, R, Rec (`fields`) | `fp32`* 1155.7 MB; `int8` 364.0 MB | smoke 1/1; records 2/3 exact | catalogued, local-only |
+| [GLiNER 2.5 multi](gliner2.5-multi.md) | `gliner25_boundary` | E, R, Rec (`fields`) | `fp32`* 1155.7 MB; `int8` 364.0 MB | smoke 1/1; records 3/3 exact | catalogued, local-only |
 | [GLiNER 2.1 multi](gliner2.1-multi.md) | `gliner_span` | E | `q4f16`* 471.8 MB; `fp16` 600.4 MB | quant F1 0.857 vs 0.842 | catalogued |
 | [NuNER Zero](nuner-zero.md) | `nuner_zero` | E | `q4f16`* 551.4 MB; `fp16` 912.4 MB | quant 2/2 | catalogued |
 | [NuNER Zero span](nuner-zero-span.md) | `nuner_zero` | E | `q4f16`* 551.4 MB; `fp16` 912.4 MB | quant 2/2 | catalogued |

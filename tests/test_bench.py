@@ -38,9 +38,9 @@ def test_smoke_suite_covers_every_catalog_model():
     assert {case["model"] for case in cases} == {model.id for model in catalog.CATALOG}
 
 
-def test_records_suite_marks_the_known_multi_record_issue():
+def test_records_suite_covers_multi_record_association():
     cases = _suite("records.jsonl")
-    assert any(case.get("known_issue") for case in cases)
+    assert not any(case.get("known_issue") for case in cases)
     assert any(case["id"] == "record-many-email-association" for case in cases)
 
 
@@ -119,7 +119,10 @@ def test_versioned_results_are_complete_and_parse():
     assert all(model["matched_cases"] == model["cases"] for model in smoke["models"].values())
 
     records = json.loads((RESULTS / "2026-12-14-records.json").read_text(encoding="utf-8"))
-    assert records["models"]["gliner2.5-multi@fp32"]["known_issues"] == 1
+    record_model = records["models"]["gliner2.5-multi@fp32"]
+    assert record_model["known_issues"] == 0
+    assert record_model["matched_cases"] == 3
+    assert record_model["metrics"]["record_exact"]["accuracy"] == 1.0
 
     pii = json.loads((RESULTS / "2026-12-14-quant-pii.json").read_text(encoding="utf-8"))
     assert "gliner-pii-multi@int8" in pii["models"]

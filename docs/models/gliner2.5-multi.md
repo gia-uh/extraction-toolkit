@@ -60,10 +60,9 @@ Hugging Face repository.
 
 - Smoke bench: 1/1 case matches for entities and the `works_for` relation
   (`bench/results/2026-12-14-smoke.json`).
-- Records bench: 2/3 cases exact; the single-record and missing-email cases
-  pass, while the multi-record case swaps field associations between records.
-  That case is marked `known_issue` in
-  `bench/results/2026-12-14-records.json`.
+- Records bench: **3/3 cases exact**, including the multi-record case where
+  fields are associated to the nearest anchor window.
+  Result: `bench/results/2026-12-14-records.json`.
 - The `int8` edge build produced the same entities and `works_for` relation as
   `fp32` on three smoke texts.
 - No general-quality F1 suite for this local export; these are fixed regression
@@ -88,8 +87,8 @@ the adapter groups spans by anchor/cardinality.
 - Attributes are not implemented; the adapter rejects them.
 - Nested `record` and `list` field values are schema-supported but return
   `None`/`[]` in the current decoder.
-- Multi-record grouping is adapter logic, not a model head. The fixed records
-  bench exposes a known field-association error for two records.
+- Multi-record grouping is adapter logic, not a model head. It uses anchor
+  windows and is covered by the fixed records bench.
 
 ## Loading the model
 

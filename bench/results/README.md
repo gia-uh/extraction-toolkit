@@ -7,7 +7,7 @@ and latency samples.
 | File | Contents |
 |---|---|
 | `2026-12-14-smoke.json` | One case per catalog model |
-| `2026-12-14-records.json` | GLiNER 2.5 `fields` records, including the known multi-record association issue |
+| `2026-12-14-records.json` | GLiNER 2.5 `fields` records, including multi-record association |
 | `2026-12-14-quant-gliner2.1-multi.json` | `q4f16` vs `fp16` |
 | `2026-12-14-quant-nuner-zero.json` | `q4f16` vs `fp16` |
 | `2026-12-14-quant-nuner-zero-span.json` | `q4f16` vs `fp16` |

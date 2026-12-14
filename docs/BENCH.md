@@ -77,11 +77,9 @@ Smoke suite (9/9 cases matched):
 
 Records suite (`gliner2.5-multi@fp32`, p50 33 ms):
 
-- 2/3 records exact.
-- The multi-record case is a **known issue** (`record-many-email-association`):
-  field values are assigned to the wrong instance when two records share the
-  same schema. Field-level F1 is 1.0 because all values exist, but exact record
-  association is 0/1. This is documented in the model card.
+- **3/3 records exact**, including the multi-record case. Field association is
+  resolved by anchor windows; the fixed case is
+  `record-many-email-association`.
 - Result: `bench/results/2026-12-14-records.json`.
 
 Quantization suites:

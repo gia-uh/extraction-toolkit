@@ -30,8 +30,9 @@ All notable changes to this project are documented here.
   cached models.
 - Reproducible bench suites for smoke, records, quantization and PII, a parity/
   latency runner, six versioned JSON results, and model-card evidence updated
-  to the fixed suites. The multi-record association defect is recorded as a
-  known bench issue instead of being hidden.
+  to the fixed suites.
+- Fixed multi-record `fields` association using anchor windows; the records
+  bench now passes 3/3 exact cases.
 - Variant-first CLI: `models list` prints one row per variant with default,
   current and cached markers; `models variants` includes aliases, parity and
   exact commands; `models use` accepts `id@variant`.

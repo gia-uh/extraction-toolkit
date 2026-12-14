@@ -1,6 +1,6 @@
 {
   "suite": "bench/suites/records.jsonl",
-  "generated_at": "2026-12-14T16:01:35+00:00",
+  "generated_at": "2026-12-14T16:16:28+00:00",
   "repeats": 3,
   "environment": {
     "python": "3.12.7",
@@ -16,8 +16,8 @@
       "variant": "fp32",
       "alias": "gliner2.5-multi@fp32",
       "cases": 3,
-      "matched_cases": 2,
-      "known_issues": 1,
+      "matched_cases": 3,
+      "known_issues": 0,
       "metrics": {
         "records": {
           "tp": 12,
@@ -28,15 +28,15 @@
           "f1": 1.0
         },
         "record_exact": {
-          "matched": 2,
+          "matched": 3,
           "cases": 3,
-          "accuracy": 0.6666666666666666
+          "accuracy": 1.0
         }
       },
       "latency_ms": {
         "runs": 9,
-        "p50": 33.42292599973007,
-        "p95": 2843.087339999691
+        "p50": 55.460155999753624,
+        "p95": 2889.3066537997565
       },
       "usage": {
         "input_tokens": 107,
@@ -89,7 +89,7 @@
               "cases": 1
             }
           },
-          "latency_ms": 26.99765400029719,
+          "latency_ms": 57.139965000715165,
           "known_issue": null
         },
         {
@@ -136,12 +136,12 @@
               "cases": 1
             }
           },
-          "latency_ms": 23.91043300031015,
+          "latency_ms": 46.927548999519786,
           "known_issue": null
         },
         {
           "id": "record-many-email-association",
-          "matched": false,
+          "matched": true,
           "expected": {
             "records": [
               {
@@ -171,7 +171,7 @@
                 "fields": {
                   "name": "Bob",
                   "company": "Globex",
-                  "email": "carol@initech.com"
+                  "email": "bob@globex.com"
                 },
                 "score": 0.9976201210191206
               },
@@ -180,7 +180,7 @@
                 "fields": {
                   "name": "Carol",
                   "company": "Initech",
-                  "email": "bob@globex.com"
+                  "email": "carol@initech.com"
                 },
                 "score": 0.9976114389258095
               }
@@ -196,12 +196,12 @@
               "f1": 1.0
             },
             "record_exact": {
-              "matched": 0,
+              "matched": 1,
               "cases": 1
             }
           },
-          "latency_ms": 35.23754000070767,
-          "known_issue": "multi-record field association is adapter logic; current decoder may swap fields"
+          "latency_ms": 35.51445099947159,
+          "known_issue": null
         }
       ]
     }

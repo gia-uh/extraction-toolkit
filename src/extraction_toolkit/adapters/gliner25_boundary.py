@@ -422,6 +422,51 @@ def _entity_from_words(
     return Entity(text=source[start:end], label=label, start=start, end=end, score=score)
 
 
+def _span_distance(span: _Span, anchor: _Span) -> int:
+    """Word distance from a field span to an anchor span."""
+    if span.start_word < anchor.end_word and anchor.start_word < span.end_word:
+        return 0
+    return min(abs(span.start_word - anchor.start_word), abs(span.end_word - anchor.end_word))
+
+
+def _nearest_span(spans: list[_Span], anchor: _Span) -> _Span | None:
+    if not spans:
+        return None
+    return min(
+        spans,
+        key=lambda span: (
+            _span_distance(span, anchor),
+            span.start_word < anchor.start_word,
+            -span.score,
+            span.start_word,
+        ),
+    )
+
+
+def _window_span(
+    spans: list[_Span],
+    anchor: _Span,
+    next_anchor: _Span | None,
+) -> _Span | None:
+    """Pick the field span in the anchor's record window.
+
+    Fields after an anchor and before the next anchor belong to that instance.
+    This is what keeps multi-record fields from being assigned by global score
+    order. Spans that precede the first anchor fall back to nearest-anchor.
+    """
+    if not spans:
+        return None
+    candidates = [
+        span
+        for span in spans
+        if span.start_word >= anchor.start_word
+        and (next_anchor is None or span.start_word < next_anchor.start_word)
+    ]
+    if candidates:
+        return min(candidates, key=lambda span: (_span_distance(span, anchor), -span.score))
+    return _nearest_span(spans, anchor)
+
+
 def _assemble_record(
     source: str,
     words: list[_Word],
@@ -436,13 +481,53 @@ def _assemble_record(
         threshold = options.label_thresholds.get(field_name, options.record_threshold)
         spans[field_name] = decode(query, threshold)
 
-    anchors = spans.get(spec.anchor or "", [])
+    anchor_name = spec.anchor or ""
+    anchors = spans.get(anchor_name, [])
+    if spec.cardinality == "many" and anchor_name and anchors:
+        ordered_anchors = sorted(anchors, key=lambda span: span.start_word)
+        records: list[Record] = []
+        for anchor_index, anchor in enumerate(ordered_anchors):
+            next_anchor = (
+                ordered_anchors[anchor_index + 1]
+                if anchor_index + 1 < len(ordered_anchors)
+                else None
+            )
+            fields: dict[str, Any] = {}
+            evidence: dict[str, tuple[Entity, ...]] = {}
+            scores: list[float] = []
+            for field_name, field_spec in spec.fields.items():
+                if field_name == anchor_name:
+                    selected = anchor
+                else:
+                    field_spans = spans.get(field_name, [])
+                    selected = _window_span(field_spans, anchor, next_anchor) if field_spans else None
+                if selected is None:
+                    fields[field_name] = None
+                    continue
+                entity = _entity_from_span(source, words, selected, field_name)
+                if entity is None:
+                    fields[field_name] = None
+                    continue
+                fields[field_name] = _field_value(entity.text, field_spec)
+                evidence[field_name] = (entity,)
+                scores.append(selected.score)
+            if any(value is not None for value in fields.values()):
+                records.append(
+                    Record(
+                        type=record_type,
+                        fields=fields,
+                        evidence=evidence,
+                        score=max(scores) if scores else None,
+                    )
+                )
+        return records
+
     count = max(1, len(anchors)) if spec.cardinality == "many" else 1
-    records: list[Record] = []
+    records = []
     for index in range(count):
-        fields: dict[str, Any] = {}
-        evidence: dict[str, tuple[Entity, ...]] = {}
-        scores: list[float] = []
+        fields = {}
+        evidence = {}
+        scores = []
         for field_name, field_spec in spec.fields.items():
             field_spans = spans.get(field_name, [])
             selected = field_spans[min(index, len(field_spans) - 1)] if field_spans else None
