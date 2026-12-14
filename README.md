@@ -14,7 +14,7 @@ the runtime.
 > Zero / span, BioMed small, PII multi, GLiNER2 base, GLiNER-X large and
 > GLiNER-relex large. GLiNER 2.1, NuNER Zero / span and PII multi default to
 > the measured `q4f16` build; PII also has a `q8emb4` edge build (see
-> [Variants](https://github.matcom.uh.cu/gia-uh/extraction-toolkit/blob/main/docs/VARIANTS.md)).
+> [Variants](https://github.com/gia-uh/extraction-toolkit/blob/main/docs/VARIANTS.md)).
 > GLiFormer is excluded until a self-contained ONNX export exists.
 
 ## Install
@@ -99,9 +99,9 @@ src/extraction_toolkit/
   server.py         POST /v1/extract and metadata endpoints
 ```
 
-See [Core API](https://github.matcom.uh.cu/gia-uh/extraction-toolkit/blob/main/docs/CORE.md),
-[Records](https://github.matcom.uh.cu/gia-uh/extraction-toolkit/blob/main/docs/RECORDS.md) and
-[Roadmap](https://github.matcom.uh.cu/gia-uh/extraction-toolkit/blob/main/docs/ROADMAP.md)
+See [Core API](https://github.com/gia-uh/extraction-toolkit/blob/main/docs/CORE.md),
+[Records](https://github.com/gia-uh/extraction-toolkit/blob/main/docs/RECORDS.md) and
+[Roadmap](https://github.com/gia-uh/extraction-toolkit/blob/main/docs/ROADMAP.md)
 for the design and phases.
 
 ## Development
@@ -120,12 +120,12 @@ uv run pytest -m integration
 ```
 
 For an end-to-end CLI run (catalog, variants, entities, relations, batch and
-records), see [`examples/cli.sh`](https://github.matcom.uh.cu/gia-uh/extraction-toolkit/blob/main/examples/cli.sh)
-and [Examples](https://github.matcom.uh.cu/gia-uh/extraction-toolkit/blob/main/docs/EXAMPLES.md).
+records), see [`examples/cli.sh`](https://github.com/gia-uh/extraction-toolkit/blob/main/examples/cli.sh)
+and [Examples](https://github.com/gia-uh/extraction-toolkit/blob/main/docs/EXAMPLES.md).
 
 ## Repository
 
-Hosted at <https://github.matcom.uh.cu/gia-uh/extraction-toolkit>.
+Hosted at <https://github.com/gia-uh/extraction-toolkit>.
 
 ## License
 
@@ -140,5 +140,5 @@ and is usable for non-commercial work; a commercial deployment should choose an
 Apache-2.0/MIT model or obtain permission from the upstream rights holder.
 Apache-2.0/MIT models do not carry that restriction. The PII and other ONNX conversions may have no explicit license
 card, so the upstream checkpoint license applies. See
-[Licensing and provenance](https://github.matcom.uh.cu/gia-uh/extraction-toolkit/blob/main/docs/LICENSES.md)
+[Licensing and provenance](https://github.com/gia-uh/extraction-toolkit/blob/main/docs/LICENSES.md)
 before redistributing or using a model commercially.

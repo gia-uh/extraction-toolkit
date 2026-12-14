@@ -117,7 +117,7 @@ general benchmark. On `gliner2.1-multi`, `q4f16` matches 1/3 cases exactly vs
 0/3 for `fp16`; the extra recall is real but modest. `nuner-zero` and
 `nuner-zero-span` match 2/2 in their quantization suites. PII matches 13/15 for
 both builds. Results are versioned in
-[`bench/results/`](https://github.matcom.uh.cu/gia-uh/extraction-toolkit/tree/main/bench/results)
+[`bench/results/`](https://github.com/gia-uh/extraction-toolkit/tree/main/bench/results)
 and linked from the model cards.
 
 The `fp16` build remains available as the `quality` reference.

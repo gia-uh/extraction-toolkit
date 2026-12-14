@@ -1,7 +1,7 @@
 site_name: extraction-toolkit
 site_description: "Local-first encoder extractors on ONNX: entities, relations and schema-first records."
-site_url: https://github.matcom.uh.cu/gia-uh/extraction-toolkit
-repo_url: https://github.matcom.uh.cu/gia-uh/extraction-toolkit
+site_url: https://uhgia.org/extraction-toolkit/
+repo_url: https://github.com/gia-uh/extraction-toolkit
 repo_name: gia-uh/extraction-toolkit
 edit_uri: edit/main/docs/
 copyright: MIT — GIA-UH

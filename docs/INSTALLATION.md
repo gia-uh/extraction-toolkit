@@ -15,7 +15,7 @@ models, `[server]` for the REST API and `[tracing]` for OpenTelemetry.
 ## From source
 
 ```bash
-git clone https://github.matcom.uh.cu/gia-uh/extraction-toolkit.git
+git clone https://github.com/gia-uh/extraction-toolkit.git
 cd extraction-toolkit
 uv sync --all-extras
 uv run xtk --version

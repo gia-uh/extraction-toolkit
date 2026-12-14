@@ -9,7 +9,7 @@ uv run xtk --version
 
 Every command accepts `--json`. Expected failures return a clean message, not a
 traceback. For an end-to-end runnable CLI script, see
-[Examples](EXAMPLES.md) and [`examples/cli.sh`](https://github.matcom.uh.cu/gia-uh/extraction-toolkit/blob/main/examples/cli.sh).
+[Examples](EXAMPLES.md) and [`examples/cli.sh`](https://github.com/gia-uh/extraction-toolkit/blob/main/examples/cli.sh).
 
 ## Models
 

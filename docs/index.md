@@ -44,4 +44,4 @@ Every record extraction is schema-first. The difference is the decoder:
 
 ## Repository
 
-<https://github.matcom.uh.cu/gia-uh/extraction-toolkit>
+<https://github.com/gia-uh/extraction-toolkit>

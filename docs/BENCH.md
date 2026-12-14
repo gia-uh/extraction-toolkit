@@ -8,10 +8,10 @@ must already be in the toolkit cache.
 
 | Suite | Cases | What it checks |
 |---|---:|---|
-| [`bench/suites/smoke.jsonl`](https://github.matcom.uh.cu/gia-uh/extraction-toolkit/blob/main/bench/suites/smoke.jsonl) | 9 | One entity/relation/record case per catalog model |
-| [`bench/suites/records.jsonl`](https://github.matcom.uh.cu/gia-uh/extraction-toolkit/blob/main/bench/suites/records.jsonl) | 3 | Schema-first records: one, missing field, multi-record |
-| [`bench/suites/quantization.jsonl`](https://github.matcom.uh.cu/gia-uh/extraction-toolkit/blob/main/bench/suites/quantization.jsonl) | 7 | GLiNER 2.1 and NuNER Zero/span across variants |
-| [`bench/suites/pii.jsonl`](https://github.matcom.uh.cu/gia-uh/extraction-toolkit/blob/main/bench/suites/pii.jsonl) | 15 | PII email/phone/address/ID cases across variants |
+| [`bench/suites/smoke.jsonl`](https://github.com/gia-uh/extraction-toolkit/blob/main/bench/suites/smoke.jsonl) | 9 | One entity/relation/record case per catalog model |
+| [`bench/suites/records.jsonl`](https://github.com/gia-uh/extraction-toolkit/blob/main/bench/suites/records.jsonl) | 3 | Schema-first records: one, missing field, multi-record |
+| [`bench/suites/quantization.jsonl`](https://github.com/gia-uh/extraction-toolkit/blob/main/bench/suites/quantization.jsonl) | 7 | GLiNER 2.1 and NuNER Zero/span across variants |
+| [`bench/suites/pii.jsonl`](https://github.com/gia-uh/extraction-toolkit/blob/main/bench/suites/pii.jsonl) | 15 | PII email/phone/address/ID cases across variants |
 
 Every case contains `id`, `model`, `text`, `schema`, `expected` and optionally
 `variant`, `threshold` and `known_issue`. The expected block can contain

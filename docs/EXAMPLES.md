@@ -8,12 +8,12 @@ use real catalog models and assume the model is already cached.
 
 | Artifact | What it shows |
 |---|---|
-| [`examples/quickstart.py`](https://github.matcom.uh.cu/gia-uh/extraction-toolkit/blob/main/examples/quickstart.py) | Core API with `FakeAdapter`, no model download |
-| [`examples/cli.sh`](https://github.matcom.uh.cu/gia-uh/extraction-toolkit/blob/main/examples/cli.sh) | End-to-end CLI: variants, verify, entities, relations, batch and records |
-| [`examples/schema-entities.yaml`](https://github.matcom.uh.cu/gia-uh/extraction-toolkit/blob/main/examples/schema-entities.yaml) | Entity schema used by the CLI example |
-| [`examples/schema-relations.yaml`](https://github.matcom.uh.cu/gia-uh/extraction-toolkit/blob/main/examples/schema-relations.yaml) | Entity + relation schema |
-| [`examples/schema-records.yaml`](https://github.matcom.uh.cu/gia-uh/extraction-toolkit/blob/main/examples/schema-records.yaml) | Schema-first record |
-| [`examples/batch.jsonl`](https://github.matcom.uh.cu/gia-uh/extraction-toolkit/blob/main/examples/batch.jsonl) | Three rows for `xtk extract-batch` |
+| [`examples/quickstart.py`](https://github.com/gia-uh/extraction-toolkit/blob/main/examples/quickstart.py) | Core API with `FakeAdapter`, no model download |
+| [`examples/cli.sh`](https://github.com/gia-uh/extraction-toolkit/blob/main/examples/cli.sh) | End-to-end CLI: variants, verify, entities, relations, batch and records |
+| [`examples/schema-entities.yaml`](https://github.com/gia-uh/extraction-toolkit/blob/main/examples/schema-entities.yaml) | Entity schema used by the CLI example |
+| [`examples/schema-relations.yaml`](https://github.com/gia-uh/extraction-toolkit/blob/main/examples/schema-relations.yaml) | Entity + relation schema |
+| [`examples/schema-records.yaml`](https://github.com/gia-uh/extraction-toolkit/blob/main/examples/schema-records.yaml) | Schema-first record |
+| [`examples/batch.jsonl`](https://github.com/gia-uh/extraction-toolkit/blob/main/examples/batch.jsonl) | Three rows for `xtk extract-batch` |
 
 ```bash
 # Install the runtime, download one model, then run the script.

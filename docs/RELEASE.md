@@ -56,7 +56,7 @@ The local repository already has the remote:
 
 ```bash
 git remote -v
-# origin  https://github.matcom.uh.cu/gia-uh/extraction-toolkit.git
+# origin  git@github.com:gia-uh/extraction-toolkit.git
 ```
 
 Create the empty repository on the hosting side, then:
@@ -70,23 +70,25 @@ git push origin v0.1.0
 The push requires credentials with write access to `gia-uh/extraction-toolkit`.
 The release workflow needs the source to be reachable by the runner.
 
-## PyPI credentials
+## PyPI trusted publishing
 
-The release workflow uses **API tokens**, which work on
-`github.matcom.uh.cu` and do not depend on PyPI trusting a custom OIDC issuer:
+The repository is on `github.com`, so the release workflow uses **PyPI Trusted
+Publishing** through GitHub OIDC; no API token is stored in the repository.
 
-- create a TestPyPI account and token;
-- create a PyPI account and token;
-- add GitHub environment secrets `TEST_PYPI_API_TOKEN` and
-  `PYPI_API_TOKEN`;
-- create environments named `testpypi` and `pypi`.
+Configure a pending/trusted publisher for both projects:
 
-For a future move to `github.com`, PyPI Trusted Publishing is possible: remove
-the `password` inputs from `.github/workflows/release.yml`, keep
-`id-token: write`, and configure a trusted publisher for the repository and both
-environments.
+| Field | TestPyPI / PyPI |
+|---|---|
+| Owner | `gia-uh` |
+| Repository | `extraction-toolkit` |
+| Workflow | `release.yml` |
+| Environment | `testpypi` / `pypi` |
 
-Do not commit tokens. For a manual upload:
+Create the matching GitHub environments `testpypi` and `pypi`. The workflow
+already has `id-token: write` and does not need `TEST_PYPI_API_TOKEN` or
+`PYPI_API_TOKEN`.
+
+For a manual upload from a trusted machine, API tokens can still be used:
 
 ```bash
 uv build

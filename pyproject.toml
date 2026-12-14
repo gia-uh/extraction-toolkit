@@ -68,11 +68,11 @@ docs = [
 ]
 
 [project.urls]
-Homepage = "https://github.matcom.uh.cu/gia-uh/extraction-toolkit"
-Repository = "https://github.matcom.uh.cu/gia-uh/extraction-toolkit"
-Issues = "https://github.matcom.uh.cu/gia-uh/extraction-toolkit/issues"
-Documentation = "https://github.matcom.uh.cu/gia-uh/extraction-toolkit"
-Changelog = "https://github.matcom.uh.cu/gia-uh/extraction-toolkit/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/gia-uh/extraction-toolkit"
+Repository = "https://github.com/gia-uh/extraction-toolkit"
+Issues = "https://github.com/gia-uh/extraction-toolkit/issues"
+Documentation = "https://uhgia.org/extraction-toolkit/"
+Changelog = "https://github.com/gia-uh/extraction-toolkit/blob/main/CHANGELOG.md"
 
 [project.scripts]
 xtk = "extraction_toolkit.cli:main"

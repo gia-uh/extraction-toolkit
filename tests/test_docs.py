@@ -39,4 +39,4 @@ def test_license_guide_exists_and_flags_noncommercial_model():
 
 def test_readme_points_to_repository():
     text = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert "github.matcom.uh.cu/gia-uh/extraction-toolkit" in text
+    assert "github.com/gia-uh/extraction-toolkit" in text
