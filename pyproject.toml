@@ -84,6 +84,7 @@ packages = ["src/extraction_toolkit"]
 include = [
     "/src/extraction_toolkit",
     "/docs",
+    "/examples",
     "/bench",
     "/tools",
     "/tests",

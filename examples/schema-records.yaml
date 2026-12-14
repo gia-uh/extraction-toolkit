@@ -1,0 +1,16 @@
+# Schema-first record used by examples/cli.sh (requires a cached GLiNER 2.5).
+records:
+  contact:
+    fields:
+      name:
+        type: string
+        description: full name of the person
+        required: true
+      company:
+        type: string
+        description: company or organization
+      email:
+        type: string
+        description: email address
+    anchor: name
+    cardinality: one

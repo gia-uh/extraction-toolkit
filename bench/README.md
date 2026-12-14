@@ -9,5 +9,6 @@ uv run python bench/load.py --model gliner2.5-multi --variant fp16
 measures cold load and warmup. Results are written to `bench/results/` when
 `--output` is passed.
 
-The smoke suite is empty in the scaffold; add rows when the first verified model
-lands.
+The smoke suite is a starter file; add rows for the models and variants you
+want to benchmark. Results are only committed when they include the model,
+variant, dataset, threshold and environment.

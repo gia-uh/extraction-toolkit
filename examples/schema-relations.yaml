@@ -1,0 +1,10 @@
+# Entity + relation schema used by examples/cli.sh.
+entities:
+  person: names of people
+  organization: companies and organizations
+  location: cities and locations
+relations:
+  works_for:
+    head: person
+    tail: organization
+    description: the person works for the organization

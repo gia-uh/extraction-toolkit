@@ -42,13 +42,15 @@ may request a mode, but if the export does not support it the result is
 |---|---|
 | `string` | `str` |
 | `number` | `int` or `float` |
-| `date` | ISO date string |
+| `date` | source text; ISO normalization is not implemented in the `fields` adapter |
 | `bool` | `bool` |
 | `enum` | one of `choices` |
 
-`mode="verbatim"` preserves the source text; `mode="normalize"` allows the
-adapter to normalize the value. Every non-normalized field keeps its evidence
-span.
+`mode="verbatim"` is the current default. The schema accepts
+`mode="normalize"`, but the `fields` adapter only normalizes `bool`, `number`
+and `enum`; date normalization is not implemented. Nested `record` and `list`
+fields are schema-valid but currently return `None`/`[]` in the real adapter.
+Every non-normalized field keeps its evidence span.
 
 ## Anchor and cardinality
 

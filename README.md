@@ -119,6 +119,10 @@ Integration tests load real ONNX models and are opt-in:
 uv run pytest -m integration
 ```
 
+For an end-to-end CLI run (catalog, variants, entities, relations, batch and
+records), see [`examples/cli.sh`](https://github.matcom.uh.cu/gia-uh/extraction-toolkit/blob/main/examples/cli.sh)
+and [Examples](https://github.matcom.uh.cu/gia-uh/extraction-toolkit/blob/main/docs/EXAMPLES.md).
+
 ## Repository
 
 Hosted at <https://github.matcom.uh.cu/gia-uh/extraction-toolkit>.

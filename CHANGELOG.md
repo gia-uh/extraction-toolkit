@@ -25,6 +25,9 @@ All notable changes to this project are documented here.
 - Complete model cards for all nine catalogued models, with variants, sizes,
   roles, revisions, per-file SHA256, measured evidence, limitations and
   validated library/CLI/REST examples.
+- End-to-end CLI examples (`examples/cli.sh`, schemas and JSONL batch), with
+  reference validation in CI and an opt-in integration execution against
+  cached models.
 - Variant-first CLI: `models list` prints one row per variant with default,
   current and cached markers; `models variants` includes aliases, parity and
   exact commands; `models use` accepts `id@variant`.

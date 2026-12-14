@@ -35,10 +35,11 @@ and are hash-checked. `xtk models download` is the only network command.
 The current engine opens `CPUExecutionProvider` only. GPU providers are a future
 extension, not a v0.1 promise.
 
-## Why is the catalog empty?
+## Why only verified models?
 
-Only verified exports enter the catalog. The scaffold does not pretend a model is
-runnable. See [Roadmap](ROADMAP.md).
+Only exports with a real adapter, inspected I/O, pinned revision and hashes enter
+the catalog. The current catalog has nine models and fifteen variants; planned
+or incompatible builds stay in [Roadmap](ROADMAP.md) or in the local cache.
 
 ## What is `record_mode`?
 

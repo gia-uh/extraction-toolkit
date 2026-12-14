@@ -9,7 +9,7 @@ uv run xtk --version
 
 ## Exercise the core without a model
 
-The scaffold ships a deterministic adapter for tests and examples:
+The package includes a deterministic adapter for tests and examples:
 
 ```python
 from extraction_toolkit import Extractor, entities, schema

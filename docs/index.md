@@ -23,6 +23,7 @@ in place. The catalog exposes nine verified models in fifteen variants; planned 
 - [Installation](INSTALLATION.md)
 - [Models and the cache](MODELS.md)
 - [Model cards](models/README.md)
+- [Examples](EXAMPLES.md) and [Recipes](RECIPES.md)
 - [Library guide](LIBRARY.md)
 - [Records](RECORDS.md)
 - [CLI](CLI.md) and [REST](REST.md)

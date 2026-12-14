@@ -1,0 +1,5 @@
+# Entity-only schema used by examples/cli.sh.
+entities:
+  person: names of people
+  company: companies and organizations
+  city: cities and locations
