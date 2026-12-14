@@ -103,22 +103,20 @@ set.
 fp16 activations. It is the default for the three families where it was
 measured:
 
-| Model | Reference | `q4f16` | Size change | Gold F1 (reference → q4f16) |
+| Model | Reference | `q4f16` | Size change | Bench F1, `fp16 → q4f16` |
 |---|---|---|---|---|
-| `gliner2.1-multi` | `fp16` 600.4 MB | 471.8 MB | −21% | 0.77 → **0.97** |
-| `nuner-zero` | `fp16` 912.4 MB | 551.4 MB | −40% | 0.71 → **0.71** |
+| `gliner2.1-multi` | `fp16` 600.4 MB | 471.8 MB | −21% | 0.842 → **0.857** |
+| `nuner-zero` | `fp16` 912.4 MB | 551.4 MB | −40% | 1.00 → **1.00** |
 | `nuner-zero-span` | `fp16` 912.4 MB | 551.4 MB | −40% | 1.00 → **1.00** |
-| `gliner-pii-multi` | `fp16` 579.7 MB | 471.8 MB | −19% | 1.00 → **1.00** |
+| `gliner-pii-multi` | `fp16` 579.7 MB | 471.8 MB | −19% | 0.926 → **0.926** |
 
-The F1 numbers come from a small gold set evaluated at the default threshold
-`0.5`. They are a guardrail, not a benchmark. In particular:
-
-- `gliner2.1-multi@q4f16` finds **more** true entities than the fp16 build at
-  threshold `0.5` because the quantized logits are calibrated differently.
-- `nuner-zero` splits multi-word names at the token level in both builds, so
-  its absolute score is lower for reasons unrelated to quantization.
-- `nuner-zero-span@q4f16` keeps the span-level output and matches the fp16
-  entities in the gold set.
+The F1 numbers come from the fixed JSONL suites under `bench/suites/`, not a
+general benchmark. On `gliner2.1-multi`, `q4f16` matches 1/3 cases exactly vs
+0/3 for `fp16`; the extra recall is real but modest. `nuner-zero` and
+`nuner-zero-span` match 2/2 in their quantization suites. PII matches 13/15 for
+both builds. Results are versioned in
+[`bench/results/`](https://github.matcom.uh.cu/gia-uh/extraction-toolkit/tree/main/bench/results)
+and linked from the model cards.
 
 The `fp16` build remains available as the `quality` reference.
 
@@ -129,9 +127,10 @@ The `fp16` build remains available as the `quality` reference.
 It is the smallest catalogued build at 293.0 MB and is marked `edge`.
 
 On a 15-case PII suite it matched `fp16` exactly (F1 0.926, precision 0.926,
-recall 0.926). The upstream model card reports 33/41 vs 35/41 for a different
-41-item sample, so it is **not** the default: treat it as an edge build and
-validate it on your own data.
+recall 0.926, 13/15 exact cases). `q4f16` and `fp16` have the same F1 on that
+suite; `q8emb4` is `edge` because it is a community conversion with a smaller
+upstream sample (33/41 vs 35/41) and a newer runtime requirement, not because
+this bench shows a regression. Validate it on your own data before redaction.
 
 ### Rejected: dynamic `int8` and `uint8`
 
@@ -143,12 +142,14 @@ which breaks the scoring behaviour of these small GLiNER heads. They are
 
 | Model | Variant | Size | Gold F1 | Reference F1 |
 |---|---|---|---|---|
-| `gliner2.1-multi` | `int8` / `uint8` | 349.1 MB | 0.25 / 0.32 | 0.77 |
-| `gliner-pii-multi` | `int8` / `uint8` | 349.1 MB | 0.49 / 0.29 | 0.93 |
+| `gliner2.1-multi` | `int8` / `uint8` | 349.1 MB | 0.25 / 0.32* | 0.842 |
+| `gliner-pii-multi` | `int8` / `uint8` | 349.1 MB | 0.486 / 0.29 | 0.926 |
 
-`nuner-zero` and `nuner-zero-span` behave inconsistently with int8: the same
-model returns plausible entities for one sentence and none for another at the
-default threshold. Do not use those builds when schema correctness matters.
+\* The `int8`/`uint8` values for GLiNER 2.1 come from an earlier small sweep;
+the PII `int8` value is from the fixed 15-case bench. `nuner-zero` and
+`nuner-zero-span` behave inconsistently with int8: the same model returns
+plausible entities for one sentence and none for another at the default
+threshold. Do not use those builds when schema correctness matters.
 
 ### GLiNER 2.5
 

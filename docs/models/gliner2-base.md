@@ -45,7 +45,8 @@ span-score grid.
 - No gold F1 suite yet. GLiNER2 records/count heads are not implemented in this
   adapter.
 
-These are regression/parity checks, not a general-quality benchmark.
+The fixed smoke suite in `bench/results/2026-12-14-smoke.json` matches 1/1 for this model. These are
+regression/parity checks, not a general-quality benchmark.
 See [Benchmarks](../BENCH.md) and [Variants](../VARIANTS.md).
 
 ## Contract notes

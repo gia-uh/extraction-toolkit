@@ -1,0 +1,447 @@
+{
+  "suite": "bench/suites/quantization.jsonl",
+  "generated_at": "2026-12-14T16:01:44+00:00",
+  "repeats": 3,
+  "environment": {
+    "python": "3.12.7",
+    "platform": "Linux-6.14.6-061406-generic-x86_64-with-glibc2.40",
+    "machine": "x86_64",
+    "onnxruntime": "1.22.1",
+    "numpy": "2.2.6",
+    "tokenizers": "0.22.1"
+  },
+  "models": {
+    "gliner2.1-multi@q4f16": {
+      "model": "gliner2.1-multi",
+      "variant": "q4f16",
+      "alias": "gliner2.1-multi@q4f16",
+      "cases": 3,
+      "matched_cases": 1,
+      "known_issues": 0,
+      "metrics": {
+        "entities": {
+          "tp": 9,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.9,
+          "recall": 0.8181818181818182,
+          "f1": 0.8571428571428572
+        }
+      },
+      "latency_ms": {
+        "runs": 9,
+        "p50": 88.87636700001167,
+        "p95": 2517.8582524000362
+      },
+      "usage": {
+        "input_tokens": 74,
+        "output_tokens": 0,
+        "total_tokens": 74,
+        "estimated": true
+      },
+      "results": [
+        {
+          "id": "quant-gliner21-1",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "Steve Jobs",
+                "label": "person"
+              },
+              {
+                "text": "Apple Inc.",
+                "label": "company"
+              },
+              {
+                "text": "Cupertino",
+                "label": "city"
+              },
+              {
+                "text": "April 1, 1976",
+                "label": "date"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Steve Jobs",
+                "label": "person",
+                "start": 0,
+                "end": 10,
+                "score": 0.9745878890802366
+              },
+              {
+                "text": "Apple Inc.",
+                "label": "company",
+                "start": 19,
+                "end": 29,
+                "score": 0.940348189204661
+              },
+              {
+                "text": "Cupertino",
+                "label": "city",
+                "start": 33,
+                "end": 42,
+                "score": 0.5772841546284547
+              },
+              {
+                "text": "April 1, 1976",
+                "label": "date",
+                "start": 46,
+                "end": 59,
+                "score": 0.8739721778623164
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 92.49523099970247,
+          "known_issue": null
+        },
+        {
+          "id": "quant-gliner21-2",
+          "matched": false,
+          "expected": {
+            "entities": [
+              {
+                "text": "Alice",
+                "label": "person"
+              },
+              {
+                "text": "Acme",
+                "label": "organization"
+              },
+              {
+                "text": "London",
+                "label": "location"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Alice",
+                "label": "person",
+                "start": 0,
+                "end": 5,
+                "score": 0.9393983062926587
+              },
+              {
+                "text": "London",
+                "label": "location",
+                "start": 23,
+                "end": 29,
+                "score": 0.9642810440706895
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "f1": 0.8
+            }
+          },
+          "latency_ms": 82.6137670001117,
+          "known_issue": null
+        },
+        {
+          "id": "quant-gliner21-3",
+          "matched": false,
+          "expected": {
+            "entities": [
+              {
+                "text": "Microsoft",
+                "label": "company"
+              },
+              {
+                "text": "GitHub",
+                "label": "company"
+              },
+              {
+                "text": "2018",
+                "label": "date"
+              },
+              {
+                "text": "$7.5 billion",
+                "label": "money"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Microsoft",
+                "label": "company",
+                "start": 0,
+                "end": 9,
+                "score": 0.9524642932114761
+              },
+              {
+                "text": "Microsoft acquired GitHub",
+                "label": "company",
+                "start": 0,
+                "end": 25,
+                "score": 0.6734478551782263
+              },
+              {
+                "text": "2018",
+                "label": "date",
+                "start": 29,
+                "end": 33,
+                "score": 0.8482602006727084
+              },
+              {
+                "text": "$7.5 billion",
+                "label": "money",
+                "start": 38,
+                "end": 50,
+                "score": 0.8012289979570987
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 3,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.75,
+              "recall": 0.75,
+              "f1": 0.75
+            }
+          },
+          "latency_ms": 88.42457399987325,
+          "known_issue": null
+        }
+      ]
+    },
+    "gliner2.1-multi@fp16": {
+      "model": "gliner2.1-multi",
+      "variant": "fp16",
+      "alias": "gliner2.1-multi@fp16",
+      "cases": 3,
+      "matched_cases": 0,
+      "known_issues": 0,
+      "metrics": {
+        "entities": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.7272727272727273,
+          "f1": 0.8421052631578948
+        }
+      },
+      "latency_ms": {
+        "runs": 9,
+        "p50": 101.2388839999403,
+        "p95": 1454.4344570002058
+      },
+      "usage": {
+        "input_tokens": 74,
+        "output_tokens": 0,
+        "total_tokens": 74,
+        "estimated": true
+      },
+      "results": [
+        {
+          "id": "quant-gliner21-1",
+          "matched": false,
+          "expected": {
+            "entities": [
+              {
+                "text": "Steve Jobs",
+                "label": "person"
+              },
+              {
+                "text": "Apple Inc.",
+                "label": "company"
+              },
+              {
+                "text": "Cupertino",
+                "label": "city"
+              },
+              {
+                "text": "April 1, 1976",
+                "label": "date"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Steve Jobs",
+                "label": "person",
+                "start": 0,
+                "end": 10,
+                "score": 0.994054313471639
+              },
+              {
+                "text": "Apple Inc.",
+                "label": "company",
+                "start": 19,
+                "end": 29,
+                "score": 0.9579448836939858
+              },
+              {
+                "text": "April 1, 1976",
+                "label": "date",
+                "start": 46,
+                "end": 59,
+                "score": 0.9603821574840575
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571428571428571
+            }
+          },
+          "latency_ms": 105.02451299998938,
+          "known_issue": null
+        },
+        {
+          "id": "quant-gliner21-2",
+          "matched": false,
+          "expected": {
+            "entities": [
+              {
+                "text": "Alice",
+                "label": "person"
+              },
+              {
+                "text": "Acme",
+                "label": "organization"
+              },
+              {
+                "text": "London",
+                "label": "location"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Alice",
+                "label": "person",
+                "start": 0,
+                "end": 5,
+                "score": 0.9771769281316453
+              },
+              {
+                "text": "London",
+                "label": "location",
+                "start": 23,
+                "end": 29,
+                "score": 0.980602676837663
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "f1": 0.8
+            }
+          },
+          "latency_ms": 96.61928100013029,
+          "known_issue": null
+        },
+        {
+          "id": "quant-gliner21-3",
+          "matched": false,
+          "expected": {
+            "entities": [
+              {
+                "text": "Microsoft",
+                "label": "company"
+              },
+              {
+                "text": "GitHub",
+                "label": "company"
+              },
+              {
+                "text": "2018",
+                "label": "date"
+              },
+              {
+                "text": "$7.5 billion",
+                "label": "money"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Microsoft",
+                "label": "company",
+                "start": 0,
+                "end": 9,
+                "score": 0.9842322311578799
+              },
+              {
+                "text": "2018",
+                "label": "date",
+                "start": 29,
+                "end": 33,
+                "score": 0.9357185048880615
+              },
+              {
+                "text": "$7.5 billion",
+                "label": "money",
+                "start": 38,
+                "end": 50,
+                "score": 0.9315862691114974
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571428571428571
+            }
+          },
+          "latency_ms": 100.98139299952891,
+          "known_issue": null
+        }
+      ]
+    }
+  }
+}

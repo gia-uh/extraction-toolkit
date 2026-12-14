@@ -68,14 +68,17 @@ caller-defined; the catalog ships `fp16`, `q4f16` and a `q8emb4` edge build.
 
 ## Evidence
 
-- `q4f16` is the default: F1 **1.00** vs **1.00** for `fp16` on
-  the two-case PII smoke gold set.
-- `q8emb4` is the smallest edge build: **F1 0.926**, precision 0.926, recall
-  0.926 on a 15-case PII suite; it matched `fp16` exactly.
+- `q4f16` is the default: on the fixed 15-case PII suite, `q4f16`, `fp16` and
+  `q8emb4` all match **13/15** cases with **F1 0.926** (precision 0.926, recall
+  0.926). The two misses are the same in all three builds.
+- `q8emb4` is the smallest edge build (293 MB) and had the lowest measured
+  p50 in this run (~21 ms vs ~86 ms for `q4f16` and ~98 ms for `fp16`), but it
+  uses `GatherBlockQuantized` and is a community conversion.
 - The q8emb4 upstream card reports **33/41** vs **35/41** for a different
   41-item sample. That is why it is `edge`, not the default.
-- Dynamic `int8` is rejected: **F1 0.486** on the 15-case suite. `uint8` is also
+- Dynamic `int8` is rejected: **F1 0.486**, 2/15 exact cases. `uint8` is also
   rejected from the smaller sweep.
+- Result file: `bench/results/2026-12-14-quant-pii.json`.
 
 These are regression/parity checks, not a general-quality benchmark.
 See [Benchmarks](../BENCH.md) and [Variants](../VARIANTS.md).

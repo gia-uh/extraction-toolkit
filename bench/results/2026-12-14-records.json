@@ -1,0 +1,209 @@
+{
+  "suite": "bench/suites/records.jsonl",
+  "generated_at": "2026-12-14T16:01:35+00:00",
+  "repeats": 3,
+  "environment": {
+    "python": "3.12.7",
+    "platform": "Linux-6.14.6-061406-generic-x86_64-with-glibc2.40",
+    "machine": "x86_64",
+    "onnxruntime": "1.22.1",
+    "numpy": "2.2.6",
+    "tokenizers": "0.22.1"
+  },
+  "models": {
+    "gliner2.5-multi@fp32": {
+      "model": "gliner2.5-multi",
+      "variant": "fp32",
+      "alias": "gliner2.5-multi@fp32",
+      "cases": 3,
+      "matched_cases": 2,
+      "known_issues": 1,
+      "metrics": {
+        "records": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "record_exact": {
+          "matched": 2,
+          "cases": 3,
+          "accuracy": 0.6666666666666666
+        }
+      },
+      "latency_ms": {
+        "runs": 9,
+        "p50": 33.42292599973007,
+        "p95": 2843.087339999691
+      },
+      "usage": {
+        "input_tokens": 107,
+        "output_tokens": 0,
+        "total_tokens": 107,
+        "estimated": true
+      },
+      "results": [
+        {
+          "id": "record-one",
+          "matched": true,
+          "expected": {
+            "records": [
+              {
+                "type": "contact",
+                "fields": {
+                  "name": "Alice",
+                  "company": "Acme",
+                  "email": "alice@acme.com"
+                }
+              }
+            ]
+          },
+          "actual": {
+            "entities": [],
+            "relations": [],
+            "records": [
+              {
+                "type": "contact",
+                "fields": {
+                  "name": "Alice",
+                  "company": "Acme",
+                  "email": "alice@acme.com"
+                },
+                "score": 0.9930253375796465
+              }
+            ]
+          },
+          "metrics": {
+            "records": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "record_exact": {
+              "matched": 1,
+              "cases": 1
+            }
+          },
+          "latency_ms": 26.99765400029719,
+          "known_issue": null
+        },
+        {
+          "id": "record-missing-email",
+          "matched": true,
+          "expected": {
+            "records": [
+              {
+                "type": "contact",
+                "fields": {
+                  "name": "Maria Lopez",
+                  "company": "Acme",
+                  "email": null
+                }
+              }
+            ]
+          },
+          "actual": {
+            "entities": [],
+            "relations": [],
+            "records": [
+              {
+                "type": "contact",
+                "fields": {
+                  "name": "Maria Lopez",
+                  "company": "Acme",
+                  "email": null
+                },
+                "score": 0.9854497349492319
+              }
+            ]
+          },
+          "metrics": {
+            "records": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "record_exact": {
+              "matched": 1,
+              "cases": 1
+            }
+          },
+          "latency_ms": 23.91043300031015,
+          "known_issue": null
+        },
+        {
+          "id": "record-many-email-association",
+          "matched": false,
+          "expected": {
+            "records": [
+              {
+                "type": "contact",
+                "fields": {
+                  "name": "Bob",
+                  "company": "Globex",
+                  "email": "bob@globex.com"
+                }
+              },
+              {
+                "type": "contact",
+                "fields": {
+                  "name": "Carol",
+                  "company": "Initech",
+                  "email": "carol@initech.com"
+                }
+              }
+            ]
+          },
+          "actual": {
+            "entities": [],
+            "relations": [],
+            "records": [
+              {
+                "type": "contact",
+                "fields": {
+                  "name": "Bob",
+                  "company": "Globex",
+                  "email": "carol@initech.com"
+                },
+                "score": 0.9976201210191206
+              },
+              {
+                "type": "contact",
+                "fields": {
+                  "name": "Carol",
+                  "company": "Initech",
+                  "email": "bob@globex.com"
+                },
+                "score": 0.9976114389258095
+              }
+            ]
+          },
+          "metrics": {
+            "records": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "record_exact": {
+              "matched": 0,
+              "cases": 1
+            }
+          },
+          "latency_ms": 35.23754000070767,
+          "known_issue": "multi-record field association is adapter logic; current decoder may swap fields"
+        }
+      ]
+    }
+  }
+}

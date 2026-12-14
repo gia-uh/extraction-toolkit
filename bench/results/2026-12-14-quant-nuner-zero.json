@@ -1,0 +1,291 @@
+{
+  "suite": "bench/suites/quantization.jsonl",
+  "generated_at": "2026-12-14T16:01:57+00:00",
+  "repeats": 3,
+  "environment": {
+    "python": "3.12.7",
+    "platform": "Linux-6.14.6-061406-generic-x86_64-with-glibc2.40",
+    "machine": "x86_64",
+    "onnxruntime": "1.22.1",
+    "numpy": "2.2.6",
+    "tokenizers": "0.22.1"
+  },
+  "models": {
+    "nuner-zero@q4f16": {
+      "model": "nuner-zero",
+      "variant": "q4f16",
+      "alias": "nuner-zero@q4f16",
+      "cases": 2,
+      "matched_cases": 2,
+      "known_issues": 0,
+      "metrics": {
+        "entities": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "latency_ms": {
+        "runs": 6,
+        "p50": 244.38606350031478,
+        "p95": 4519.724963499812
+      },
+      "usage": {
+        "input_tokens": 28,
+        "output_tokens": 0,
+        "total_tokens": 28,
+        "estimated": true
+      },
+      "results": [
+        {
+          "id": "quant-nuner-1",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "Alice",
+                "label": "person"
+              },
+              {
+                "text": "Acme",
+                "label": "organization"
+              },
+              {
+                "text": "London",
+                "label": "location"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Alice",
+                "label": "person",
+                "start": 0,
+                "end": 5,
+                "score": 0.9992131356238577
+              },
+              {
+                "text": "Acme",
+                "label": "organization",
+                "start": 15,
+                "end": 19,
+                "score": 0.9993810129111748
+              },
+              {
+                "text": "London",
+                "label": "location",
+                "start": 23,
+                "end": 29,
+                "score": 0.9999676147542245
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 245.049652000489,
+          "known_issue": null
+        },
+        {
+          "id": "quant-nuner-2",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "Acme",
+                "label": "organization"
+              },
+              {
+                "text": "London",
+                "label": "location"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Acme",
+                "label": "organization",
+                "start": 0,
+                "end": 4,
+                "score": 0.9910061515955382
+              },
+              {
+                "text": "London",
+                "label": "location",
+                "start": 11,
+                "end": 17,
+                "score": 0.999918277919712
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 238.2431390005877,
+          "known_issue": null
+        }
+      ]
+    },
+    "nuner-zero@fp16": {
+      "model": "nuner-zero",
+      "variant": "fp16",
+      "alias": "nuner-zero@fp16",
+      "cases": 2,
+      "matched_cases": 2,
+      "known_issues": 0,
+      "metrics": {
+        "entities": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "latency_ms": {
+        "runs": 6,
+        "p50": 298.54293400012466,
+        "p95": 2851.6272527499495
+      },
+      "usage": {
+        "input_tokens": 28,
+        "output_tokens": 0,
+        "total_tokens": 28,
+        "estimated": true
+      },
+      "results": [
+        {
+          "id": "quant-nuner-1",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "Alice",
+                "label": "person"
+              },
+              {
+                "text": "Acme",
+                "label": "organization"
+              },
+              {
+                "text": "London",
+                "label": "location"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Alice",
+                "label": "person",
+                "start": 0,
+                "end": 5,
+                "score": 0.9997538596317608
+              },
+              {
+                "text": "Acme",
+                "label": "organization",
+                "start": 15,
+                "end": 19,
+                "score": 0.9996822571350644
+              },
+              {
+                "text": "London",
+                "label": "location",
+                "start": 23,
+                "end": 29,
+                "score": 0.9999818245661023
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 299.85346800003754,
+          "known_issue": null
+        },
+        {
+          "id": "quant-nuner-2",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "Acme",
+                "label": "organization"
+              },
+              {
+                "text": "London",
+                "label": "location"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Acme",
+                "label": "organization",
+                "start": 0,
+                "end": 4,
+                "score": 0.9952538407881372
+              },
+              {
+                "text": "London",
+                "label": "location",
+                "start": 11,
+                "end": 17,
+                "score": 0.9999553969183526
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 294.46863300017867,
+          "known_issue": null
+        }
+      ]
+    }
+  }
+}

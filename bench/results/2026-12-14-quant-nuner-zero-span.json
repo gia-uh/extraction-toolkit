@@ -1,0 +1,291 @@
+{
+  "suite": "bench/suites/quantization.jsonl",
+  "generated_at": "2026-12-14T16:02:10+00:00",
+  "repeats": 3,
+  "environment": {
+    "python": "3.12.7",
+    "platform": "Linux-6.14.6-061406-generic-x86_64-with-glibc2.40",
+    "machine": "x86_64",
+    "onnxruntime": "1.22.1",
+    "numpy": "2.2.6",
+    "tokenizers": "0.22.1"
+  },
+  "models": {
+    "nuner-zero-span@q4f16": {
+      "model": "nuner-zero-span",
+      "variant": "q4f16",
+      "alias": "nuner-zero-span@q4f16",
+      "cases": 2,
+      "matched_cases": 2,
+      "known_issues": 0,
+      "metrics": {
+        "entities": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "latency_ms": {
+        "runs": 6,
+        "p50": 252.77225350009758,
+        "p95": 4655.180352749994
+      },
+      "usage": {
+        "input_tokens": 30,
+        "output_tokens": 0,
+        "total_tokens": 30,
+        "estimated": true
+      },
+      "results": [
+        {
+          "id": "quant-nuner-span-1",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "Alice",
+                "label": "person"
+              },
+              {
+                "text": "Acme",
+                "label": "organization"
+              },
+              {
+                "text": "London",
+                "label": "location"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Alice",
+                "label": "person",
+                "start": 0,
+                "end": 5,
+                "score": 0.7724529137481269
+              },
+              {
+                "text": "Acme",
+                "label": "organization",
+                "start": 15,
+                "end": 19,
+                "score": 0.7840200782863536
+              },
+              {
+                "text": "London",
+                "label": "location",
+                "start": 23,
+                "end": 29,
+                "score": 0.8293176437737969
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 249.89104800079076,
+          "known_issue": null
+        },
+        {
+          "id": "quant-nuner-span-2",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "Barack Obama",
+                "label": "person"
+              },
+              {
+                "text": "Honolulu",
+                "label": "location"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Barack Obama",
+                "label": "person",
+                "start": 0,
+                "end": 12,
+                "score": 0.7799811987479465
+              },
+              {
+                "text": "Honolulu",
+                "label": "location",
+                "start": 25,
+                "end": 33,
+                "score": 0.8126851176677121
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 250.02990899974975,
+          "known_issue": null
+        }
+      ]
+    },
+    "nuner-zero-span@fp16": {
+      "model": "nuner-zero-span",
+      "variant": "fp16",
+      "alias": "nuner-zero-span@fp16",
+      "cases": 2,
+      "matched_cases": 2,
+      "known_issues": 0,
+      "metrics": {
+        "entities": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "latency_ms": {
+        "runs": 6,
+        "p50": 299.93497949999437,
+        "p95": 2923.5918344995753
+      },
+      "usage": {
+        "input_tokens": 30,
+        "output_tokens": 0,
+        "total_tokens": 30,
+        "estimated": true
+      },
+      "results": [
+        {
+          "id": "quant-nuner-span-1",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "Alice",
+                "label": "person"
+              },
+              {
+                "text": "Acme",
+                "label": "organization"
+              },
+              {
+                "text": "London",
+                "label": "location"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Alice",
+                "label": "person",
+                "start": 0,
+                "end": 5,
+                "score": 0.8243557982619608
+              },
+              {
+                "text": "Acme",
+                "label": "organization",
+                "start": 15,
+                "end": 19,
+                "score": 0.8334498154541792
+              },
+              {
+                "text": "London",
+                "label": "location",
+                "start": 23,
+                "end": 29,
+                "score": 0.8783757959288446
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 298.5005629998341,
+          "known_issue": null
+        },
+        {
+          "id": "quant-nuner-span-2",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "Barack Obama",
+                "label": "person"
+              },
+              {
+                "text": "Honolulu",
+                "label": "location"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Barack Obama",
+                "label": "person",
+                "start": 0,
+                "end": 12,
+                "score": 0.8274729095426506
+              },
+              {
+                "text": "Honolulu",
+                "label": "location",
+                "start": 25,
+                "end": 33,
+                "score": 0.8523576181083881
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 295.5690649996541,
+          "known_issue": null
+        }
+      ]
+    }
+  }
+}

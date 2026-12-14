@@ -55,12 +55,13 @@ base checkpoint.
 
 ## Evidence
 
-- `q4f16` is the default: F1 **1.00** vs **1.00** for `fp16` on
-  the two-case smoke gold set (precision 1.00, recall 1.00).
+- `q4f16` is the default: both `q4f16` and `fp16` match **2/2** cases
+  (F1 1.00) on the fixed quantization suite.
 - The span variant avoids the token-splitting limitation of `nuner-zero` on
   multi-word names.
 - `int8` is not catalogued: it returned no entities at threshold `0.5` on one
   of the smoke sentences and all-person candidates on another.
+- Result file: `bench/results/2026-12-14-quant-nuner-zero-span.json`.
 
 These are regression/parity checks, not a general-quality benchmark.
 See [Benchmarks](../BENCH.md) and [Variants](../VARIANTS.md).

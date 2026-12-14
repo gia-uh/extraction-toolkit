@@ -55,12 +55,13 @@ merges positive tokens into spans and maps offsets back to code points.
 
 ## Evidence
 
-- `q4f16` is the default: F1 **0.71** vs **0.71** for `fp16` on
-  the two-case smoke gold set (precision 0.67, recall 0.75).
-- The absolute 0.71 is caused by token-level splitting of multi-word names
-  (for example `Barack` + `Obama`), not by quantization; both builds behave the
-  same.
+- `q4f16` is the default: both `q4f16` and `fp16` match **2/2** cases
+  (F1 1.00) on the fixed quantization suite.
+- Multi-word names can still be split at the token level (for example
+  `Barack` + `Obama`); that is a model contract limitation, not a quantization
+  difference.
 - `int8` is not catalogued because results vary between sentences.
+- Result file: `bench/results/2026-12-14-quant-nuner-zero.json`.
 
 These are regression/parity checks, not a general-quality benchmark.
 See [Benchmarks](../BENCH.md) and [Variants](../VARIANTS.md).

@@ -33,8 +33,8 @@ The `q4f16` builds are the measured default for GLiNER 2.1, NuNER Zero / span
 and PII multi. The PII `q8emb4` build is the smallest edge option. The faster
 upstream `int8` / `uint8` builds are intentionally not catalogued because they
 lose too much recall. See [Variants and quantization](VARIANTS.md) for the size
-and parity table, and for creating a local `q4` build of the models that only
-ship fp32.
+table and [Benchmarks](BENCH.md) for the fixed-suite parity and latency
+results. The local `q4` generator is documented in VARIANTS.
 
 ## Cache layout
 

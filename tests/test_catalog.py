@@ -87,10 +87,10 @@ def test_variant_capabilities_override_model_defaults():
 
 def test_q4f16_variants_are_defaults():
     for identifier, expected_f1 in (
-        ("gliner2.1-multi", 0.97),
-        ("nuner-zero", 0.71),
+        ("gliner2.1-multi", 0.8571428571428572),
+        ("nuner-zero", 1.0),
         ("nuner-zero-span", 1.0),
-        ("gliner-pii-multi", 1.0),
+        ("gliner-pii-multi", 0.9259259259259259),
     ):
         model = catalog.get(identifier)
         assert model is not None
@@ -99,7 +99,7 @@ def test_q4f16_variants_are_defaults():
         assert variant.role == "default"
         assert variant.quant == "q4f16"
         assert variant.parity is not None
-        assert variant.parity["f1"] == expected_f1
+        assert variant.parity["f1"] == pytest.approx(expected_f1)
         assert select_variant(model, "fp16").role == "quality"
 
 

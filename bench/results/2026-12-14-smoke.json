@@ -1,0 +1,886 @@
+{
+  "suite": "bench/suites/smoke.jsonl",
+  "generated_at": "2026-12-14T16:01:29+00:00",
+  "repeats": 3,
+  "environment": {
+    "python": "3.12.7",
+    "platform": "Linux-6.14.6-061406-generic-x86_64-with-glibc2.40",
+    "machine": "x86_64",
+    "onnxruntime": "1.22.1",
+    "numpy": "2.2.6",
+    "tokenizers": "0.22.1"
+  },
+  "models": {
+    "gliner2.5-multi@fp32": {
+      "model": "gliner2.5-multi",
+      "variant": "fp32",
+      "alias": "gliner2.5-multi@fp32",
+      "cases": 1,
+      "matched_cases": 1,
+      "known_issues": 0,
+      "metrics": {
+        "entities": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "relations": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "latency_ms": {
+        "runs": 3,
+        "p50": 149.7079870005109,
+        "p95": 4405.799314599972
+      },
+      "usage": {
+        "input_tokens": 56,
+        "output_tokens": 0,
+        "total_tokens": 56,
+        "estimated": true
+      },
+      "results": [
+        {
+          "id": "gliner2.5-entities-relations",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "Alice",
+                "label": "person"
+              },
+              {
+                "text": "Acme",
+                "label": "organization"
+              },
+              {
+                "text": "London",
+                "label": "location"
+              }
+            ],
+            "relations": [
+              {
+                "head": "Alice",
+                "tail": "Acme",
+                "label": "works_for"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Alice",
+                "label": "person",
+                "start": 0,
+                "end": 5,
+                "score": 0.9978805049574054
+              },
+              {
+                "text": "Acme",
+                "label": "organization",
+                "start": 15,
+                "end": 19,
+                "score": 0.9963233430597908
+              },
+              {
+                "text": "London",
+                "label": "location",
+                "start": 23,
+                "end": 29,
+                "score": 0.9992452847639703
+              }
+            ],
+            "relations": [
+              {
+                "head": {
+                  "text": "Alice",
+                  "label": "person"
+                },
+                "tail": {
+                  "text": "Acme",
+                  "label": "organization"
+                },
+                "label": "works_for",
+                "score": 0.9199282195041781
+              }
+            ],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "relations": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 41.516743999636674,
+          "known_issue": null
+        }
+      ]
+    },
+    "gliner2.1-multi@q4f16": {
+      "model": "gliner2.1-multi",
+      "variant": "q4f16",
+      "alias": "gliner2.1-multi@q4f16",
+      "cases": 1,
+      "matched_cases": 1,
+      "known_issues": 0,
+      "metrics": {
+        "entities": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "latency_ms": {
+        "runs": 3,
+        "p50": 89.6408850003354,
+        "p95": 1225.3368989996486
+      },
+      "usage": {
+        "input_tokens": 23,
+        "output_tokens": 0,
+        "total_tokens": 23,
+        "estimated": true
+      },
+      "results": [
+        {
+          "id": "gliner2.1-entities",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "Steve Jobs",
+                "label": "person"
+              },
+              {
+                "text": "Apple Inc.",
+                "label": "company"
+              },
+              {
+                "text": "Cupertino",
+                "label": "city"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Steve Jobs",
+                "label": "person",
+                "start": 0,
+                "end": 10,
+                "score": 0.9691801498546162
+              },
+              {
+                "text": "Apple Inc.",
+                "label": "company",
+                "start": 19,
+                "end": 29,
+                "score": 0.9171314563129582
+              },
+              {
+                "text": "Cupertino",
+                "label": "city",
+                "start": 33,
+                "end": 42,
+                "score": 0.7127941906159417
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 86.8149079997238,
+          "known_issue": null
+        }
+      ]
+    },
+    "nuner-zero@q4f16": {
+      "model": "nuner-zero",
+      "variant": "q4f16",
+      "alias": "nuner-zero@q4f16",
+      "cases": 1,
+      "matched_cases": 1,
+      "known_issues": 0,
+      "metrics": {
+        "entities": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "latency_ms": {
+        "runs": 3,
+        "p50": 257.59732400001667,
+        "p95": 2575.133582299895
+      },
+      "usage": {
+        "input_tokens": 16,
+        "output_tokens": 0,
+        "total_tokens": 16,
+        "estimated": true
+      },
+      "results": [
+        {
+          "id": "nuner-zero-entities",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "Alice",
+                "label": "person"
+              },
+              {
+                "text": "Acme",
+                "label": "organization"
+              },
+              {
+                "text": "London",
+                "label": "location"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Alice",
+                "label": "person",
+                "start": 0,
+                "end": 5,
+                "score": 0.9992131356238577
+              },
+              {
+                "text": "Acme",
+                "label": "organization",
+                "start": 15,
+                "end": 19,
+                "score": 0.9993810129111748
+              },
+              {
+                "text": "London",
+                "label": "location",
+                "start": 23,
+                "end": 29,
+                "score": 0.9999676147542245
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 252.3907690001579,
+          "known_issue": null
+        }
+      ]
+    },
+    "nuner-zero-span@q4f16": {
+      "model": "nuner-zero-span",
+      "variant": "q4f16",
+      "alias": "nuner-zero-span@q4f16",
+      "cases": 1,
+      "matched_cases": 1,
+      "known_issues": 0,
+      "metrics": {
+        "entities": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "latency_ms": {
+        "runs": 3,
+        "p50": 277.5022199994055,
+        "p95": 2757.458744099767
+      },
+      "usage": {
+        "input_tokens": 16,
+        "output_tokens": 0,
+        "total_tokens": 16,
+        "estimated": true
+      },
+      "results": [
+        {
+          "id": "nuner-zero-span-entities",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "Alice",
+                "label": "person"
+              },
+              {
+                "text": "Acme",
+                "label": "organization"
+              },
+              {
+                "text": "London",
+                "label": "location"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Alice",
+                "label": "person",
+                "start": 0,
+                "end": 5,
+                "score": 0.7724529137481269
+              },
+              {
+                "text": "Acme",
+                "label": "organization",
+                "start": 15,
+                "end": 19,
+                "score": 0.7840200782863536
+              },
+              {
+                "text": "London",
+                "label": "location",
+                "start": 23,
+                "end": 29,
+                "score": 0.8293176437737969
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 255.4024089995437,
+          "known_issue": null
+        }
+      ]
+    },
+    "gliner-biomed-small@fp32": {
+      "model": "gliner-biomed-small",
+      "variant": "fp32",
+      "alias": "gliner-biomed-small@fp32",
+      "cases": 1,
+      "matched_cases": 1,
+      "known_issues": 0,
+      "metrics": {
+        "entities": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "latency_ms": {
+        "runs": 3,
+        "p50": 11.642233000202395,
+        "p95": 1857.0303939995936
+      },
+      "usage": {
+        "input_tokens": 14,
+        "output_tokens": 0,
+        "total_tokens": 14,
+        "estimated": true
+      },
+      "results": [
+        {
+          "id": "biomed-entities",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "diabetes",
+                "label": "disease"
+              },
+              {
+                "text": "metformin",
+                "label": "drug"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "diabetes",
+                "label": "disease",
+                "start": 12,
+                "end": 20,
+                "score": 0.999521146641515
+              },
+              {
+                "text": "metformin",
+                "label": "drug",
+                "start": 31,
+                "end": 40,
+                "score": 0.9989476530441352
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 11.441816999649745,
+          "known_issue": null
+        }
+      ]
+    },
+    "gliner-pii-multi@q4f16": {
+      "model": "gliner-pii-multi",
+      "variant": "q4f16",
+      "alias": "gliner-pii-multi@q4f16",
+      "cases": 1,
+      "matched_cases": 1,
+      "known_issues": 0,
+      "metrics": {
+        "entities": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "latency_ms": {
+        "runs": 3,
+        "p50": 88.03626699955203,
+        "p95": 1390.9210230993265
+      },
+      "usage": {
+        "input_tokens": 24,
+        "output_tokens": 0,
+        "total_tokens": 24,
+        "estimated": true
+      },
+      "results": [
+        {
+          "id": "pii-entities",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "john@acme.com",
+                "label": "email"
+              },
+              {
+                "text": "+1 555 0100",
+                "label": "phone"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "john@acme.com",
+                "label": "email",
+                "start": 8,
+                "end": 21,
+                "score": 0.9702865592203301
+              },
+              {
+                "text": "+1 555 0100",
+                "label": "phone",
+                "start": 25,
+                "end": 36,
+                "score": 0.9970145535967803
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 88.03626699955203,
+          "known_issue": null
+        }
+      ]
+    },
+    "gliner2-base@fp32": {
+      "model": "gliner2-base",
+      "variant": "fp32",
+      "alias": "gliner2-base@fp32",
+      "cases": 1,
+      "matched_cases": 1,
+      "known_issues": 0,
+      "metrics": {
+        "entities": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "latency_ms": {
+        "runs": 3,
+        "p50": 32.790290999400895,
+        "p95": 2636.072232900005
+      },
+      "usage": {
+        "input_tokens": 31,
+        "output_tokens": 0,
+        "total_tokens": 31,
+        "estimated": true
+      },
+      "results": [
+        {
+          "id": "gliner2-entities",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "Steve Jobs",
+                "label": "person"
+              },
+              {
+                "text": "Apple Inc.",
+                "label": "company"
+              },
+              {
+                "text": "Cupertino",
+                "label": "city"
+              },
+              {
+                "text": "April 1, 1976",
+                "label": "date"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Steve Jobs",
+                "label": "person",
+                "start": 0,
+                "end": 10,
+                "score": 1.0
+              },
+              {
+                "text": "Apple Inc.",
+                "label": "company",
+                "start": 19,
+                "end": 29,
+                "score": 1.0
+              },
+              {
+                "text": "Cupertino",
+                "label": "city",
+                "start": 33,
+                "end": 42,
+                "score": 1.0
+              },
+              {
+                "text": "April 1, 1976",
+                "label": "date",
+                "start": 46,
+                "end": 59,
+                "score": 1.0
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 32.738476999838895,
+          "known_issue": null
+        }
+      ]
+    },
+    "gliner-x-large@fp32": {
+      "model": "gliner-x-large",
+      "variant": "fp32",
+      "alias": "gliner-x-large@fp32",
+      "cases": 1,
+      "matched_cases": 1,
+      "known_issues": 0,
+      "metrics": {
+        "entities": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "latency_ms": {
+        "runs": 3,
+        "p50": 58.41582500033837,
+        "p95": 1127.9714545999013
+      },
+      "usage": {
+        "input_tokens": 21,
+        "output_tokens": 0,
+        "total_tokens": 21,
+        "estimated": true
+      },
+      "results": [
+        {
+          "id": "gliner-x-entities",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "Steve Jobs",
+                "label": "person"
+              },
+              {
+                "text": "Apple Inc",
+                "label": "company"
+              },
+              {
+                "text": "Cupertino",
+                "label": "city"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Steve Jobs",
+                "label": "person",
+                "start": 0,
+                "end": 10,
+                "score": 0.7900922453061348
+              },
+              {
+                "text": "Apple Inc",
+                "label": "company",
+                "start": 19,
+                "end": 28,
+                "score": 0.7931816612690649
+              },
+              {
+                "text": "Cupertino",
+                "label": "city",
+                "start": 33,
+                "end": 42,
+                "score": 0.8236872590929821
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 58.35616099921026,
+          "known_issue": null
+        }
+      ]
+    },
+    "gliner-relex-large@fp32": {
+      "model": "gliner-relex-large",
+      "variant": "fp32",
+      "alias": "gliner-relex-large@fp32",
+      "cases": 1,
+      "matched_cases": 1,
+      "known_issues": 0,
+      "metrics": {
+        "entities": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "relations": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "latency_ms": {
+        "runs": 3,
+        "p50": 114.30275400016399,
+        "p95": 4096.146968099583
+      },
+      "usage": {
+        "input_tokens": 21,
+        "output_tokens": 0,
+        "total_tokens": 21,
+        "estimated": true
+      },
+      "results": [
+        {
+          "id": "relex-entities-relations",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "Alice",
+                "label": "person"
+              },
+              {
+                "text": "Acme",
+                "label": "organization"
+              },
+              {
+                "text": "London",
+                "label": "location"
+              }
+            ],
+            "relations": [
+              {
+                "head": "Alice",
+                "tail": "Acme",
+                "label": "works_for"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Alice",
+                "label": "person",
+                "start": 0,
+                "end": 5,
+                "score": 0.999984668454654
+              },
+              {
+                "text": "Acme",
+                "label": "organization",
+                "start": 15,
+                "end": 19,
+                "score": 0.9997103645630074
+              },
+              {
+                "text": "London",
+                "label": "location",
+                "start": 23,
+                "end": 29,
+                "score": 0.9992658368916232
+              }
+            ],
+            "relations": [
+              {
+                "head": {
+                  "text": "Alice",
+                  "label": "person"
+                },
+                "tail": {
+                  "text": "Acme",
+                  "label": "organization"
+                },
+                "label": "works_for",
+                "score": 0.999888245936853
+              }
+            ],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "relations": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 113.96985000010318,
+          "known_issue": null
+        }
+      ]
+    }
+  }
+}

@@ -55,13 +55,13 @@ zero-shot entity extraction.
 
 ## Evidence
 
-- `q4f16` is the default. On the small four-case gold set it has
-  **F1 0.97** vs **0.77** for `fp16` at threshold `0.5` (precision 0.94, recall
-  1.00).
-- `q4f16` finds more true spans than `fp16` on this set because the quantized
-  logits are calibrated differently; this is evidence of parity, not a promise
-  for every dataset.
-- `int8`/`uint8` are rejected: F1 0.25/0.32 on the same small set.
+- `q4f16` is the default. On the fixed 3-case quantization suite it matches
+  1/3 cases exactly and has **F1 0.857** vs **0.842** for `fp16` at threshold
+  `0.5` (precision 0.90, recall 0.818).
+- `q4f16` finds one more true entity than `fp16` on this suite; it also emits
+  one extra span. This is evidence of parity, not a promise for every dataset.
+- `int8`/`uint8` are rejected: F1 0.25/0.32 on an earlier small sweep.
+- Result file: `bench/results/2026-12-14-quant-gliner2.1-multi.json`.
 
 These are regression/parity checks, not a general-quality benchmark.
 See [Benchmarks](../BENCH.md) and [Variants](../VARIANTS.md).
@@ -76,7 +76,7 @@ per-label thresholds and suppresses overlapping spans.
 
 - No relations, records or attributes.
 - Max context is 384 tokens.
-- The four-case parity set is small; validate on your own data.
+- The three-case parity set is small; validate on your own data.
 - `int8`/`uint8` builds are intentionally not catalogued.
 
 ## Loading the model

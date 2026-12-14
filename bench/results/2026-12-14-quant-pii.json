@@ -1,0 +1,2759 @@
+{
+  "suite": "bench/suites/pii.jsonl",
+  "generated_at": "2026-12-14T16:02:29+00:00",
+  "repeats": 2,
+  "environment": {
+    "python": "3.12.7",
+    "platform": "Linux-6.14.6-061406-generic-x86_64-with-glibc2.40",
+    "machine": "x86_64",
+    "onnxruntime": "1.22.1",
+    "numpy": "2.2.6",
+    "tokenizers": "0.22.1"
+  },
+  "models": {
+    "gliner-pii-multi@q4f16": {
+      "model": "gliner-pii-multi",
+      "variant": "q4f16",
+      "alias": "gliner-pii-multi@q4f16",
+      "cases": 15,
+      "matched_cases": 13,
+      "known_issues": 0,
+      "metrics": {
+        "entities": {
+          "tp": 25,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.9259259259259259,
+          "recall": 0.9259259259259259,
+          "f1": 0.9259259259259259
+        }
+      },
+      "latency_ms": {
+        "runs": 30,
+        "p50": 85.81108299995321,
+        "p95": 100.90649499989013
+      },
+      "usage": {
+        "input_tokens": 369,
+        "output_tokens": 0,
+        "total_tokens": 369,
+        "estimated": true
+      },
+      "results": [
+        {
+          "id": "pii-1",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "+1 555 0100",
+                "label": "phone"
+              },
+              {
+                "text": "john@acme.com",
+                "label": "email"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "john@acme.com",
+                "label": "email",
+                "start": 8,
+                "end": 21,
+                "score": 0.9702865592203301
+              },
+              {
+                "text": "+1 555 0100",
+                "label": "phone",
+                "start": 25,
+                "end": 36,
+                "score": 0.9970145535967803
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 88.99074600049062,
+          "known_issue": null
+        },
+        {
+          "id": "pii-2",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "555-123-4567",
+                "label": "phone"
+              },
+              {
+                "text": "Jane Doe",
+                "label": "person"
+              },
+              {
+                "text": "jane.doe@example.org",
+                "label": "email"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Jane Doe",
+                "label": "person",
+                "start": 11,
+                "end": 19,
+                "score": 0.9977631720820943
+              },
+              {
+                "text": "jane.doe@example.org",
+                "label": "email",
+                "start": 27,
+                "end": 47,
+                "score": 0.9967334915965115
+              },
+              {
+                "text": "555-123-4567",
+                "label": "phone",
+                "start": 55,
+                "end": 67,
+                "score": 0.9977824932709136
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 98.52448099991307,
+          "known_issue": null
+        },
+        {
+          "id": "pii-3",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "12 Baker Street, London",
+                "label": "address"
+              },
+              {
+                "text": "Alice Smith",
+                "label": "person"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Alice Smith",
+                "label": "person",
+                "start": 0,
+                "end": 11,
+                "score": 0.9975640576965887
+              },
+              {
+                "text": "12 Baker Street, London",
+                "label": "address",
+                "start": 21,
+                "end": 44,
+                "score": 0.9681481369892971
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 83.87976799986063,
+          "known_issue": null
+        },
+        {
+          "id": "pii-4",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "+34 600 123 456",
+                "label": "phone"
+              },
+              {
+                "text": "María García",
+                "label": "person"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "María García",
+                "label": "person",
+                "start": 12,
+                "end": 24,
+                "score": 0.9978812652392879
+              },
+              {
+                "text": "+34 600 123 456",
+                "label": "phone",
+                "start": 28,
+                "end": 43,
+                "score": 0.9952906688017206
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 84.75952699973277,
+          "known_issue": null
+        },
+        {
+          "id": "pii-5",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "GB82WEST12345698765432",
+                "label": "iban"
+              },
+              {
+                "text": "John",
+                "label": "person"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "John",
+                "label": "person",
+                "start": 0,
+                "end": 4,
+                "score": 0.9929221709558197
+              },
+              {
+                "text": "GB82WEST12345698765432",
+                "label": "iban",
+                "start": 15,
+                "end": 37,
+                "score": 0.9921117034230574
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 85.57993900012661,
+          "known_issue": null
+        },
+        {
+          "id": "pii-6",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "support@example.com",
+                "label": "email"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "support@example.com",
+                "label": "email",
+                "start": 6,
+                "end": 25,
+                "score": 0.9685666902819916
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 80.99692999985564,
+          "known_issue": null
+        },
+        {
+          "id": "pii-7",
+          "matched": false,
+          "expected": {
+            "entities": [
+              {
+                "text": "+48 512 345 678",
+                "label": "phone"
+              },
+              {
+                "text": "Anna Nowak",
+                "label": "person"
+              },
+              {
+                "text": "anna.nowak@example.pl",
+                "label": "email"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Dr. Anna Nowak",
+                "label": "person",
+                "start": 0,
+                "end": 14,
+                "score": 0.9903938055686572
+              },
+              {
+                "text": "+48 512 345 678",
+                "label": "phone",
+                "start": 22,
+                "end": 37,
+                "score": 0.9978743896311854
+              },
+              {
+                "text": "anna.nowak@example.pl",
+                "label": "email",
+                "start": 45,
+                "end": 66,
+                "score": 0.996997327606285
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 2,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "f1": 0.6666666666666666
+            }
+          },
+          "latency_ms": 99.39428300003783,
+          "known_issue": null
+        },
+        {
+          "id": "pii-8",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "221B Baker Street, London NW1 6XE",
+                "label": "address"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "221B Baker Street, London NW1 6XE",
+                "label": "address",
+                "start": 19,
+                "end": 52,
+                "score": 0.9629948256256847
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 86.04222699977981,
+          "known_issue": null
+        },
+        {
+          "id": "pii-9",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "12/04/1985",
+                "label": "date"
+              },
+              {
+                "text": "Robert Johnson",
+                "label": "person"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Robert Johnson",
+                "label": "person",
+                "start": 0,
+                "end": 14,
+                "score": 0.9971581876867309
+              },
+              {
+                "text": "12/04/1985",
+                "label": "date",
+                "start": 27,
+                "end": 37,
+                "score": 0.9132718408110064
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 84.85293099965929,
+          "known_issue": null
+        },
+        {
+          "id": "pii-10",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "+1 (555) 010-9999",
+                "label": "phone"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "+1 (555) 010-9999",
+                "label": "phone",
+                "start": 12,
+                "end": 29,
+                "score": 0.9685641568917348
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 85.29611300036777,
+          "known_issue": null
+        },
+        {
+          "id": "pii-11",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "X1234567",
+                "label": "passport"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "X1234567",
+                "label": "passport",
+                "start": 23,
+                "end": 31,
+                "score": 0.6177477103759347
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 80.26831500046683,
+          "known_issue": null
+        },
+        {
+          "id": "pii-12",
+          "matched": false,
+          "expected": {
+            "entities": [
+              {
+                "text": "12345678Z",
+                "label": "id"
+              },
+              {
+                "text": "Carlos Ruiz",
+                "label": "person"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Carlos Ruiz",
+                "label": "person",
+                "start": 0,
+                "end": 11,
+                "score": 0.9937914685519227
+              },
+              {
+                "text": "DNI 12345678Z",
+                "label": "id",
+                "start": 13,
+                "end": 26,
+                "score": 0.8280290097239941
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.5,
+              "recall": 0.5,
+              "f1": 0.5
+            }
+          },
+          "latency_ms": 83.27627200014831,
+          "known_issue": null
+        },
+        {
+          "id": "pii-13",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "info@example.com",
+                "label": "email"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "info@example.com",
+                "label": "email",
+                "start": 35,
+                "end": 51,
+                "score": 0.9959974300419968
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 90.62498200000846,
+          "known_issue": null
+        },
+        {
+          "id": "pii-14",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "5th Avenue 100, New York",
+                "label": "address"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "5th Avenue 100, New York",
+                "label": "address",
+                "start": 17,
+                "end": 41,
+                "score": 0.9709904929948016
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 83.82410600006551,
+          "known_issue": null
+        },
+        {
+          "id": "pii-15",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "+34 910 000 111",
+                "label": "phone"
+              },
+              {
+                "text": "Laura Pérez",
+                "label": "person"
+              },
+              {
+                "text": "laura.perez@empresa.es",
+                "label": "email"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Laura Pérez",
+                "label": "person",
+                "start": 9,
+                "end": 20,
+                "score": 0.9976988576309014
+              },
+              {
+                "text": "laura.perez@empresa.es",
+                "label": "email",
+                "start": 22,
+                "end": 44,
+                "score": 0.9936831156401049
+              },
+              {
+                "text": "+34 910 000 111",
+                "label": "phone",
+                "start": 46,
+                "end": 61,
+                "score": 0.994466538590601
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 97.72420999979659,
+          "known_issue": null
+        }
+      ]
+    },
+    "gliner-pii-multi@fp16": {
+      "model": "gliner-pii-multi",
+      "variant": "fp16",
+      "alias": "gliner-pii-multi@fp16",
+      "cases": 15,
+      "matched_cases": 13,
+      "known_issues": 0,
+      "metrics": {
+        "entities": {
+          "tp": 25,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.9259259259259259,
+          "recall": 0.9259259259259259,
+          "f1": 0.9259259259259259
+        }
+      },
+      "latency_ms": {
+        "runs": 30,
+        "p50": 98.11511599946243,
+        "p95": 116.96123154993072
+      },
+      "usage": {
+        "input_tokens": 369,
+        "output_tokens": 0,
+        "total_tokens": 369,
+        "estimated": true
+      },
+      "results": [
+        {
+          "id": "pii-1",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "+1 555 0100",
+                "label": "phone"
+              },
+              {
+                "text": "john@acme.com",
+                "label": "email"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "john@acme.com",
+                "label": "email",
+                "start": 8,
+                "end": 21,
+                "score": 0.9945426201488334
+              },
+              {
+                "text": "+1 555 0100",
+                "label": "phone",
+                "start": 25,
+                "end": 36,
+                "score": 0.9995597753671107
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 103.31786299957457,
+          "known_issue": null
+        },
+        {
+          "id": "pii-2",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "555-123-4567",
+                "label": "phone"
+              },
+              {
+                "text": "Jane Doe",
+                "label": "person"
+              },
+              {
+                "text": "jane.doe@example.org",
+                "label": "email"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Jane Doe",
+                "label": "person",
+                "start": 11,
+                "end": 19,
+                "score": 0.9998672544650369
+              },
+              {
+                "text": "jane.doe@example.org",
+                "label": "email",
+                "start": 27,
+                "end": 47,
+                "score": 0.999792630633007
+              },
+              {
+                "text": "555-123-4567",
+                "label": "phone",
+                "start": 55,
+                "end": 67,
+                "score": 0.9997093715300724
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 110.75522200007981,
+          "known_issue": null
+        },
+        {
+          "id": "pii-3",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "12 Baker Street, London",
+                "label": "address"
+              },
+              {
+                "text": "Alice Smith",
+                "label": "person"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Alice Smith",
+                "label": "person",
+                "start": 0,
+                "end": 11,
+                "score": 0.9997594894780969
+              },
+              {
+                "text": "12 Baker Street, London",
+                "label": "address",
+                "start": 21,
+                "end": 44,
+                "score": 0.986488345063265
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 96.45076399920072,
+          "known_issue": null
+        },
+        {
+          "id": "pii-4",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "+34 600 123 456",
+                "label": "phone"
+              },
+              {
+                "text": "María García",
+                "label": "person"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "María García",
+                "label": "person",
+                "start": 12,
+                "end": 24,
+                "score": 0.9998645053153484
+              },
+              {
+                "text": "+34 600 123 456",
+                "label": "phone",
+                "start": 28,
+                "end": 43,
+                "score": 0.9986521494411496
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 97.00435099966853,
+          "known_issue": null
+        },
+        {
+          "id": "pii-5",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "GB82WEST12345698765432",
+                "label": "iban"
+              },
+              {
+                "text": "John",
+                "label": "person"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "John",
+                "label": "person",
+                "start": 0,
+                "end": 4,
+                "score": 0.9986604765391482
+              },
+              {
+                "text": "GB82WEST12345698765432",
+                "label": "iban",
+                "start": 15,
+                "end": 37,
+                "score": 0.9987506262347952
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 97.22307399988495,
+          "known_issue": null
+        },
+        {
+          "id": "pii-6",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "support@example.com",
+                "label": "email"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "support@example.com",
+                "label": "email",
+                "start": 6,
+                "end": 25,
+                "score": 0.994524663203302
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 93.5236810000788,
+          "known_issue": null
+        },
+        {
+          "id": "pii-7",
+          "matched": false,
+          "expected": {
+            "entities": [
+              {
+                "text": "+48 512 345 678",
+                "label": "phone"
+              },
+              {
+                "text": "Anna Nowak",
+                "label": "person"
+              },
+              {
+                "text": "anna.nowak@example.pl",
+                "label": "email"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Dr. Anna Nowak",
+                "label": "person",
+                "start": 0,
+                "end": 14,
+                "score": 0.9992261672207573
+              },
+              {
+                "text": "+48 512 345 678",
+                "label": "phone",
+                "start": 22,
+                "end": 37,
+                "score": 0.9998062634651872
+              },
+              {
+                "text": "anna.nowak@example.pl",
+                "label": "email",
+                "start": 45,
+                "end": 66,
+                "score": 0.9999151451125607
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 2,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "f1": 0.6666666666666666
+            }
+          },
+          "latency_ms": 112.48347799937619,
+          "known_issue": null
+        },
+        {
+          "id": "pii-8",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "221B Baker Street, London NW1 6XE",
+                "label": "address"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "221B Baker Street, London NW1 6XE",
+                "label": "address",
+                "start": 19,
+                "end": 52,
+                "score": 0.9892532853912354
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 97.30539300016972,
+          "known_issue": null
+        },
+        {
+          "id": "pii-9",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "12/04/1985",
+                "label": "date"
+              },
+              {
+                "text": "Robert Johnson",
+                "label": "person"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Robert Johnson",
+                "label": "person",
+                "start": 0,
+                "end": 14,
+                "score": 0.9998334303095083
+              },
+              {
+                "text": "12/04/1985",
+                "label": "date",
+                "start": 27,
+                "end": 37,
+                "score": 0.970476877079557
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 96.55906299940398,
+          "known_issue": null
+        },
+        {
+          "id": "pii-10",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "+1 (555) 010-9999",
+                "label": "phone"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "+1 (555) 010-9999",
+                "label": "phone",
+                "start": 12,
+                "end": 29,
+                "score": 0.9943488656360179
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 97.43279899976187,
+          "known_issue": null
+        },
+        {
+          "id": "pii-11",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "X1234567",
+                "label": "passport"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "X1234567",
+                "label": "passport",
+                "start": 23,
+                "end": 31,
+                "score": 0.8864470018133104
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 92.70292400015023,
+          "known_issue": null
+        },
+        {
+          "id": "pii-12",
+          "matched": false,
+          "expected": {
+            "entities": [
+              {
+                "text": "12345678Z",
+                "label": "id"
+              },
+              {
+                "text": "Carlos Ruiz",
+                "label": "person"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Carlos Ruiz",
+                "label": "person",
+                "start": 0,
+                "end": 11,
+                "score": 0.9997504003085637
+              },
+              {
+                "text": "DNI 12345678Z",
+                "label": "id",
+                "start": 13,
+                "end": 26,
+                "score": 0.8007462908474712
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.5,
+              "recall": 0.5,
+              "f1": 0.5
+            }
+          },
+          "latency_ms": 95.43215599933319,
+          "known_issue": null
+        },
+        {
+          "id": "pii-13",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "info@example.com",
+                "label": "email"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "info@example.com",
+                "label": "email",
+                "start": 35,
+                "end": 51,
+                "score": 0.9992065752502497
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 102.62334599974565,
+          "known_issue": null
+        },
+        {
+          "id": "pii-14",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "5th Avenue 100, New York",
+                "label": "address"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "5th Avenue 100, New York",
+                "label": "address",
+                "start": 17,
+                "end": 41,
+                "score": 0.9889009551655307
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 96.20204799921339,
+          "known_issue": null
+        },
+        {
+          "id": "pii-15",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "+34 910 000 111",
+                "label": "phone"
+              },
+              {
+                "text": "Laura Pérez",
+                "label": "person"
+              },
+              {
+                "text": "laura.perez@empresa.es",
+                "label": "email"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Laura Pérez",
+                "label": "person",
+                "start": 9,
+                "end": 20,
+                "score": 0.9998646136710501
+              },
+              {
+                "text": "laura.perez@empresa.es",
+                "label": "email",
+                "start": 22,
+                "end": 44,
+                "score": 0.9993179467481205
+              },
+              {
+                "text": "+34 910 000 111",
+                "label": "phone",
+                "start": 46,
+                "end": 61,
+                "score": 0.9994523229086396
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 109.43409999981668,
+          "known_issue": null
+        }
+      ]
+    },
+    "gliner-pii-multi@q8emb4": {
+      "model": "gliner-pii-multi",
+      "variant": "q8emb4",
+      "alias": "gliner-pii-multi@q8emb4",
+      "cases": 15,
+      "matched_cases": 13,
+      "known_issues": 0,
+      "metrics": {
+        "entities": {
+          "tp": 25,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.9259259259259259,
+          "recall": 0.9259259259259259,
+          "f1": 0.9259259259259259
+        }
+      },
+      "latency_ms": {
+        "runs": 30,
+        "p50": 20.72710050015303,
+        "p95": 32.01772520023951
+      },
+      "usage": {
+        "input_tokens": 369,
+        "output_tokens": 0,
+        "total_tokens": 369,
+        "estimated": true
+      },
+      "results": [
+        {
+          "id": "pii-1",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "+1 555 0100",
+                "label": "phone"
+              },
+              {
+                "text": "john@acme.com",
+                "label": "email"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "john@acme.com",
+                "label": "email",
+                "start": 8,
+                "end": 21,
+                "score": 0.9942876046296439
+              },
+              {
+                "text": "+1 555 0100",
+                "label": "phone",
+                "start": 25,
+                "end": 36,
+                "score": 0.9995431378653478
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 22.55427599993709,
+          "known_issue": null
+        },
+        {
+          "id": "pii-2",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "555-123-4567",
+                "label": "phone"
+              },
+              {
+                "text": "Jane Doe",
+                "label": "person"
+              },
+              {
+                "text": "jane.doe@example.org",
+                "label": "email"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Jane Doe",
+                "label": "person",
+                "start": 11,
+                "end": 19,
+                "score": 0.9998171272047514
+              },
+              {
+                "text": "jane.doe@example.org",
+                "label": "email",
+                "start": 27,
+                "end": 47,
+                "score": 0.9996156426946047
+              },
+              {
+                "text": "555-123-4567",
+                "label": "phone",
+                "start": 55,
+                "end": 67,
+                "score": 0.9997199372551684
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 31.07150600044406,
+          "known_issue": null
+        },
+        {
+          "id": "pii-3",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "12 Baker Street, London",
+                "label": "address"
+              },
+              {
+                "text": "Alice Smith",
+                "label": "person"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Alice Smith",
+                "label": "person",
+                "start": 0,
+                "end": 11,
+                "score": 0.9996326132966025
+              },
+              {
+                "text": "12 Baker Street, London",
+                "label": "address",
+                "start": 21,
+                "end": 44,
+                "score": 0.9870487922404784
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 18.91778000026534,
+          "known_issue": null
+        },
+        {
+          "id": "pii-4",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "+34 600 123 456",
+                "label": "phone"
+              },
+              {
+                "text": "María García",
+                "label": "person"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "María García",
+                "label": "person",
+                "start": 12,
+                "end": 24,
+                "score": 0.9998948853375997
+              },
+              {
+                "text": "+34 600 123 456",
+                "label": "phone",
+                "start": 28,
+                "end": 43,
+                "score": 0.9984535539711699
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 19.980248999672767,
+          "known_issue": null
+        },
+        {
+          "id": "pii-5",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "GB82WEST12345698765432",
+                "label": "iban"
+              },
+              {
+                "text": "John",
+                "label": "person"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "John",
+                "label": "person",
+                "start": 0,
+                "end": 4,
+                "score": 0.9986537556493921
+              },
+              {
+                "text": "GB82WEST12345698765432",
+                "label": "iban",
+                "start": 15,
+                "end": 37,
+                "score": 0.9990686844143791
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 20.64771599998494,
+          "known_issue": null
+        },
+        {
+          "id": "pii-6",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "support@example.com",
+                "label": "email"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "support@example.com",
+                "label": "email",
+                "start": 6,
+                "end": 25,
+                "score": 0.9938236043172475
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 17.586177999874053,
+          "known_issue": null
+        },
+        {
+          "id": "pii-7",
+          "matched": false,
+          "expected": {
+            "entities": [
+              {
+                "text": "+48 512 345 678",
+                "label": "phone"
+              },
+              {
+                "text": "Anna Nowak",
+                "label": "person"
+              },
+              {
+                "text": "anna.nowak@example.pl",
+                "label": "email"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Dr. Anna Nowak",
+                "label": "person",
+                "start": 0,
+                "end": 14,
+                "score": 0.9993348985457717
+              },
+              {
+                "text": "+48 512 345 678",
+                "label": "phone",
+                "start": 22,
+                "end": 37,
+                "score": 0.9998031677464974
+              },
+              {
+                "text": "anna.nowak@example.pl",
+                "label": "email",
+                "start": 45,
+                "end": 66,
+                "score": 0.9999157519948414
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 2,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "f1": 0.6666666666666666
+            }
+          },
+          "latency_ms": 31.48413500002789,
+          "known_issue": null
+        },
+        {
+          "id": "pii-8",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "221B Baker Street, London NW1 6XE",
+                "label": "address"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "221B Baker Street, London NW1 6XE",
+                "label": "address",
+                "start": 19,
+                "end": 52,
+                "score": 0.9854553198491882
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 20.84646699950099,
+          "known_issue": null
+        },
+        {
+          "id": "pii-9",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "12/04/1985",
+                "label": "date"
+              },
+              {
+                "text": "Robert Johnson",
+                "label": "person"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Robert Johnson",
+                "label": "person",
+                "start": 0,
+                "end": 14,
+                "score": 0.9998449426854777
+              },
+              {
+                "text": "12/04/1985",
+                "label": "date",
+                "start": 27,
+                "end": 37,
+                "score": 0.9715341461031428
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 19.804783000836323,
+          "known_issue": null
+        },
+        {
+          "id": "pii-10",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "+1 (555) 010-9999",
+                "label": "phone"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "+1 (555) 010-9999",
+                "label": "phone",
+                "start": 12,
+                "end": 29,
+                "score": 0.9938471740997179
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 20.47400599985849,
+          "known_issue": null
+        },
+        {
+          "id": "pii-11",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "X1234567",
+                "label": "passport"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "X1234567",
+                "label": "passport",
+                "start": 23,
+                "end": 31,
+                "score": 0.8903916186691432
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 16.37446099994122,
+          "known_issue": null
+        },
+        {
+          "id": "pii-12",
+          "matched": false,
+          "expected": {
+            "entities": [
+              {
+                "text": "12345678Z",
+                "label": "id"
+              },
+              {
+                "text": "Carlos Ruiz",
+                "label": "person"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Carlos Ruiz",
+                "label": "person",
+                "start": 0,
+                "end": 11,
+                "score": 0.9997195864465218
+              },
+              {
+                "text": "DNI 12345678Z",
+                "label": "id",
+                "start": 13,
+                "end": 26,
+                "score": 0.8493645371633919
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.5,
+              "recall": 0.5,
+              "f1": 0.5
+            }
+          },
+          "latency_ms": 18.702229999689735,
+          "known_issue": null
+        },
+        {
+          "id": "pii-13",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "info@example.com",
+                "label": "email"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "info@example.com",
+                "label": "email",
+                "start": 35,
+                "end": 51,
+                "score": 0.9990167356794674
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 25.17153899952973,
+          "known_issue": null
+        },
+        {
+          "id": "pii-14",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "5th Avenue 100, New York",
+                "label": "address"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "5th Avenue 100, New York",
+                "label": "address",
+                "start": 17,
+                "end": 41,
+                "score": 0.9887813977263008
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 20.082218999959878,
+          "known_issue": null
+        },
+        {
+          "id": "pii-15",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "+34 910 000 111",
+                "label": "phone"
+              },
+              {
+                "text": "Laura Pérez",
+                "label": "person"
+              },
+              {
+                "text": "laura.perez@empresa.es",
+                "label": "email"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Laura Pérez",
+                "label": "person",
+                "start": 9,
+                "end": 20,
+                "score": 0.9998831880828685
+              },
+              {
+                "text": "laura.perez@empresa.es",
+                "label": "email",
+                "start": 22,
+                "end": 44,
+                "score": 0.9992432827132822
+              },
+              {
+                "text": "+34 910 000 111",
+                "label": "phone",
+                "start": 46,
+                "end": 61,
+                "score": 0.9994078546873999
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 30.545953000000736,
+          "known_issue": null
+        }
+      ]
+    },
+    "gliner-pii-multi@int8": {
+      "model": "gliner-pii-multi",
+      "variant": "int8",
+      "alias": "gliner-pii-multi@int8",
+      "cases": 15,
+      "matched_cases": 2,
+      "known_issues": 0,
+      "metrics": {
+        "entities": {
+          "tp": 9,
+          "fp": 1,
+          "fn": 18,
+          "precision": 0.9,
+          "recall": 0.3333333333333333,
+          "f1": 0.48648648648648646
+        }
+      },
+      "latency_ms": {
+        "runs": 30,
+        "p50": 14.06685150004705,
+        "p95": 19.583336999721723
+      },
+      "usage": {
+        "input_tokens": 369,
+        "output_tokens": 0,
+        "total_tokens": 369,
+        "estimated": true
+      },
+      "results": [
+        {
+          "id": "pii-1",
+          "matched": false,
+          "expected": {
+            "entities": [
+              {
+                "text": "+1 555 0100",
+                "label": "phone"
+              },
+              {
+                "text": "john@acme.com",
+                "label": "email"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "john@acme.com",
+                "label": "email",
+                "start": 8,
+                "end": 21,
+                "score": 0.5483349044806908
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666
+            }
+          },
+          "latency_ms": 15.205551999315503,
+          "known_issue": null
+        },
+        {
+          "id": "pii-2",
+          "matched": false,
+          "expected": {
+            "entities": [
+              {
+                "text": "555-123-4567",
+                "label": "phone"
+              },
+              {
+                "text": "Jane Doe",
+                "label": "person"
+              },
+              {
+                "text": "jane.doe@example.org",
+                "label": "email"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Jane Doe",
+                "label": "person",
+                "start": 11,
+                "end": 19,
+                "score": 0.5112564781900666
+              },
+              {
+                "text": "jane.doe@example.org",
+                "label": "email",
+                "start": 27,
+                "end": 47,
+                "score": 0.530968811362442
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "f1": 0.8
+            }
+          },
+          "latency_ms": 19.19164999981149,
+          "known_issue": null
+        },
+        {
+          "id": "pii-3",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "12 Baker Street, London",
+                "label": "address"
+              },
+              {
+                "text": "Alice Smith",
+                "label": "person"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Alice Smith",
+                "label": "person",
+                "start": 0,
+                "end": 11,
+                "score": 0.601892348211382
+              },
+              {
+                "text": "12 Baker Street, London",
+                "label": "address",
+                "start": 21,
+                "end": 44,
+                "score": 0.5552444334919041
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 13.362130999666988,
+          "known_issue": null
+        },
+        {
+          "id": "pii-4",
+          "matched": true,
+          "expected": {
+            "entities": [
+              {
+                "text": "+34 600 123 456",
+                "label": "phone"
+              },
+              {
+                "text": "María García",
+                "label": "person"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "María García",
+                "label": "person",
+                "start": 12,
+                "end": 24,
+                "score": 0.6414790373348865
+              },
+              {
+                "text": "+34 600 123 456",
+                "label": "phone",
+                "start": 28,
+                "end": 43,
+                "score": 0.5457760606620708
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "latency_ms": 14.30618799986405,
+          "known_issue": null
+        },
+        {
+          "id": "pii-5",
+          "matched": false,
+          "expected": {
+            "entities": [
+              {
+                "text": "GB82WEST12345698765432",
+                "label": "iban"
+              },
+              {
+                "text": "John",
+                "label": "person"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "latency_ms": 13.859255000170378,
+          "known_issue": null
+        },
+        {
+          "id": "pii-6",
+          "matched": false,
+          "expected": {
+            "entities": [
+              {
+                "text": "support@example.com",
+                "label": "email"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "latency_ms": 12.362772000415134,
+          "known_issue": null
+        },
+        {
+          "id": "pii-7",
+          "matched": false,
+          "expected": {
+            "entities": [
+              {
+                "text": "+48 512 345 678",
+                "label": "phone"
+              },
+              {
+                "text": "Anna Nowak",
+                "label": "person"
+              },
+              {
+                "text": "anna.nowak@example.pl",
+                "label": "email"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Dr. Anna Nowak",
+                "label": "person",
+                "start": 0,
+                "end": 14,
+                "score": 0.5670199467381973
+              },
+              {
+                "text": "+48 512 345 678",
+                "label": "phone",
+                "start": 22,
+                "end": 37,
+                "score": 0.5281253658736634
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 2,
+              "precision": 0.5,
+              "recall": 0.3333333333333333,
+              "f1": 0.4
+            }
+          },
+          "latency_ms": 19.31198799957201,
+          "known_issue": null
+        },
+        {
+          "id": "pii-8",
+          "matched": false,
+          "expected": {
+            "entities": [
+              {
+                "text": "221B Baker Street, London NW1 6XE",
+                "label": "address"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "latency_ms": 14.37340999927983,
+          "known_issue": null
+        },
+        {
+          "id": "pii-9",
+          "matched": false,
+          "expected": {
+            "entities": [
+              {
+                "text": "12/04/1985",
+                "label": "date"
+              },
+              {
+                "text": "Robert Johnson",
+                "label": "person"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "latency_ms": 13.068727999780094,
+          "known_issue": null
+        },
+        {
+          "id": "pii-10",
+          "matched": false,
+          "expected": {
+            "entities": [
+              {
+                "text": "+1 (555) 010-9999",
+                "label": "phone"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "latency_ms": 13.200237000091875,
+          "known_issue": null
+        },
+        {
+          "id": "pii-11",
+          "matched": false,
+          "expected": {
+            "entities": [
+              {
+                "text": "X1234567",
+                "label": "passport"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "latency_ms": 11.283585999990464,
+          "known_issue": null
+        },
+        {
+          "id": "pii-12",
+          "matched": false,
+          "expected": {
+            "entities": [
+              {
+                "text": "12345678Z",
+                "label": "id"
+              },
+              {
+                "text": "Carlos Ruiz",
+                "label": "person"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [
+              {
+                "text": "Carlos Ruiz",
+                "label": "person",
+                "start": 0,
+                "end": 11,
+                "score": 0.5710183485521748
+              }
+            ],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666
+            }
+          },
+          "latency_ms": 12.522232000264921,
+          "known_issue": null
+        },
+        {
+          "id": "pii-13",
+          "matched": false,
+          "expected": {
+            "entities": [
+              {
+                "text": "info@example.com",
+                "label": "email"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "latency_ms": 15.275413000381377,
+          "known_issue": null
+        },
+        {
+          "id": "pii-14",
+          "matched": false,
+          "expected": {
+            "entities": [
+              {
+                "text": "5th Avenue 100, New York",
+                "label": "address"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "latency_ms": 12.67180400009238,
+          "known_issue": null
+        },
+        {
+          "id": "pii-15",
+          "matched": false,
+          "expected": {
+            "entities": [
+              {
+                "text": "+34 910 000 111",
+                "label": "phone"
+              },
+              {
+                "text": "Laura Pérez",
+                "label": "person"
+              },
+              {
+                "text": "laura.perez@empresa.es",
+                "label": "email"
+              }
+            ]
+          },
+          "actual": {
+            "entities": [],
+            "relations": [],
+            "records": []
+          },
+          "metrics": {
+            "entities": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 3,
+              "precision": 1.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "latency_ms": 17.956005000087316,
+          "known_issue": null
+        }
+      ]
+    }
+  }
+}

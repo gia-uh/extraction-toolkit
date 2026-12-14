@@ -47,7 +47,8 @@ required.
   there is no public pinned build.
 - No gold F1 suite yet.
 
-These are regression/parity checks, not a general-quality benchmark.
+The fixed smoke suite in `bench/results/2026-12-14-smoke.json` matches 1/1 for this model. These are
+regression/parity checks, not a general-quality benchmark.
 See [Benchmarks](../BENCH.md) and [Variants](../VARIANTS.md).
 
 ## Contract notes
