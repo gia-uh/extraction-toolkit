@@ -110,5 +110,7 @@ xtk extract --model gliner-x-large \
 ## Provenance
 
 Fused ONNX export from
-`piotrekwitek/gliner-x-large-v0.5-onnx`; tokenizer and `gliner_config.json`
-come from `knowledgator/gliner-x-large-v0.5` (CC BY-NC-SA 4.0).
+`piotrekwitek/gliner-x-large-v0.5-onnx`, which has no explicit license card;
+the tokenizer and `gliner_config.json` come from
+`knowledgator/gliner-x-large-v0.5` (**CC BY-NC-SA 4.0, non-commercial**).
+Weights are not bundled.

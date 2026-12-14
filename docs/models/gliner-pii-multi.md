@@ -8,7 +8,7 @@
 - **Parameters:** ~300M
 - **Languages:** multi
 - **Max context:** 384 tokens
-- **License:** See upstream; base PII checkpoint and q8emb4 conversion are Apache-2.0.
+- **License:** Apache-2.0 base checkpoint; the onnx-community export has no explicit license card; the q8emb4 conversion declares Apache-2.0.
 
 GLiNER PII multi is a multilingual PII span model. Labels are
 caller-defined; the catalog ships `fp16`, `q4f16` and a `q8emb4` edge build.

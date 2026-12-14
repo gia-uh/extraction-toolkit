@@ -29,6 +29,14 @@ def test_mkdocs_nav_targets_exist():
     assert not missing, missing
 
 
+def test_license_guide_exists_and_flags_noncommercial_model():
+    text = (ROOT / "docs" / "LICENSES.md").read_text(encoding="utf-8")
+    assert "GLiNER-X" in text
+    assert "CC BY-NC-SA 4.0" in text
+    assert "non-commercial" in text.lower()
+    assert "weights are not bundled" in text.lower()
+
+
 def test_readme_points_to_repository():
     text = (ROOT / "README.md").read_text(encoding="utf-8")
     assert "github.matcom.uh.cu/gia-uh/extraction-toolkit" in text

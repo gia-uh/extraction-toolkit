@@ -116,6 +116,7 @@ xtk extract --model gliner2.1-multi \
 
 ## Provenance
 
-ONNX export from `onnx-community/gliner_multi-v2.1`; the
-base GLiNER 2.1 checkpoint is Apache-2.0. The `q4f16` file is the upstream
+ONNX export from `onnx-community/gliner_multi-v2.1`, which has no explicit
+license card; the base GLiNER 2.1 checkpoint (`urchade/gliner_multi-v2.1`) is
+Apache-2.0. Weights are not bundled. The `q4f16` file is the upstream
 weight-only block quantization.

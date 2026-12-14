@@ -8,7 +8,7 @@
 - **Parameters:** 287M
 - **Languages:** multi
 - **Max context:** 512 tokens
-- **License:** Apache-2.0
+- **License:** Apache-2.0 (upstream; local export)
 
 GLiNER 2.5 multi is the generalist schema-aware export used for
 entities, relations and schema-first records. It is a **local** `mininvox`
@@ -137,6 +137,7 @@ xtk extract --model gliner2.5-multi \
 
 ## Provenance
 
-Local `mininvox` export. The upstream GLiNER 2.5 checkpoint is
-Apache-2.0; see the [variants guide](../VARIANTS.md) for local preparation and
-the distinction between catalog and cached-only builds.
+Local `mininvox` export. The upstream `fastino/gliner2.5-multi-v1` checkpoint
+is Apache-2.0. Weights are not bundled, and this export is local-only; see
+[Variants and quantization](../VARIANTS.md) for local preparation and the
+distinction between catalog and cached-only builds.

@@ -125,5 +125,5 @@ xtk extract --model nuner-zero \
 
 ## Provenance
 
-ONNX export from `onnx-community/NuNER_Zero`; base
-NuNER Zero checkpoint is MIT.
+ONNX export from `onnx-community/NuNER_Zero`, which has no explicit license card; the base
+NuNER Zero checkpoint (`numind/NuNER_Zero`) is MIT. Weights are not bundled.

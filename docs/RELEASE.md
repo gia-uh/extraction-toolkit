@@ -25,6 +25,21 @@ PY
 - The wheel installs in a clean environment and `xtk --version` works.
 - `mkdocs build --strict` passes.
 - The catalog only contains verified models with pinned revisions and hashes.
+- The license/provenance table in [Licensing](LICENSES.md) is current. In
+  particular, **GLiNER-X large is non-commercial** and model weights are not
+  bundled in the distributions.
+
+## Release notes scope
+
+State the scope explicitly in the release notes:
+
+- v0.1 covers zero-shot entities, relations and schema-first `fields` records;
+- attributes, nested `record`/`list` fields, GLiNER2 records/count and the
+  GLiNER 2.5 `RecordHead` are not part of 0.1;
+- model weights are downloaded separately and keep their own licenses;
+- GLiNER-X large is **non-commercial**;
+- the bench suites are fixed regression/parity checks, not a general-quality
+  benchmark.
 
 ## Versioning
 

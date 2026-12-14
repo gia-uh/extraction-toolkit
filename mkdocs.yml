@@ -41,6 +41,7 @@ nav:
   - Models:
       - Models and the cache: MODELS.md
       - Variants and quantization: VARIANTS.md
+      - Licensing and provenance: LICENSES.md
       - Model cards: models/README.md
       - GLiNER 2.5 multi: models/gliner2.5-multi.md
       - GLiNER 2.1 multi: models/gliner2.1-multi.md

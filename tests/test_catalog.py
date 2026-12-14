@@ -123,6 +123,12 @@ def test_every_catalog_model_has_one_default_and_measured_parity():
                 assert variant.parity["f1"] >= reference - 0.01, (model.id, variant.name)
 
 
+def test_license_flags_are_explicit():
+    assert "non-commercial" in (catalog.get("gliner-x-large").license or "").lower()
+    assert "not declared" in (catalog.get("gliner-pii-multi").license or "").lower()
+    assert "local export" in (catalog.get("gliner2.5-multi").license or "").lower()
+
+
 def test_catalog_has_runnable_models():
     assert {model.id for model in catalog.CATALOG} == {
         "gliner2.5-multi",

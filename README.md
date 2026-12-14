@@ -129,4 +129,11 @@ Hosted at <https://github.matcom.uh.cu/gia-uh/extraction-toolkit>.
 
 ## License
 
-MIT. See `LICENSE`.
+The toolkit code is MIT; see `LICENSE`.
+
+Model weights are **not bundled**. Each catalog entry keeps its own upstream
+license and provenance. In particular, **GLiNER-X large is CC BY-NC-SA 4.0
+(non-commercial)**; the PII and other ONNX conversions may have no explicit
+license card, so the upstream checkpoint license applies. See
+[Licensing and provenance](https://github.matcom.uh.cu/gia-uh/extraction-toolkit/blob/main/docs/LICENSES.md)
+before redistributing or using a model commercially.

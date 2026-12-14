@@ -33,6 +33,9 @@ All notable changes to this project are documented here.
   to the fixed suites.
 - Fixed multi-record `fields` association using anchor windows; the records
   bench now passes 3/3 exact cases.
+- Added a licensing/provenance guide: model weights are not bundled, ONNX
+  conversions without a license card inherit the upstream checkpoint terms,
+  and GLiNER-X large is explicitly marked CC BY-NC-SA 4.0 (non-commercial).
 - Variant-first CLI: `models list` prints one row per variant with default,
   current and cached markers; `models variants` includes aliases, parity and
   exact commands; `models use` accepts `id@variant`.

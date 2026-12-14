@@ -20,7 +20,9 @@ are marked as such.
 | [Supervised token](supervised.md) | `supervised_token` | E | — | v1.1, adapter pending |
 
 Bench evidence is reproducible from [Benchmarks](../BENCH.md) and the JSON files
-in `bench/results/`. The catalog and cache are different things: local `q4` variants created with
+in `bench/results/`. Model weights are not bundled; **GLiNER-X large is
+non-commercial** and some ONNX conversions have no explicit license card. See
+[Licensing and provenance](../LICENSES.md). The catalog and cache are different things: local `q4` variants created with
 `tools/quantize_onnx.py` are visible in `xtk models list` but are not catalog
 variants and have no public pinned download. See
 [Variants and quantization](../VARIANTS.md).

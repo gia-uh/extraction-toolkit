@@ -102,5 +102,6 @@ xtk extract --model gliner-biomed-small \
 ## Provenance
 
 ONNX export from
-`rahulrajsonu/medisync-gliner-biomed-small-onnx`; catalog license is
-Apache-2.0. Check the upstream model card before redistribution.
+`rahulrajsonu/medisync-gliner-biomed-small-onnx`, which declares
+Apache-2.0. The base biomedical checkpoint (`Ihor/gliner-biomed-small-v1.0`)
+is also Apache-2.0. Weights are not bundled.

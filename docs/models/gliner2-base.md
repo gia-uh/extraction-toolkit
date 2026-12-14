@@ -112,5 +112,6 @@ xtk extract --model gliner2-base \
 ## Provenance
 
 Monolithic ONNX export from
-`lion-ai/gliner2-base-v1-onnx`; catalog license Apache-2.0. The GLiNER2
-multi-file records export is a separate model and adapter.
+`lion-ai/gliner2-base-v1-onnx`, which declares Apache-2.0; the base
+`fastino/gliner2-base-v1` checkpoint is also Apache-2.0. Weights are not
+bundled. The GLiNER2 multi-file records export is a separate model and adapter.

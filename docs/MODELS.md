@@ -29,6 +29,11 @@ the runtime catalog. `Extractor("...")` never sees a `pending` model.
 GLiFormer remains in the [Roadmap](ROADMAP.md) only as a candidate; the current
 export is not self-contained and therefore is not catalogued.
 
+Weights are not bundled and keep their upstream licenses. **GLiNER-X large is
+non-commercial (CC BY-NC-SA 4.0)**; see
+[Licensing and provenance](LICENSES.md) for the per-model table and the
+caveats around ONNX conversions.
+
 The `q4f16` builds are the measured default for GLiNER 2.1, NuNER Zero / span
 and PII multi. The PII `q8emb4` build is the smallest edge option. The faster
 upstream `int8` / `uint8` builds are intentionally not catalogued because they

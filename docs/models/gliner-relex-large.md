@@ -116,5 +116,5 @@ xtk extract --model gliner-relex-large \
 ## Provenance
 
 ONNX export from
-`Yoctottainc/gliner-relex-large-v1.0-onnx`; base GLiNER-relex large checkpoint
-is Apache-2.0.
+`Yoctottainc/gliner-relex-large-v1.0-onnx`, which declares Apache-2.0; the
+base GLiNER-relex large checkpoint is also Apache-2.0. Weights are not bundled.

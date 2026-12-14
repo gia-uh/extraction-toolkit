@@ -10,6 +10,13 @@ No. It receives an already-resolved schema. Classification belongs to
 Yes. `fields` and `head` both use the caller schema. “Head” means the graph
 contains a record head, not that the schema disappears.
 
+## Which license applies to models?
+
+The toolkit code is MIT. Model weights are not bundled and keep their upstream
+licenses. **GLiNER-X large is CC BY-NC-SA 4.0 (non-commercial)**; some ONNX
+conversions have no explicit license card, so the upstream checkpoint license
+applies. See [Licensing and provenance](LICENSES.md).
+
 ## Can I use a local ONNX model?
 
 Yes:
