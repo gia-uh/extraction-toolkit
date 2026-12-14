@@ -12,10 +12,12 @@ contains a record head, not that the schema disappears.
 
 ## Which license applies to models?
 
-The toolkit code is MIT. Model weights are not bundled and keep their upstream
-licenses. **GLiNER-X large is CC BY-NC-SA 4.0 (non-commercial)**; some ONNX
-conversions have no explicit license card, so the upstream checkpoint license
-applies. See [Licensing and provenance](LICENSES.md).
+The toolkit is an aggregator and its code is MIT. Model weights are not bundled
+and keep their upstream licenses. The selected model dictates commercial use:
+**GLiNER-X large is CC BY-NC-SA 4.0 (non-commercial)**, while Apache-2.0/MIT
+models do not carry that restriction. Some ONNX conversions have no explicit
+license card, so the upstream checkpoint license applies. See
+[Licensing and provenance](LICENSES.md).
 
 ## Can I use a local ONNX model?
 

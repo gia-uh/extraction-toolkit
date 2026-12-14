@@ -129,11 +129,15 @@ Hosted at <https://github.matcom.uh.cu/gia-uh/extraction-toolkit>.
 
 ## License
 
-The toolkit code is MIT; see `LICENSE`.
+`extraction-toolkit` is an **aggregator**: it ships the runtime, adapters,
+catalog metadata and selection, not model weights. The toolkit code is MIT; the
+license of the selected model governs the extraction output and any commercial
+use.
 
-Model weights are **not bundled**. Each catalog entry keeps its own upstream
-license and provenance. In particular, **GLiNER-X large is CC BY-NC-SA 4.0
-(non-commercial)**; the PII and other ONNX conversions may have no explicit
-license card, so the upstream checkpoint license applies. See
+Model weights are downloaded separately and keep their upstream licenses.
+**GLiNER-X large is CC BY-NC-SA 4.0 (non-commercial)**; using that model makes
+the deployment non-commercial. Apache-2.0/MIT models do not carry that
+restriction. The PII and other ONNX conversions may have no explicit license
+card, so the upstream checkpoint license applies. See
 [Licensing and provenance](https://github.matcom.uh.cu/gia-uh/extraction-toolkit/blob/main/docs/LICENSES.md)
 before redistributing or using a model commercially.

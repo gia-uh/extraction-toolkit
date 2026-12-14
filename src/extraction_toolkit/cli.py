@@ -310,6 +310,7 @@ def _models(args: argparse.Namespace) -> int:
                         "quant": "local",
                         "size_mb": round(entry.size_bytes / 1e6, 1),
                         "role": "local",
+                        "license": model.license,
                         "default": False,
                         "current": model.id == current and current_variant == name,
                         "cached": True,
@@ -456,6 +457,7 @@ def _models(args: argparse.Namespace) -> int:
                     "quant": "local",
                     "size_mb": round(entry.size_bytes / 1e6, 1),
                     "role": "local",
+                    "license": model.license,
                     "default": False,
                     "current": model.id == store.current()
                     and store.current_variant() == name,
@@ -489,6 +491,8 @@ def _models(args: argparse.Namespace) -> int:
                     f"{item['size_mb']:>8.1f} MB  {item['role']:<8} "
                     f"{item['alias']}{cached_mark}{current_mark}"
                 )
+                if item.get("license"):
+                    print(f"           license:  {item['license']}")
                 parity = item.get("parity")
                 if parity:
                     print(

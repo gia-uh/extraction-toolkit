@@ -7,6 +7,8 @@ scores.
 - One engine: ONNX Runtime, CPU-first.
 - One adapter per model contract, not per checkpoint.
 - A catalog of verified exports only.
+- An aggregator: the toolkit code is MIT; the selected model's license governs
+  commercial use.
 - Library, CLI (`xtk`) and REST (`/v1/extract`) as projections of the same core.
 - No Torch in the runtime. No classifier, no routing, no generated text.
 

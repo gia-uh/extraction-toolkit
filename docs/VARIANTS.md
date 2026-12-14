@@ -95,7 +95,8 @@ lists local cached variants such as a generated `q4` build.
 Quantization is useful on CPU-only hosts, but not every quantized graph keeps
 the extraction quality of its reference build. The catalog only exposes
 quantized variants that were measured against a small schema-extraction gold
-set. Weights are not bundled and keep their upstream licenses; see
+set. This toolkit is an aggregator: the code is MIT, weights are not bundled,
+and the selected model dictates commercial use. See
 [Licensing and provenance](LICENSES.md). **GLiNER-X large is non-commercial.**
 
 ### Supported: `q4f16`

@@ -123,6 +123,21 @@ def test_every_catalog_model_has_one_default_and_measured_parity():
                 assert variant.parity["f1"] >= reference - 0.01, (model.id, variant.name)
 
 
+def test_variants_carry_an_explicit_license():
+    for model in catalog.CATALOG:
+        for variant in model.variants:
+            assert variant.license, (model.id, variant.name)
+            assert variant.to_dict()["license"] == variant.license
+        info = model.info.to_dict()
+        assert all(item["license"] for item in info["variants"])
+    pii = catalog.get("gliner-pii-multi")
+    assert pii is not None
+    assert "community conversion" in select_variant(pii, "q8emb4").license
+    xlarge = catalog.get("gliner-x-large")
+    assert xlarge is not None
+    assert "non-commercial" in select_variant(xlarge, "fp32").license.lower()
+
+
 def test_license_flags_are_explicit():
     assert "non-commercial" in (catalog.get("gliner-x-large").license or "").lower()
     assert "not declared" in (catalog.get("gliner-pii-multi").license or "").lower()

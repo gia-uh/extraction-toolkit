@@ -10,6 +10,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 from dataclasses import dataclass
 from dataclasses import field as dc_field
+from dataclasses import replace as dc_replace
 from typing import Any, Literal
 
 from .errors import VariantNotFoundError
@@ -200,6 +201,7 @@ class Variant:
     parity: Mapping[str, Any] | None = None
     contract: str = ""
     architecture: str = ""
+    license: str = ""
     capabilities: Capabilities | None = None
 
     def __post_init__(self) -> None:
@@ -251,6 +253,7 @@ class Variant:
             "parity": dict(self.parity) if self.parity else None,
             "contract": self.contract,
             "architecture": self.architecture,
+            "license": self.license,
             "capabilities": self.capabilities.to_dict() if self.capabilities else None,
         }
 
@@ -277,6 +280,14 @@ class CatalogModel:
         if not self.contract.strip():
             raise ValueError(f"model {self.id!r} needs a non-empty contract")
         object.__setattr__(self, "variants", tuple(self.variants))
+        object.__setattr__(
+            self,
+            "variants",
+            tuple(
+                variant if variant.license else dc_replace(variant, license=self.license)
+                for variant in self.variants
+            ),
+        )
         if self.variants:
             defaults = [variant for variant in self.variants if variant.role == "default"]
             if len(defaults) != 1:
@@ -686,6 +697,7 @@ CATALOG: tuple[CatalogModel, ...] = (
             Variant(
                 name="q8emb4",
                 repo="greg-gajda/gliner_multi_pii-v1-onnx-q8-emb4",
+                license="Apache-2.0 (community conversion)",
                 graphs=(
                     _graph("model", "model_q8_emb4.onnx", "bee75d24aefc09df9b02136c846846c8e827b6122bf4ccada6ef00960f9ccae2"),
                     _graph("tokenizer", "tokenizer.json", "c5b8041501fcdee792b9b112dd592861f04391a24633a73fd9f05aaaf6e8eff1"),

@@ -1,8 +1,10 @@
 # Licensing and provenance
 
-The **toolkit code** is MIT licensed. Model **weights are not bundled** in the
-wheel or sdist: they are downloaded from the pinned repositories listed in the
-catalog and keep their own licenses.
+`extraction-toolkit` is an **aggregator**. The toolkit code is MIT licensed;
+model **weights are not bundled** in the wheel or sdist. They are downloaded from
+the pinned repositories listed in the catalog and keep their own licenses. The
+selected model, not the toolkit package, determines whether a deployment is
+commercial.
 
 The table below records the license of the upstream checkpoint and any caveat
 about the ONNX conversion. A conversion repository without an explicit license
