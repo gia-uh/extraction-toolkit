@@ -16,15 +16,15 @@ the runtime catalog. `Extractor("...")` never sees a `pending` model.
 
 | Model | Contract | Tasks | Variants |
 |---|---|---|---|
-| `gliner2.5-multi` | `gliner25_boundary` | entities, relations, records | `fp32` (default), `int8` (edge, local) |
-| `gliner2.1-multi` | `gliner_span` | entities | `q4f16` (default), `fp16` (quality) |
-| `nuner-zero` | `nuner_zero` | entities | `q4f16` (default), `fp16` (quality) |
-| `nuner-zero-span` | `nuner_zero` | entities | `q4f16` (default), `fp16` (quality) |
-| `gliner-biomed-small` | `gliner_biomed` | entities | `fp32` |
-| `gliner-pii-multi` | `gliner_pii` | entities | `q4f16` (default), `fp16` (quality), `q8emb4` (edge) |
-| `gliner2-base` | `gliner2_span` | entities | `fp32` |
-| `gliner-x-large` | `gliner_span` | entities | `fp32` |
-| `gliner-relex-large` | `gliner_relex` | entities, relations | `fp32` |
+| [`gliner2.5-multi`](models/gliner2.5-multi.md) | `gliner25_boundary` | entities, relations, records | `fp32` (default), `int8` (edge, local) |
+| [`gliner2.1-multi`](models/gliner2.1-multi.md) | `gliner_span` | entities | `q4f16` (default), `fp16` (quality) |
+| [`nuner-zero`](models/nuner-zero.md) | `nuner_zero` | entities | `q4f16` (default), `fp16` (quality) |
+| [`nuner-zero-span`](models/nuner-zero-span.md) | `nuner_zero` | entities | `q4f16` (default), `fp16` (quality) |
+| [`gliner-biomed-small`](models/gliner-biomed-small.md) | `gliner_biomed` | entities | `fp32` |
+| [`gliner-pii-multi`](models/gliner-pii-multi.md) | `gliner_pii` | entities | `q4f16` (default), `fp16` (quality), `q8emb4` (edge) |
+| [`gliner2-base`](models/gliner2-base.md) | `gliner2_span` | entities | `fp32` |
+| [`gliner-x-large`](models/gliner-x-large.md) | `gliner_span` | entities | `fp32` |
+| [`gliner-relex-large`](models/gliner-relex-large.md) | `gliner_relex` | entities, relations | `fp32` |
 
 GLiFormer remains in the [Roadmap](ROADMAP.md) only as a candidate; the current
 export is not self-contained and therefore is not catalogued.

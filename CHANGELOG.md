@@ -22,6 +22,9 @@ All notable changes to this project are documented here.
   now the catalog defaults; `fp16` remains the quality reference.
 - Measured `q8emb4` PII edge build (293 MB) and parity metadata for all
   quantized variants; upstream dynamic `int8` / `uint8` builds remain rejected.
+- Complete model cards for all nine catalogued models, with variants, sizes,
+  roles, revisions, per-file SHA256, measured evidence, limitations and
+  validated library/CLI/REST examples.
 - Variant-first CLI: `models list` prints one row per variant with default,
   current and cached markers; `models variants` includes aliases, parity and
   exact commands; `models use` accepts `id@variant`.

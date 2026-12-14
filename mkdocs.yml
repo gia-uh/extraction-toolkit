@@ -42,11 +42,17 @@ nav:
       - Models and the cache: MODELS.md
       - Variants and quantization: VARIANTS.md
       - Model cards: models/README.md
-      - GLiNER 2.5: models/gliner2.5.md
-      - GLiFormer: models/gliformer.md
-      - GLiNER-relex: models/gliner-relex.md
+      - GLiNER 2.5 multi: models/gliner2.5-multi.md
+      - GLiNER 2.1 multi: models/gliner2.1-multi.md
       - NuNER Zero: models/nuner-zero.md
-      - Supervised token models: models/supervised.md
+      - NuNER Zero span: models/nuner-zero-span.md
+      - GLiNER-BioMed small: models/gliner-biomed-small.md
+      - GLiNER PII multi: models/gliner-pii-multi.md
+      - GLiNER2 base: models/gliner2-base.md
+      - GLiNER-X large: models/gliner-x-large.md
+      - GLiNER-relex large: models/gliner-relex-large.md
+      - GLiFormer (excluded): models/gliformer.md
+      - Supervised token models (v1.1): models/supervised.md
   - Library guide: LIBRARY.md
   - Core API: CORE.md
   - CLI: CLI.md
