@@ -70,12 +70,23 @@ git push origin v0.1.0
 The push requires credentials with write access to `gia-uh/extraction-toolkit`.
 The release workflow needs the source to be reachable by the runner.
 
-## PyPI trusted publishing
+## PyPI credentials
 
-The repository is on `github.com`, so the release workflow uses **PyPI Trusted
-Publishing** through GitHub OIDC; no API token is stored in the repository.
+The workflow uses two **repository secrets**:
 
-Configure a pending/trusted publisher for both projects:
+- `TEST_PYPI_API_TOKEN`
+- `PYPI_API_TOKEN`
+
+They are set on the repository (not committed, not printed). The TestPyPI step
+uses `skip-existing: true`, so a retry does not fail when `0.1.0` is already
+present. The PyPI step does not skip existing files.
+
+Create GitHub environments named `testpypi` and `pypi` so the jobs are
+associated with the releases; the secrets are repository-scoped.
+
+For a future migration to PyPI Trusted Publishing, remove the `password`
+inputs, add `permissions: id-token: write` to both publish jobs, and configure
+a pending/trusted publisher:
 
 | Field | TestPyPI / PyPI |
 |---|---|
@@ -84,11 +95,7 @@ Configure a pending/trusted publisher for both projects:
 | Workflow | `release.yml` |
 | Environment | `testpypi` / `pypi` |
 
-Create the matching GitHub environments `testpypi` and `pypi`. The workflow
-already has `id-token: write` and does not need `TEST_PYPI_API_TOKEN` or
-`PYPI_API_TOKEN`.
-
-For a manual upload from a trusted machine, API tokens can still be used:
+For a manual upload from a trusted machine:
 
 ```bash
 uv build
